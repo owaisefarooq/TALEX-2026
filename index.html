@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050907">
+<meta name="description" content="TALEX 2K26–27 — Talent Exploring and Showing, the annual arts festival organised by Ifshaussunna Students Union at Markaz Emirates Home. Explore programmes, results, group standings and festival photographs.">
+<title>TALEX 2K26–27 | Talent Exploring and Showing</title>
+<style>
+:root{
+ --bg:#050907;--bg2:#09120d;--panel:#0d1911;--panel2:#122218;
+ --gold:#39FF14;--gold2:#B7FF9B;--white:#f0fff2;--muted:#a6b9aa;
+ --line:rgba(145,238,163,.22);--glow:rgba(57,255,20,.35);
+ --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:
+ radial-gradient(ellipse at 12% 8%,rgba(70,84,111,.19),transparent 36%),
+ radial-gradient(ellipse at 88% 34%,rgba(145,105,52,.13),transparent 33%),
+ linear-gradient(145deg,#050907,#08120b 52%,#050907)}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{display:block;max-width:100%}
+.container{width:min(var(--max),calc(100% - 44px));margin:auto}
+.gold{color:var(--gold)}
+.kicker{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.section{padding:105px 0;position:relative}
+.section-head{max-width:690px;margin-bottom:42px}
+.section-head h2{font:700 clamp(2.2rem,5vw,3.65rem)/1.08 "Sora",sans-serif;margin:13px 0 15px}
+.section-head p{color:var(--muted);line-height:1.85;font-size:.94rem}
+.gold-line{width:62px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:20px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border-radius:6px;font-size:.77rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:.3s;border:1px solid var(--line);cursor:pointer}
+.btn-gold{background:linear-gradient(115deg,#39FF14,#B7FF9B);color:#15120d;border-color:transparent;box-shadow:0 8px 28px rgba(57,255,20,.16)}
+.btn-ghost{background:rgba(255,255,255,.025);color:var(--white)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 13px 30px rgba(0,0,0,.35)}
+/* navigation */
+.nav{position:fixed;z-index:1000;top:0;left:0;width:100%;background:rgba(8,10,14,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav-inner{height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{display:flex;align-items:center;gap:12px;min-width:220px}
+.brand-mark{width:43px;height:43px;border:1px solid rgba(57,255,20,.7);display:grid;place-items:center;color:var(--gold2);font:700 1.5rem "Sora",sans-serif;transform:rotate(45deg);border-radius:9px;box-shadow:inset 0 0 18px var(--glow)}
+.brand-mark span{transform:rotate(-45deg)}
+.brand-name{font-weight:800;font-size:.83rem;letter-spacing:.12em}
+.brand-sub{font-size:.58rem;color:var(--gold);letter-spacing:.18em;margin-top:4px}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:.68rem;font-weight:800;letter-spacing:.1em;color:#d1d4d9;transition:.25s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-cta{padding:11px 15px;border:1px solid var(--line);border-radius:4px;color:var(--gold)!important}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:8px 11px;border-radius:5px;font-size:1.2rem}
+/* hero */
+.hero{min-height:790px;padding:150px 0 90px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:600px;height:600px;border:1px solid rgba(57,255,20,.12);border-radius:50%;right:-220px;top:80px;box-shadow:0 0 0 55px rgba(57,255,20,.018),0 0 0 110px rgba(57,255,20,.012);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;position:relative;z-index:1}
+.hero h1{font:800 clamp(3.2rem,7vw,6.2rem)/.98 "Sora",sans-serif;letter-spacing:-.045em;margin:23px 0}
+.hero h1 span{display:block;background:linear-gradient(100deg,#39FF14 0%,#B7FF9B 50%,#D6FFCC 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy{max-width:540px;color:#aeb5bf;line-height:1.9;font-size:.96rem}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:46px;padding-top:23px;border-top:1px solid rgba(255,255,255,.09)}
+.meta-item strong{display:block;color:var(--gold2);font-size:1.05rem}
+.meta-item span{font-size:.64rem;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}
+.hero-visual{height:540px;position:relative;perspective:1000px}
+.hero-frame{position:absolute;inset:10px 18px 22px 35px;border:1px solid rgba(57,255,20,.4);border-radius:170px 170px 12px 12px;overflow:hidden;transform:rotateY(-8deg) rotateX(3deg);box-shadow:25px 30px 75px rgba(0,0,0,.48)}
+.hero-frame img{width:100%;height:100%;object-fit:cover;filter:brightness(.67) saturate(.75)}
+.hero-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,8,12,.9)),linear-gradient(120deg,rgba(57,255,20,.18),transparent 55%)}
+.hero-caption{position:absolute;z-index:2;bottom:56px;left:68px}
+.hero-caption small{display:block;color:var(--gold2);letter-spacing:.23em;font-size:.65rem;font-weight:800}
+.hero-caption strong{font:700 2rem "Sora",sans-serif}
+.floating-chip{position:absolute;z-index:3;background:rgba(15,20,27,.88);border:1px solid var(--line);backdrop-filter:blur(12px);padding:15px 18px;border-radius:8px;box-shadow:0 15px 35px #0008}
+.floating-chip.one{left:0;top:90px}
+.floating-chip.two{right:0;bottom:42px}
+.floating-chip b{display:block;color:var(--gold2);font:700 1.25rem "Sora",sans-serif}
+.floating-chip span{font-size:.62rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+/* ticker */
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:linear-gradient(90deg,#111720,#171a20,#111720)}
+.ticker-track{display:flex;width:max-content;animation:marquee 28s linear infinite;padding:17px 0}
+.ticker span{color:#B7FF9B;font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;padding:0 28px}
+.ticker i{color:var(--gold);font-style:normal}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* about */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.about-photo{height:475px;position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);transform-style:preserve-3d;box-shadow:20px 25px 55px #0007}
+.about-photo img{width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(.72)}
+.about-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,8,12,.65),transparent 60%)}
+.photo-stamp{position:absolute;z-index:2;bottom:25px;left:25px;border-left:2px solid var(--gold);padding-left:15px}
+.photo-stamp b{display:block;font:700 1.4rem "Sora",sans-serif}
+.photo-stamp span{font-size:.65rem;color:var(--gold2);letter-spacing:.15em}
+.about-copy h2{font:700 clamp(2.2rem,4.4vw,3.7rem)/1.1 "Sora",sans-serif;margin:15px 0}
+.about-copy p{color:var(--muted);line-height:1.95;font-size:.92rem}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:28px}
+.value{padding:17px;background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid rgba(255,255,255,.07);border-radius:6px}
+.value b{color:var(--gold2);font-size:.84rem}
+.value span{display:block;color:var(--muted);font-size:.7rem;margin-top:5px}
+/* talex */
+.talex-section{background:linear-gradient(135deg,#09130d,#0c1a10 55%,#102016);border-block:1px solid rgba(57,255,20,.12);overflow:hidden}
+.talex-shell{position:relative;border:1px solid rgba(57,255,20,.32);border-radius:12px;padding:clamp(28px,5vw,65px);background:radial-gradient(ellipse at 85% 10%,rgba(57,255,20,.16),transparent 42%),linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.01));box-shadow:0 25px 70px #0006;overflow:hidden}
+.talex-shell:after{content:"T";position:absolute;right:3%;bottom:-150px;font:800 28rem "Sora",sans-serif;color:rgba(57,255,20,.035);pointer-events:none}
+.talex-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;position:relative;z-index:1}
+.talex-logo{font:800 clamp(4.5rem,11vw,9rem)/.85 "Sora",sans-serif;letter-spacing:-.07em;background:linear-gradient(120deg,#39FF14,#7CFF54 55%,#D6FFCC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.talex-expansion{font-size:.72rem;letter-spacing:.25em;color:var(--gold2);font-weight:800;margin:19px 0 28px}
+.talex-copy{max-width:650px;color:#b7bdc5;line-height:1.95;font-size:.92rem;position:relative;z-index:1}
+.talex-side{position:relative;z-index:1;max-width:220px;border-left:1px solid var(--line);padding-left:24px;margin-top:20px}
+.talex-side strong{display:block;font:700 1.5rem "Sora",sans-serif;color:var(--gold2);margin-bottom:10px}
+.talex-side span{font-size:.74rem;color:var(--muted);line-height:1.7}
+.talex-bottom{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:34px;position:relative;z-index:1}
+.talex-pill{border:1px solid var(--line);border-radius:30px;padding:9px 14px;color:#B7FF9B;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase}
+/* committee */
+.committee-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}
+.member-card{position:relative;overflow:hidden;background:linear-gradient(145deg,#102016,#09130d);border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:14px;transform-style:preserve-3d;transition:border-color .35s,box-shadow .35s;box-shadow:0 12px 30px rgba(0,0,0,.16)}
+.member-card:hover{border-color:rgba(57,255,20,.48);box-shadow:0 20px 45px rgba(0,0,0,.36),0 0 25px rgba(57,255,20,.07)}
+.member-photo{height:230px;position:relative;border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#28313b,#151b24);display:grid;place-items:center}
+.member-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75);transition:transform .5s}
+.member-card:hover .member-photo img{transform:scale(1.06)}
+.member-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(7,10,14,.42));pointer-events:none}
+.initials{font:700 3.2rem "Sora",sans-serif;color:rgba(225,195,139,.78);letter-spacing:.04em}
+.member-info{padding:18px 8px 10px}
+.member-role{font-size:.61rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.member-info h3{font:700 1.35rem "Sora",sans-serif;margin:8px 0 4px}
+.member-info p{font-size:.68rem;color:var(--muted)}
+.member-index{position:absolute;right:18px;top:18px;z-index:2;background:rgba(7,10,14,.75);border:1px solid var(--line);padding:6px 9px;border-radius:3px;color:var(--gold2);font-size:.6rem}
+/* activities */
+.activities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.activity-card{padding:28px 25px;min-height:220px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));transition:.35s;transform-style:preserve-3d}
+.activity-card:hover{border-color:var(--line);background:linear-gradient(145deg,rgba(57,255,20,.11),rgba(255,255,255,.018));transform:translateY(-7px)}
+.activity-num{font:700 2.1rem "Sora",sans-serif;color:var(--gold)}
+.activity-card h3{font:700 1.35rem "Sora",sans-serif;margin:18px 0 9px}
+.activity-card p{color:var(--muted);font-size:.78rem;line-height:1.8}
+/* countdown */
+.countdown-section{background:linear-gradient(110deg,#0c1a10,#071009 65%,#102016);border-block:1px solid var(--line)}
+.countdown-wrap{display:flex;justify-content:space-between;align-items:center;gap:35px}
+.countdown-copy{max-width:470px}
+.countdown-copy h2{font:700 clamp(2rem,4vw,3.1rem) "Sora",sans-serif;margin:12px 0}
+.countdown-copy p{color:var(--muted);font-size:.85rem;line-height:1.8}
+.countdown{display:flex;gap:12px;flex-wrap:wrap}
+.time-box{min-width:92px;text-align:center;padding:20px 13px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:7px}
+.time-box strong{display:block;font:700 2.2rem "Sora",sans-serif;color:var(--gold2)}
+.time-box span{font-size:.59rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+/* gallery */
+.gallery-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr;grid-auto-rows:210px;gap:13px}
+.gallery-item{position:relative;overflow:hidden;border-radius:7px;border:1px solid rgba(255,255,255,.08);background:#102016;cursor:pointer}
+.gallery-item:first-child{grid-row:span 2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(.72);transition:transform .7s,filter .7s}
+.gallery-item:hover img{transform:scale(1.09);filter:brightness(.95) saturate(.95)}
+.gallery-item:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.68))}
+.gallery-caption{position:absolute;z-index:1;bottom:16px;left:17px;font-size:.72rem;font-weight:800;letter-spacing:.08em}
+/* notices & results */
+.updates-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.update-panel{background:linear-gradient(145deg,#141c26,#0e131a);border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:26px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px}
+.panel-head h3{font:700 1.45rem "Sora",sans-serif}
+.live-dot{font-size:.61rem;letter-spacing:.13em;color:#39FF14;display:flex;align-items:center;gap:7px}
+.live-dot:before{content:"";width:7px;height:7px;background:#39FF14;border-radius:50%;box-shadow:0 0 10px #39FF14;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px #39FF14}}
+.notice{padding:17px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.notice:last-child{border:0}
+.notice time{font-size:.6rem;color:var(--gold);letter-spacing:.13em;text-transform:uppercase}
+.notice h4{font-size:.87rem;margin:6px 0}
+.notice p{font-size:.72rem;color:var(--muted);line-height:1.7}
+.result-table{width:100%;border-collapse:collapse;font-size:.73rem}
+.result-table th{text-align:left;color:var(--gold);font-size:.59rem;letter-spacing:.12em;text-transform:uppercase;padding:13px 7px;border-bottom:1px solid var(--line)}
+.result-table td{padding:14px 7px;border-bottom:1px solid rgba(255,255,255,.06);color:#d9dce0}
+.result-table td:last-child{color:var(--gold2);font-weight:800}
+.result-note{font-size:.67rem;color:var(--muted);line-height:1.7;margin-top:15px}
+/* contact/footer */
+.contact-section{background:radial-gradient(ellipse at 80% 40%,rgba(57,255,20,.13),transparent 45%),#09130d;border-top:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start}
+.contact-copy h2{font:700 clamp(2.5rem,5vw,4rem)/1.05 "Sora",sans-serif;margin:15px 0}
+.contact-copy p{color:var(--muted);line-height:1.9;max-width:450px;font-size:.86rem}
+.contact-detail{margin-top:27px;display:grid;gap:16px}
+.contact-detail span{display:block;color:var(--gold);font-size:.6rem;letter-spacing:.17em;font-weight:800;margin-bottom:5px}
+.contact-detail b{font-size:.82rem;font-weight:600}
+.contact-form{padding:27px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:9px}
+.contact-form h3{font:700 1.5rem "Sora",sans-serif;margin-bottom:18px}
+.contact-form input,.contact-form textarea{width:100%;background:#08120b;border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:14px;color:white;font:inherit;font-size:.78rem;margin-bottom:12px;outline:none}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--gold)}
+.contact-form textarea{min-height:115px;resize:vertical}
+.contact-form small{display:block;color:var(--muted);font-size:.65rem;line-height:1.6;margin-top:12px}
+footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.07);background:#030604}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.footer-brand{font-weight:800;font-size:.72rem;letter-spacing:.14em}
+.footer-brand span{color:var(--gold)}
+.footer-copy{font-size:.65rem;color:var(--muted)}
+/* modal & reveal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:2000;display:none;align-items:center;justify-content:center;padding:25px}
+.modal.open{display:flex}
+.modal img{max-width:min(100%,1000px);max-height:85vh;border-radius:7px;box-shadow:0 25px 80px #000}
+.modal-close{position:absolute;right:25px;top:18px;border:0;background:none;color:white;font-size:2rem;cursor:pointer}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.tilt{will-change:transform;transition:transform .18s ease-out}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Atmospheric smoke: slow, soft green-grey mist behind the content */
+body:after{
+ content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;opacity:.30;
+ background:
+  radial-gradient(ellipse at 18% 30%,rgba(190,220,196,.13),transparent 28%),
+  radial-gradient(ellipse at 78% 48%,rgba(130,205,145,.12),transparent 30%),
+  radial-gradient(ellipse at 48% 82%,rgba(210,230,214,.09),transparent 32%);
+ filter:blur(38px);animation:smokeDrift 22s ease-in-out infinite alternate;
+}
+@keyframes smokeDrift{
+ 0%{transform:translate3d(-2%,1%,0) scale(1);opacity:.20}
+ 50%{transform:translate3d(2%,-2%,0) scale(1.08);opacity:.36}
+ 100%{transform:translate3d(-1%,2%,0) scale(1.03);opacity:.25}
+}
+.hero:before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.22;
+ background:
+  radial-gradient(ellipse at 18% 72%,rgba(205,225,208,.20),transparent 24%),
+  radial-gradient(ellipse at 82% 18%,rgba(128,205,145,.16),transparent 28%);
+ filter:blur(30px);animation:smokeDrift 18s ease-in-out infinite alternate-reverse;
+}
+
+/* responsive */
+@media(max-width:950px){
+ .nav-links{gap:14px}.nav-links a{font-size:.61rem}
+ .hero-grid{gap:25px}.hero-visual{height:460px}
+ .committee-grid{grid-template-columns:repeat(2,1fr)}
+ .countdown-wrap{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:760px){
+ .container{width:min(100% - 34px,var(--max))}
+ .nav-inner{height:70px}.menu-toggle{display:block}
+ .nav-links{display:none;position:absolute;top:70px;left:0;width:100%;padding:20px 25px 25px;background:rgba(8,10,14,.97);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+ .nav-links.open{display:flex}.nav-links a{padding:14px 4px;font-size:.75rem;border-bottom:1px solid rgba(255,255,255,.05)}
+ .nav-cta{margin-top:8px;text-align:center}
+ .hero{min-height:auto;padding:125px 0 65px}
+ .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+ .hero h1{font-size:clamp(3.2rem,14vw,5.4rem)}
+ .hero-visual{height:390px;margin-top:10px}
+ .hero-frame{inset:10px 15px 20px 25px}
+ .floating-chip.one{top:45px}.floating-chip.two{bottom:25px}
+ .section{padding:76px 0}
+ .about-grid{gap:35px}.about-photo{height:340px;order:2}
+ .talex-top{flex-direction:column}.talex-side{border-left:0;border-top:1px solid var(--line);padding:18px 0 0;margin-top:0;max-width:100%}
+ .activities-grid{grid-template-columns:repeat(2,1fr)}
+ .updates-grid{grid-template-columns:1fr}
+ .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+ .gallery-item:first-child{grid-row:span 2}
+ .contact-grid{gap:35px}
+}
+@media(max-width:480px){
+ .brand{min-width:0}.brand-name{font-size:.7rem}.brand-sub{font-size:.52rem}
+ .hero-meta{gap:18px}.hero-visual{height:330px}
+ .floating-chip{padding:10px 12px}.floating-chip b{font-size:1rem}
+ .committee-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .member-card{padding:9px}.member-photo{height:165px}
+ .member-info{padding:13px 5px 8px}.member-info h3{font-size:1.05rem}
+ .member-role{font-size:.53rem;letter-spacing:.1em}
+ .activities-grid{grid-template-columns:1fr}
+ .activity-card{min-height:0}
+ .gallery-grid{grid-auto-rows:145px;gap:8px}
+ .time-box{min-width:calc(50% - 8px);flex:1}
+ .talex-logo{font-size:5rem}
+ .talex-expansion{font-size:.58rem;letter-spacing:.16em}
+ .update-panel{padding:19px}
+ .result-table{font-size:.66rem}
+ .contact-form{padding:20px}
+}
+
+/* PROFESSIONAL TYPOGRAPHY */
+h1,h2,h3,h4,.brand-name,.footer-brand,.talex-logo,.kicker{
+  font-family:"Sora","DM Sans",sans-serif;
+}
+body,button,input,textarea,select{
+  font-family:"DM Sans",sans-serif;
+}
+
+
+
+/* ==========================================================
+   FOUNDATION REDESIGN — editorial, spacious and distinctive
+   ========================================================== */
+:root{--bg:#050806;--bg2:#0a100c;--panel:#0d1710;--panel2:#122018;--max:1240px;--line:rgba(137,255,113,.22);--glow:rgba(57,255,20,.22)}
+body{background:#050806;letter-spacing:-.012em}
+body:before{background:radial-gradient(ellipse at 78% 8%,rgba(57,255,20,.075),transparent 34%),linear-gradient(135deg,#040705 0%,#09120c 52%,#050806 100%)}
+.container{width:min(var(--max),calc(100% - 64px))}
+.section{padding:clamp(76px,9vw,132px) 0}
+.section-head{max-width:760px;margin-bottom:52px}
+.section-head h2,.about-copy h2,.contact-copy h2{letter-spacing:-.065em;font-weight:700}
+.kicker{font-size:.64rem;letter-spacing:.28em;color:#9dff86}
+.nav{background:rgba(4,8,5,.84);border-bottom:1px solid rgba(255,255,255,.065)}
+.nav-inner{height:86px}
+.brand-mark{width:39px;height:39px;border-radius:2px;transform:rotate(45deg);border-color:rgba(57,255,20,.62)}
+.brand-name{font-family:'Sora',sans-serif;letter-spacing:.16em;font-size:.78rem}
+.nav-links{gap:clamp(12px,2vw,27px)}
+.nav-links a{font-size:.62rem;letter-spacing:.13em;color:#c5cec7}
+.nav-cta{border-radius:2px;padding:12px 17px}
+.hero{min-height:840px;padding:160px 0 105px;isolation:isolate}
+.hero:after{width:780px;height:780px;right:-390px;top:40px;border-color:rgba(57,255,20,.09);box-shadow:0 0 0 80px rgba(57,255,20,.012),0 0 0 160px rgba(57,255,20,.009)}
+.hero-grid{grid-template-columns:1.12fr .88fr;gap:clamp(35px,6vw,90px)}
+.hero-text{position:relative;padding-left:24px}
+.hero-text:before{content:'01 / STUDENT LEADERSHIP';position:absolute;left:0;top:5px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.53rem;letter-spacing:.2em;color:#809487}
+.hero h1{font-size:clamp(3.6rem,7.7vw,7.5rem);line-height:.91;letter-spacing:-.085em;margin:30px 0 26px;max-width:760px}
+.hero h1 span{display:block;margin-top:9px;background:linear-gradient(100deg,#39ff14 0%,#baffaa 45%,#e7ffe1 100%);-webkit-background-clip:text;background-clip:text}
+.hero-copy{max-width:500px;font-size:.94rem;line-height:1.95;color:#aab8ad}
+.hero-actions{margin-top:35px;gap:12px}
+.btn{border-radius:2px;padding:15px 21px;font-size:.66rem;letter-spacing:.13em}
+.btn-gold{color:#061006;background:#a6ff8f;box-shadow:0 8px 28px rgba(57,255,20,.12)}
+.btn-ghost{border-color:rgba(255,255,255,.17)}
+.hero-meta{margin-top:54px;padding-top:22px;gap:clamp(18px,3vw,40px)}
+.meta-item strong{font-size:1.02rem;letter-spacing:-.03em}
+.meta-item span{font-size:.56rem;letter-spacing:.16em}
+.hero-visual{height:570px;perspective:none}
+.hero-frame{inset:0 20px 35px 35px;border:1px solid rgba(163,255,144,.34);border-radius:2px;transform:none;background:linear-gradient(155deg,rgba(57,255,20,.13),transparent 42%),linear-gradient(180deg,#18261b,#07100a 72%);box-shadow:22px 28px 70px rgba(0,0,0,.48)}
+.hero-frame:before{content:'TALEX';position:absolute;z-index:1;left:8%;top:14%;font:800 clamp(2.5rem,5vw,5rem)/.9 'Sora',sans-serif;letter-spacing:-.08em;color:rgba(230,255,226,.13);writing-mode:vertical-rl;transform:rotate(180deg)}
+.hero-frame:after{background:linear-gradient(180deg,transparent 35%,rgba(2,8,4,.88)),linear-gradient(120deg,rgba(57,255,20,.09),transparent 58%)}
+.hero-caption{left:67px;bottom:75px}
+.hero-caption strong{display:block;font-size:clamp(1.25rem,2vw,1.8rem);letter-spacing:-.05em}
+.floating-chip{border-radius:2px;background:rgba(7,15,9,.94);border-color:rgba(57,255,20,.24);padding:14px 17px}
+.floating-chip.one{left:0;top:105px}.floating-chip.two{right:0;bottom:62px}
+.ticker{background:#0a110c;border-color:rgba(57,255,20,.16)}
+.ticker-track{padding:14px 0}.ticker span{font-size:.61rem;letter-spacing:.24em}
+.about-grid{grid-template-columns:.92fr 1.08fr;gap:clamp(40px,7vw,100px)}
+.about-photo{height:520px;border-radius:2px;box-shadow:18px 22px 60px #0008;background:linear-gradient(145deg,#1a2c1d,#07100a)}
+.about-photo:before{content:'MEH';position:absolute;inset:12% auto auto 10%;font:800 clamp(5rem,12vw,10rem)/.8 'Sora',sans-serif;letter-spacing:-.1em;color:rgba(190,255,178,.12);z-index:1}
+.about-copy h2{font-size:clamp(2.5rem,5vw,4.3rem)}
+.about-copy p{max-width:620px;line-height:2}
+.values{gap:0 22px}.value{padding:18px 0;background:none;border:0;border-top:1px solid rgba(255,255,255,.12);border-radius:0}.value b{font-size:.8rem}.value span{line-height:1.6}
+.talex-section{background:linear-gradient(180deg,#08110b,#050806);border-block:1px solid rgba(57,255,20,.12)}
+.talex-shell{border-radius:2px;padding:clamp(30px,6vw,78px);background:radial-gradient(ellipse at 84% 12%,rgba(57,255,20,.13),transparent 38%),linear-gradient(125deg,#101d13,#08100a 68%);box-shadow:0 30px 90px #0008}
+.talex-logo{font-size:clamp(5rem,14vw,11rem);letter-spacing:-.11em}
+.talex-expansion{font-size:.64rem;letter-spacing:.3em}
+.talex-side{border-left:1px solid rgba(57,255,20,.35)}
+.talex-pill{border-radius:2px;font-size:.58rem;letter-spacing:.16em}
+.committee-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.member-card{border-radius:2px;padding:10px;background:linear-gradient(155deg,#101c13,#080e09);border-color:rgba(255,255,255,.075);box-shadow:none}
+.member-photo{border-radius:1px;overflow:hidden}
+.member-info{padding:17px 7px 11px}.member-info h3{font-size:1.1rem;letter-spacing:-.045em}.member-role{font-size:.55rem;letter-spacing:.16em}
+.activities-grid{gap:0 28px}
+.activity-card{min-height:190px;padding:24px 0;border:0;border-top:1px solid rgba(255,255,255,.13);border-radius:0;background:none}
+.activity-card:hover{background:none;transform:translateY(-4px);border-color:var(--gold)}
+.activity-num{font-size:1.5rem;color:#8cff70}.activity-card h3{font-size:1.18rem;letter-spacing:-.04em;margin:14px 0 8px}
+.countdown-section{background:linear-gradient(110deg,#0b170e,#050806 75%)}
+.time-box{border-radius:2px;background:rgba(255,255,255,.025);min-width:100px;border-color:rgba(57,255,20,.2)}
+.time-box strong{font-size:2rem}
+.gallery-grid{grid-auto-rows:230px;gap:9px}.gallery-item{border-radius:1px}
+.updates-grid{gap:16px}.update-panel{border-radius:2px;background:#0b130d;border-color:rgba(255,255,255,.09);padding:28px}
+.panel-head h3{font-size:1.2rem;letter-spacing:-.04em}
+/* Individual programme results — latest design */
+.results-panel{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(57,255,20,.10),transparent 52%),linear-gradient(145deg,#07110a,#050907);border:1px solid rgba(57,255,20,.35);box-shadow:0 18px 50px rgba(0,0,0,.35),inset 0 0 35px rgba(57,255,20,.025)}
+.results-heading{text-align:center;margin:10px 0 22px}
+.results-heading .kicker{letter-spacing:.3em}
+.results-heading h4{font:600 clamp(1.45rem,3vw,2.2rem)/1.1 'Cormorant Garamond',Georgia,serif;margin:9px 0;color:#f2fff2}
+.results-heading p{font-size:.62rem;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+
+.result-category-list{display:grid;gap:9px;margin:24px 0 20px}
+.result-category{border:1px solid rgba(57,255,20,.24);border-radius:9px;background:rgba(255,255,255,.025);overflow:hidden;transition:border-color .2s,background .2s}
+.result-category[aria-expanded="true"]{border-color:rgba(57,255,20,.6);background:rgba(57,255,20,.045)}
+.result-category-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border:0;background:transparent;color:#eff8ef;text-align:left;font:700 .76rem 'DM Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
+.result-category-toggle:hover{color:#b7ff9b}
+.result-category-name{display:flex;align-items:center;gap:12px}
+.result-category-count{display:inline-grid;place-items:center;width:27px;height:27px;border:1px solid rgba(57,255,20,.28);border-radius:50%;color:#a5ff8b;font-size:.62rem;letter-spacing:0}
+.result-category-arrow{font-size:1.15rem;color:#9cff7d;transition:transform .25s}
+.result-category[aria-expanded="true"] .result-category-arrow{transform:rotate(90deg)}
+.result-programmes{display:grid;gap:6px;padding:0 12px 12px 18px}
+.result-programmes[hidden]{display:none}
+.result-programme{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 13px;border:1px solid rgba(255,255,255,.07);border-radius:5px;background:rgba(0,0,0,.2);color:#dce9dd;text-align:left;font-size:.72rem;cursor:pointer;transition:.2s}
+.result-programme:hover,.result-programme.active{border-color:rgba(57,255,20,.55);color:#b7ff9b;background:rgba(57,255,20,.07)}
+.result-programme span:last-child{color:#8cff70;font-size:1rem}
+.result-status-block{margin:14px 0 18px;padding:14px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:rgba(0,0,0,.16)}
+.result-status-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.result-status-title small{font-size:.58rem;color:var(--muted);letter-spacing:.08em}
+.result-status-title.published{color:#aaff9a}.result-status-title.pending{color:#e7c98c}
+.result-group-title{font:600 1.05rem 'Cormorant Garamond',Georgia,serif;color:#eaf7eb;margin:13px 0 7px}
+.result-empty-list{font-size:.7rem;color:var(--muted);line-height:1.7;padding:8px 0}
+.result-division{margin-bottom:10px}
+.result-programme[disabled]{cursor:default;opacity:.78}
+.inline-programme-results{margin:2px 0 10px 10px;padding:12px 14px;border-left:2px solid #8cff70;background:rgba(57,255,20,.045);border-radius:0 7px 7px 0}
+.inline-programme-results .result-event{padding:5px 0;border:0}
+.inline-programme-results .result-event-title{margin-bottom:8px}
+.inline-programme-results .winner-row{padding:8px 4px}
+.result-prompt{text-align:center;padding:22px 12px;margin-top:8px;border:1px dashed rgba(57,255,20,.25);border-radius:13px;color:var(--muted);font-size:.72rem;letter-spacing:.04em;line-height:1.7}
+.result-prompt strong{display:block;color:#b7ff9b;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;letter-spacing:.08em;margin-bottom:5px}
+.result-event{padding:17px 5px;border-bottom:1px solid rgba(255,255,255,.08);animation:resultFade .35s ease both}
+.result-event:last-child{border-bottom:0}
+.result-event-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.result-event-title h5{font:600 1.25rem 'Cormorant Garamond',Georgia,serif;color:#f2fff2}
+.result-event-title span{font-size:.55rem;letter-spacing:.15em;color:var(--gold2);text-transform:uppercase}
+.winner-row{display:grid;grid-template-columns:minmax(100px,.8fr) 1.2fr;align-items:center;gap:14px;padding:9px 10px;border-top:1px solid rgba(255,255,255,.045)}
+.winner-position{color:#c4d1c6;font-size:.7rem;font-weight:700}
+.winner-name{color:var(--gold2);font-size:.8rem;font-weight:800}
+.result-empty{text-align:center;padding:48px 12px;color:var(--muted);font-size:.8rem;line-height:1.7}
+@keyframes resultFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.result-list{padding:8px 12px}.winner-row{grid-template-columns:95px 1fr}.result-event-title h5{font-size:1.1rem}.result-category-toggle{padding:14px}.result-programmes{padding-left:18px}}
+
+@media(max-width:480px){.brand-name{font-size:.67rem}.hero-visual{height:320px}.hero-meta{gap:15px}.hero-meta .meta-item strong{font-size:.9rem}.committee-grid{gap:9px}.member-photo{height:165px}.member-info h3{font-size:.96rem}.activities-grid{grid-template-columns:1fr}.gallery-grid{grid-auto-rows:145px}.time-box{min-width:calc(50% - 8px)}.result-programme{padding:13px 10px}}
+
+
+/* Editorial content sections */
+.schedule-grid,.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.schedule-card,.video-placeholder,.faq-item{background:linear-gradient(145deg,#102016,#09130d);border:1px solid var(--line);border-radius:9px}
+.schedule-card{padding:25px}
+.schedule-tag{display:inline-block;color:var(--gold2);font-size:.62rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.schedule-card h3{font:700 1.45rem "Playfair Display",serif;margin:13px 0 9px}
+.schedule-card p{color:var(--muted);font-size:.82rem;line-height:1.8;margin-bottom:18px}
+.schedule-meta{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);font-size:.72rem}
+.schedule-meta span{color:var(--muted)}.schedule-meta b{color:var(--white);text-align:right}
+.schedule-footnote{color:var(--muted);font-size:.7rem;line-height:1.7;margin-top:17px}
+.video-placeholder{padding:28px;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.video-placeholder span{font:700 2rem "Playfair Display",serif;color:var(--gold)}
+.video-placeholder b{font:700 1.2rem "Playfair Display",serif}
+.video-placeholder small{color:var(--muted);font-size:.72rem;line-height:1.7}
+.faq-list{display:grid;gap:11px;max-width:900px}
+.faq-item{padding:0 20px}
+.faq-item summary{cursor:pointer;list-style:none;padding:18px 30px 18px 0;font-weight:700;font-size:.83rem;position:relative}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:'+';position:absolute;right:0;top:14px;color:var(--gold);font-size:1.25rem}
+.faq-item[open] summary:after{content:'−'}
+.faq-item p{color:var(--muted);font-size:.76rem;line-height:1.85;padding:0 0 18px}
+@media(max-width:700px){.schedule-grid,.video-grid{grid-template-columns:1fr}}
+
+</style>
+
+<style id="private-admin-styles">
+#privateAdminPanel{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
+#privateAdminPanel.open{display:flex}
+.admin-card{width:min(680px,100%);max-height:92vh;overflow:auto;background:#0c1710;border:1px solid rgba(57,255,20,.45);border-radius:16px;padding:25px;box-shadow:0 25px 90px #000}
+.admin-card h3{font:700 1.6rem Sora,sans-serif;color:#b7ff9b;margin-bottom:8px}
+.admin-card p{color:#a6b9aa;font-size:.85rem;line-height:1.6;margin-bottom:18px}
+.admin-warning{border:1px solid #b88936;background:#6b4a151c;color:#f2d49b;padding:12px;border-radius:8px;font-size:.78rem;line-height:1.55;margin:14px 0 20px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-field{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.admin-field label{color:#b7ff9b;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.admin-field input,.admin-field select{width:100%;padding:12px;border-radius:7px;border:1px solid rgba(145,238,163,.25);background:#07100a;color:#f0fff2;font:inherit;outline:none}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.admin-actions button{padding:11px 16px;border-radius:7px;border:1px solid rgba(145,238,163,.3);background:#14251a;color:#f0fff2;font-weight:800;cursor:pointer}
+.admin-actions .primary{background:linear-gradient(115deg,#39ff14,#b7ff9b);color:#101810;border:0}
+#adminStatus{font-size:.8rem;color:#b7ff9b;margin-top:12px;min-height:1.2em}
+.admin-close{float:right;background:transparent;border:0;color:#b7ff9b;font-size:1.6rem;cursor:pointer}
+@media(max-width:560px){.admin-grid{grid-template-columns:1fr}.admin-card{padding:18px}}
+
+/* Refined heading scale — cleaner, more balanced hierarchy */
+.hero h1{font-size:clamp(2.9rem,5.8vw,5.4rem);line-height:.98}
+.section-head h2{font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.12}
+.about-copy h2{font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.12}
+.contact-copy h2{font-size:clamp(2rem,3.8vw,3.1rem);line-height:1.12}
+.countdown-copy h2{font-size:clamp(1.8rem,3.2vw,2.6rem)}
+.activity-card h3{font-size:1.05rem}
+.panel-head h3{font-size:1.05rem}
+@media(max-width:700px){
+  .hero h1{font-size:clamp(2.65rem,10vw,4.2rem)}
+  .section-head h2{font-size:clamp(1.75rem,7vw,2.35rem)}
+  .about-copy h2,.contact-copy h2{font-size:clamp(1.85rem,7vw,2.5rem)}
+}
+
+</style>
+
+<style>
+[hidden]{display:none!important} .tools{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:14px 0}.tools label{display:grid;gap:6px;flex:1;min-width:130px;color:var(--muted);font-size:.75rem} .tools input,.tools select,.admin-card textarea,.admin-card input,.admin-card select{max-width:100%;background:#07100a;color:var(--white);border:1px solid var(--line);border-radius:7px;padding:12px;font:inherit;min-height:44px}.tools button,.admin-card button{min-height:44px}.admin-card{width:min(900px,100%);max-height:94dvh;padding:clamp(16px,3vw,30px)}.admin-card h4{color:var(--gold2);margin:20px 0 10px}.admin-card button:disabled{opacity:.45;cursor:not-allowed}.admin-card label{display:block;color:var(--muted);font-size:.78rem}.admin-card .admin-field label{color:var(--gold2)}.admin-card .admin-actions{margin:12px 0}.admin-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}.admin-tabs button[aria-selected=true]{background:var(--gold2);color:#07100a}.admin-card .admin-actions button{font-size:.8rem}.admin-card p{margin-bottom:9px}.admin-status{position:sticky;bottom:0;background:#0c1710;padding:10px 0;z-index:2;border-top:1px solid var(--line)}.admin-photo-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.admin-photo{border:1px solid var(--line);padding:9px;border-radius:8px;min-width:0}.admin-photo img{width:100%;height:100px;object-fit:cover;background:#15241a}.admin-photo input[type=checkbox]{min-height:0;width:20px;height:20px;vertical-align:middle}.admin-photo button{font-size:.7rem}.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.cloud-photo{border:1px solid var(--line);background:#0d1911;color:var(--white);text-align:left;overflow:hidden;border-radius:8px;cursor:pointer}.cloud-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#17271b}.cloud-photo span{display:block;padding:10px;overflow-wrap:anywhere;font-size:.8rem}.cloud-gallery{margin-top:36px}.cloud-gallery h2{font-size:1.75rem}.lightbox-content{display:grid;justify-items:center;gap:10px;max-width:100%;color:white}.lightbox-content img{max-height:72dvh;object-fit:contain}.lightbox-content p{max-width:80vw;text-align:center;overflow-wrap:anywhere}.score-card{padding:20px 14px;border:1px solid var(--line);background:radial-gradient(ellipse at top,#1b3520,#09130c 75%);margin:15px 0 20px;border-radius:8px}.score-card h3{font-size:1.1rem;margin-bottom:16px}.score-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.score-row strong{overflow-wrap:anywhere}.score-bar{height:5px;background:#23352a;border-radius:6px;margin-top:6px;overflow:hidden}.score-bar i{display:block;background:var(--gold2);height:100%}.score-rank{color:var(--gold2);font-weight:bold}.champion{padding:16px;border:1px solid var(--gold2);margin-top:15px;text-align:center;background:#162b17;border-radius:7px}.member-photo{border-radius:45% 45% 8px 8px}.admin-link{font-size:.65rem;color:var(--muted)}.admin-card progress{width:100%;accent-color:var(--gold)}.admin-card hr{border:0;border-top:1px solid var(--line);margin:18px 0}.admin-result-list{max-height:240px;overflow:auto}.admin-result-list button{display:block;text-align:left;width:100%;margin:4px 0;overflow-wrap:anywhere}.admin-card button:focus-visible,.cloud-photo:focus-visible{outline:2px solid var(--gold2)}@media(max-width:760px){#privateAdminPanel{padding:7px}.admin-card{max-height:96dvh}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tools input,.tools select,.admin-card input,.admin-card select,.admin-card textarea{font-size:16px}.nav-links{top:70px}.admin-grid{grid-template-columns:1fr 1fr}.admin-card .admin-actions button{flex:1}.score-row{gap:7px}.score-row strong{font-size:.86rem}}@media(max-width:350px){.admin-grid{grid-template-columns:1fr}}
+#imageModal{z-index:4000}.contact-form button:disabled{opacity:.5;cursor:not-allowed}.admin-card .admin-grid>div{min-width:0}.admin-card select{width:100%}.member-photo img{object-position:center 35%}.nav-links{flex-wrap:wrap}
+
+/* Festival-first branding and results layout */
+.festival-title{font-size:clamp(5rem,11vw,9.4rem)!important;letter-spacing:-.085em;line-height:.86!important;margin:24px 0 15px!important}
+.festival-title span{font-size:.49em;letter-spacing:-.05em;line-height:1.1;margin-top:14px}
+.hero-text:before{content:'01 / ANNUAL ARTS FESTIVAL'}
+.festival-expansion{font:700 clamp(.66rem,1.2vw,.95rem) Sora,sans-serif;letter-spacing:.16em;color:var(--gold2);margin-bottom:22px}
+.festival-organiser{font-size:.75rem;color:var(--muted);margin-top:22px;line-height:1.6}.festival-organiser strong{color:var(--white)}
+.hero-meta{margin-top:24px}.brand-name{font-size:1rem;letter-spacing:.05em}.brand-sub{font-size:.51rem;letter-spacing:.1em}
+#updates .updates-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);align-items:start}#updates .results-panel{order:-1}
+#updates .section-head{margin-bottom:30px}
+@media(max-width:950px){.festival-title{font-size:clamp(4.5rem,11vw,7.5rem)!important}}
+@media(max-width:760px){#updates .updates-grid{grid-template-columns:1fr}.festival-title{font-size:clamp(4.5rem,16vw,7rem)!important}.hero-text{padding-left:15px}.brand-name{font-size:.88rem}.brand-sub{font-size:.45rem}}
+
+</style>
+<style>#imageModal.open{z-index:4000}#localStorageNotice{padding:10px;border:1px solid var(--line);border-radius:6px}</style>
+<style id="mobile-first-upgrade">
+.mobile-dock{display:none}
+@media(max-width:900px){
+ html{scroll-padding-top:76px;scroll-padding-bottom:84px}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+ .container{width:calc(100% - 32px);max-width:720px}
+ .nav-inner{height:66px;gap:12px}.brand{min-width:0;gap:10px}.brand-mark{width:32px;height:32px;flex:none}.brand-sub{font-size:.48rem;letter-spacing:.06em}.brand-name{font-size:.96rem}
+ .menu-toggle{display:grid;place-items:center;min-width:46px;height:46px;padding:0;font-size:1.4rem}
+ .nav-links{display:none;position:absolute;top:66px;left:0;width:100%;max-height:calc(100dvh - 140px);overflow:auto;overscroll-behavior:contain;padding:12px 20px;background:#09130e;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;flex-wrap:nowrap}
+ .nav-links.open{display:flex}.nav-links a{padding:14px 8px;min-height:46px;font-size:.78rem;border-bottom:1px solid #ffffff10;letter-spacing:.08em}.nav-cta{text-align:left}
+ .mobile-dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;z-index:1100;bottom:0;left:0;right:0;padding:5px 6px calc(5px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#07100af7;backdrop-filter:blur(12px);box-shadow:0 -6px 25px #0007}
+ .mobile-dock a,.mobile-dock button{display:flex;min-height:54px;min-width:0;align-items:center;justify-content:center;flex-direction:column;gap:4px;border:0;background:none;color:#c8d9ca;font:700 .68rem 'DM Sans',sans-serif;cursor:pointer;border-radius:9px;padding:5px 2px}.mobile-dock svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.mobile-dock [aria-current="location"]{color:var(--gold2);background:#39ff1412}.mobile-dock button{color:var(--gold2)}
+ body:has(#privateAdminPanel.open) .mobile-dock,body:has(#imageModal.open) .mobile-dock{visibility:hidden}
+ .section{padding:54px 0}.section-head{margin-bottom:24px}.section-head h2,.about-copy h2,.contact-copy h2{font-size:clamp(1.75rem,6vw,2.5rem);letter-spacing:-.045em}.section-head p,.about-copy p,.contact-copy p,.talex-copy,.hero-copy{font-size:.93rem;line-height:1.75}
+ .hero{min-height:0;padding:100px 0 40px}.hero-grid,.about-grid,.contact-grid{grid-template-columns:minmax(0,1fr);gap:24px}.hero-text{padding:0}.hero-text:before{display:none}.festival-title{font-size:clamp(3.9rem,16vw,7rem)!important;letter-spacing:-.075em}.festival-expansion{font-size:.73rem;letter-spacing:.10em}.hero-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:24px}.hero-actions .btn{width:100%;min-height:50px;white-space:normal;text-align:center}.hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}.meta-item strong{font-size:.82rem!important;overflow-wrap:anywhere}.meta-item span{font-size:.53rem;letter-spacing:.04em}.hero-visual{height:clamp(235px,57vw,400px);margin:0}.hero-frame{inset:0 7px 12px 7px}.hero-caption{left:22px;right:18px;bottom:31px}.hero-caption strong{font-size:1.1rem;max-width:230px}.floating-chip.one{left:0;top:12px}.floating-chip.two{right:0;bottom:12px;display:none}.floating-chip{padding:9px 12px}.floating-chip b{font-size:.9rem}
+ .countdown-wrap{gap:18px}.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:7px}.time-box{min-width:0;padding:12px 4px}.time-box strong{font-size:clamp(1.3rem,5vw,2.1rem)}.time-box span{font-size:.54rem;letter-spacing:.04em}
+ .committee-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.member-card{min-width:0;padding:9px;border-radius:10px}.member-photo{height:auto;aspect-ratio:4/4.5}.member-info{padding:12px 3px 5px}.member-info h3{font-size:1rem;line-height:1.3;overflow-wrap:anywhere}.member-info p{font-size:.72rem;line-height:1.45}.member-role{font-size:.57rem;line-height:1.45}.member-index{top:12px;right:12px}
+ .talex-shell{padding:22px 17px}.talex-top{flex-direction:column}.talex-logo{font-size:clamp(3.5rem,16vw,7rem);letter-spacing:-.08em}.talex-expansion{letter-spacing:.1em;line-height:1.6}.talex-side{border-left:0;border-top:1px solid var(--line);padding:16px 0 0;max-width:100%}.talex-bottom{gap:8px}.talex-bottom .btn{min-height:46px;width:100%}
+ #updates .updates-grid{grid-template-columns:minmax(0,1fr);gap:16px}.update-panel{min-width:0;padding:15px;border-radius:10px}.panel-head{gap:8px;flex-wrap:wrap}.panel-head h3{font-size:1.06rem}.results-heading{margin:8px 0 16px}.score-card{padding:16px 12px}.score-row{grid-template-columns:25px minmax(0,1fr) auto;gap:8px;min-height:58px}.score-row strong{font-size:.95rem;overflow-wrap:anywhere}.result-category-toggle{min-height:54px;padding:12px 10px;font-size:.74rem;letter-spacing:.04em}.result-category-name{gap:7px;min-width:0}.result-programmes{padding:0 7px 8px}.result-programme{min-height:48px;font-size:.82rem;line-height:1.35;gap:8px;padding:10px;overflow-wrap:anywhere}.result-programme span:first-child{min-width:0}.result-status-block{padding:10px;margin:10px 0}.inline-programme-results{margin:2px 0 9px;padding:8px}.winner-row{grid-template-columns:minmax(65px,.65fr) minmax(0,1.35fr);gap:8px;padding:9px 3px}.winner-name{overflow-wrap:anywhere;font-size:.86rem}.winner-position{font-size:.74rem}.result-event-title{flex-wrap:wrap}.result-note,.result-empty-list{font-size:.75rem;overflow-wrap:anywhere}
+ .schedule-grid,.video-grid,.activities-grid{grid-template-columns:minmax(0,1fr)}.schedule-card,.video-placeholder{padding:19px}.about-photo{height:270px}.contact-form{padding:16px}.contact-form input,.contact-form textarea{font-size:16px;min-height:48px}.contact-form .btn{width:100%;min-height:48px}.faq-item summary{min-height:50px;font-size:.9rem}.footer-inner{flex-direction:column;align-items:flex-start}.footer-copy{font-size:.72rem;line-height:1.6}#publishingLogin{min-height:44px}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}.gallery-item:first-child{grid-row:span 1}.gallery-caption{font-size:.6rem;left:9px;bottom:10px}.cloud-gallery{margin-top:25px}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cloud-photo span{font-size:.76rem;line-height:1.4;padding:9px}.tools{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:9px}.tools label{min-width:0}.tools input,.tools select,.tools button{width:100%;min-width:0;min-height:48px;font-size:16px}.tools button{font-size:.82rem}.modal{padding:12px}.modal-close{top:env(safe-area-inset-top,12px);right:8px;width:48px;height:48px;z-index:2}.lightbox-content{width:100%;max-height:92dvh;overflow:auto}.lightbox-content img{max-height:65dvh;max-width:100%}.lightbox-content p{max-width:100%;font-size:.9rem}#photoNav{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:360px}
+ /* Full-screen, touch-friendly admin. Existing records and storage logic are unchanged. */
+ #privateAdminPanel{padding:0;align-items:stretch;justify-content:stretch;overflow:hidden;background:#0c1710;backdrop-filter:none}#privateAdminPanel.open{display:flex}
+ #privateAdminPanel .admin-card{width:100%;max-width:none;max-height:none;height:100%;height:100dvh;min-height:0;overflow:auto;overscroll-behavior:contain;border:0;border-radius:0;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:none;scroll-padding-top:80px;scroll-padding-bottom:75px}
+ .admin-card h3{font-size:1.35rem;padding-right:48px;line-height:1.25}.admin-card h4{font-size:1.05rem;margin:19px 0 12px}.admin-card p{font-size:.85rem;line-height:1.5;overflow-wrap:anywhere}.admin-card .admin-close{display:grid;place-items:center;width:48px;height:48px;margin:-5px -3px 4px 8px;border:1px solid var(--line);border-radius:9px;font-size:1.55rem}.admin-card .admin-field{gap:7px;margin:12px 0}.admin-card .admin-field label,.admin-card label{font-size:.82rem;line-height:1.4}.admin-card input,.admin-card select,.admin-card textarea{font-size:16px!important;width:100%;min-width:0;min-height:49px;padding:12px;border-radius:9px}.admin-card input[type=file]{padding:10px;font-size:14px!important;overflow:hidden}.admin-card input[type=file]::file-selector-button{background:#203626;color:#efffef;border:1px solid var(--line);border-radius:6px;padding:10px;margin-right:8px;cursor:pointer}.admin-card .admin-grid{grid-template-columns:minmax(0,1fr);gap:0}.admin-card .admin-field>.admin-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px}.admin-card .admin-field>.admin-grid label{margin-bottom:6px}.admin-card #tab-results>.admin-field{padding:13px;background:#101f15;border:1px solid var(--line);border-radius:10px}.admin-card #tab-results>.admin-field>label{font-size:.89rem;color:var(--gold2)}.admin-card button{min-height:48px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}.admin-card .admin-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.admin-card .admin-actions button{padding:11px 8px;font-size:.83rem}.admin-card .admin-actions .primary{grid-column:1/-1;min-height:52px}.admin-card .admin-tabs{position:sticky;top:0;z-index:5;background:#0c1710;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:8px 0;margin:12px 0 18px;box-shadow:0 6px 10px #0c1710}.admin-card .admin-tabs button{font-size:.73rem;padding:8px 4px;min-height:44px}.admin-card .admin-tabs #adminLogout{grid-column:1/-1;min-height:40px;padding:8px}.admin-card .admin-result-list{max-height:42dvh}.admin-card .admin-result-list button{padding:12px;min-height:48px;background:#14251a;color:var(--white);border:1px solid var(--line);border-radius:8px;font-size:.83rem}.admin-card #adminStatus{position:sticky;bottom:0;z-index:6;margin:16px 0 0;padding:12px 9px;background:#0c1710;border-top:1px solid var(--line);box-shadow:0 -5px 12px #0c1710;font-size:.84rem}.admin-card #adminStatus:empty{display:none}.admin-card #resultPreview{overflow-wrap:anywhere;line-height:1.6;font-size:.9rem;color:var(--gold2)}.admin-card progress{height:14px}.admin-photo-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-photo{padding:8px;overflow:hidden}.admin-photo img{height:auto;aspect-ratio:4/3}.admin-photo label{display:flex;align-items:center;gap:7px;min-height:44px}.admin-photo input[type=checkbox]{width:24px;height:24px;min-height:24px;flex:none;accent-color:var(--gold)}.admin-photo p{overflow-wrap:anywhere;font-size:.74rem}.admin-photo button{width:100%;margin:3px 0;background:#14251a;color:var(--white);border:1px solid var(--line);border-radius:7px;font-size:.75rem}.admin-card #loginHelp{margin-top:18px}.admin-card #localLogin{max-width:460px;margin:20px auto}.admin-card #localLogin .admin-actions{grid-template-columns:1fr}
+ .reveal{opacity:1;transform:none;transition:none}.tilt{transform:none!important}body:after,.hero:before{animation:none;filter:blur(18px)}.ticker-track{animation-duration:38s}
+}
+@media(max-width:360px){.container{width:calc(100% - 24px)}.brand-sub{font-size:.42rem}.brand-name{font-size:.84rem}.brand-mark{width:29px;height:29px}.admin-card .admin-tabs button{font-size:.67rem}.member-info h3{font-size:.9rem}.update-panel{padding:11px}.hero-caption strong{font-size:.98rem}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+ <div class="container nav-inner">
+  <a class="brand" href="#home" aria-label="TALEX festival home">
+   <div class="brand-mark"><span>T</span></div>
+   <div><div class="brand-name">TALEX <span class="gold">2K26–27</span></div><div class="brand-sub">TALENT EXPLORING AND SHOWING</div></div>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <div class="nav-links" id="navLinks">
+   <a href="#home">HOME</a><a href="#committee">COMMITTEE</a><a href="#talex">FESTIVAL</a><a href="#updates">RESULTS</a>
+   <a href="#schedule">SCHEDULE</a><a href="#gallery">GALLERY</a><a href="#videos">VIDEOS</a>
+   <a href="#activities">ACTIVITIES</a><a href="#about">ORGANISER</a><a href="#faq">FAQ</a>
+   <a class="nav-cta" href="#contact">CONTACT ↗</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="hero-text reveal">
+   <div class="kicker">MARKAZ EMIRATES HOME · 2K26–27</div>
+   <h1 class="festival-title">TALEX<span>2K26–27</span></h1>
+   <div class="festival-expansion">TALENT EXPLORING AND SHOWING</div>
+   <p class="hero-copy">The annual arts and talents festival of Markaz Emirates Home. Explore the competitions, celebrate creativity, follow the group standings and discover every achievement.</p>
+   <div class="hero-actions">
+    <a class="btn btn-gold" href="#updates">View Results &amp; Leaderboard ↗</a>
+    <a class="btn btn-ghost" href="#schedule">Explore Programmes</a>
+   </div>
+   <p class="festival-organiser">Organised by <strong>Ifshaussunna Students’ Union</strong></p>
+   <div class="hero-meta">
+    <div class="meta-item"><strong>26 Dec 2026</strong><span>Festival Date</span></div>
+    <div class="meta-item"><strong>3 Groups</strong><span>Competition</span></div>
+    <div class="meta-item"><strong>Many Talents</strong><span>One Community</span></div>
+   </div>
+  </div>
+  <div class="hero-visual reveal">
+   <div class="hero-frame tilt">
+    <img src="images/union-hero.jpg" alt="Festival event photograph" onerror="this.style.display='none'">
+   </div>
+   <div class="floating-chip one"><b>EXPLORE · CREATE</b><span>Discover your talent</span></div>
+   <div class="floating-chip two"><b>PERFORM · INSPIRE</b><span>Celebrate achievement</span></div>
+   <div class="hero-caption"><small>THE SPIRIT OF TALEX</small><strong>Discover talent. Celebrate expression.</strong></div>
+  </div>
+ </div>
+</header>
+
+<div class="ticker" aria-label="Festival values">
+ <div class="ticker-track">
+  <span>Unity <i>✦</i></span><span>Leadership <i>✦</i></span><span>Creativity <i>✦</i></span><span>Excellence <i>✦</i></span><span>TALEX · Talent Exploring and Showing <i>✦</i></span>
+  <span>Unity <i>✦</i></span><span>Leadership <i>✦</i></span><span>Creativity <i>✦</i></span><span>Excellence <i>✦</i></span><span>TALEX · Talent Exploring and Showing <i>✦</i></span>
+ </div>
+</div>
+
+<section class="section countdown-section" id="countdown">
+ <div class="container countdown-wrap">
+  <div class="countdown-copy reveal"><div class="kicker">THE NEXT BIG MOMENT</div><h2>Countdown to TALEX.</h2><p id="countdownMessage">The countdown to our annual celebration is underway. TALEX is scheduled for 26 December 2026 at 5:00 PM.</p></div>
+  <div class="countdown reveal" aria-live="polite">
+   <div class="time-box"><strong id="days">--</strong><span>Days</span></div>
+   <div class="time-box"><strong id="hours">--</strong><span>Hours</span></div>
+   <div class="time-box"><strong id="minutes">--</strong><span>Minutes</span></div>
+   <div class="time-box"><strong id="seconds">--</strong><span>Seconds</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="committee">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">THE ORGANISING UNION</div><h2>Meet the Union Committee.</h2>
+   <p>Meet the students serving in the Ifshaussunna Students Union committee for 2K26–27. Each role supports the planning, coordination and responsible running of union activities.</p>
+   <div class="gold-line"></div>
+   <p style="font-size:.72rem">Committee photographs and role details can be updated as the official team information is finalised.</p>
+  </div>
+  <div class="committee-grid">
+   <article class="member-card tilt reveal"><span class="member-index">01</span><div class="member-photo"><span class="initials">FH</span><img src="images/faizan-hafiz.jpg" alt="Faizan Hafiz" onerror="this.style.display='none'"></div><div class="member-info"><div class="member-role">President</div><h3>Faizan Hafiz</h3><p>Provides overall direction and represents the union.</p></div></article>
+   <article class="member-card tilt reveal"><span class="member-index">02</span><div class="member-photo"><span class="initials">OF</span><img src="images/owaise-farooq.jpg" alt="Owaise Farooq" onerror="this.style.display='none'"></div><div class="member-info"><div class="member-role">General Secretary</div><h3>Owaise Farooq</h3><p>Coordinates communication, records and union planning.</p></div></article>
+   <article class="member-card tilt reveal"><span class="member-index">03</span><div class="member-photo"><span class="initials">IA</span><img src="images/ibrar-ahmad.jpg" alt="Ibrar Ahmad" onerror="this.style.display='none'"></div><div class="member-info"><div class="member-role">Vice President</div><h3>Ibrar Ahmad</h3><p>Supports the president and committee in union responsibilities.</p></div></article>
+   <article class="member-card tilt reveal"><span class="member-index">04</span><div class="member-photo"><span class="initials">MZ</span><img src="images/moqadas-zahoor.jpg" alt="Moqadas Zahoor" onerror="this.style.display='none'"></div><div class="member-info"><div class="member-role">Vice President</div><h3>Moqadas Zahoor</h3><p>Supports the president and committee in union responsibilities.</p></div></article>
+   <article class="member-card tilt reveal"><span class="member-index">05</span><div class="member-photo"><span class="initials">IA</span><img src="images/ibrar-ali.jpg" alt="Ibrar Ali" onerror="this.style.display='none'"></div><div class="member-info"><div class="member-role">Finance Secretary</div><h3>Ibrar Ali</h3><p>Supports responsible financial planning and record-keeping.</p></div></article>
+   <article class="member-card tilt reveal"><span class="member-index">06</span><div class="member-photo"><span class="initials">MA</span><img src="images/mukhtar-ahmad.jpg" alt="Mukhtar Ahmad" onerror="this.style.display='none'"></div><div class="member-info"><div class="member-role">Joint Secretary</div><h3>Mukhtar Ahmad</h3><p>Assists with organising and coordinating union programmes.</p></div></article>
+   <article class="member-card tilt reveal"><span class="member-index">07</span><div class="member-photo"><span class="initials">AA</span><img src="images/aftab-ahmad.jpg" alt="Aftab Ahmad" onerror="this.style.display='none'"></div><div class="member-info"><div class="member-role">Joint Secretary</div><h3>Aftab Ahmad</h3><p>Assists with organising and coordinating union programmes.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="section talex-section" id="talex">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">ABOUT THE FESTIVAL</div>
+   <h2>Discover talent. Celebrate expression.</h2>
+   <p>An annual platform for students to explore their abilities and present their talents with confidence.</p>
+  </div>
+  <div class="talex-shell reveal">
+   <div class="talex-top">
+    <div>
+     <div class="talex-logo">TALEX</div>
+     <div class="talex-expansion">TALENT EXPLORING AND SHOWING</div>
+     <p class="talex-copy">TALEX means <strong>Talent Exploring and Showing</strong>. Organised annually by Ifshaussunna Students Union, the festival is designed to help students identify their interests, develop their abilities and share their talents with the wider student community. Its competitions and creative programmes make space for preparation, participation, teamwork and the joy of achievement. TALEX is not only about winning; it is also about having the courage to take part, learning from one another and giving every talent an opportunity to be seen.</p>
+    </div>
+    <div class="talex-side"><strong>Explore.<br>Participate.<br>Achieve.</strong><span>A yearly celebration of student ability, imagination, effort and positive competition.</span></div>
+   </div>
+   <div class="talex-bottom">
+    <span class="talex-pill">Annual Arts Festival</span><span class="talex-pill">Student Talent</span><span class="talex-pill">Creativity & Culture</span>
+    <a class="btn btn-gold" href="#gallery">View Festival Gallery ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="updates" style="background:linear-gradient(180deg,#09130d,#050907)">
+ <div class="container">
+  <div class="section-head reveal"><div class="kicker">TALEX RESULTS CENTRE</div><h2>Results, leaderboard & notices.</h2><p>Follow the three competing groups, explore published competition results and check the latest confirmed festival announcements.</p></div>
+  <div class="updates-grid">
+   <div class="update-panel reveal">
+    <div class="panel-head"><h3>Festival Announcements</h3><span class="kicker" style="font-size:.58rem">NOTICEBOARD</span></div>
+    <div id="announcementList"></div>
+   </div>
+   <div class="update-panel results-panel reveal">
+    <div class="panel-head"><h3>Competition Results</h3><span class="kicker" style="font-size:.58rem">TALEX</span></div>
+    <div class="results-heading">
+     <div class="kicker">TALEX · 2K26–27</div>
+     <h4>Competition Results</h4>
+     <p>Celebrating talent, inspiring excellence</p>
+    </div>
+    <div class="result-category-list" id="programmeList" aria-label="Senior On Stage, Junior On Stage, General On Stage, Senior Off Stage, Junior Off Stage and General Off Stage results"></div>
+    <div class="result-prompt" id="resultsPrompt"><strong>SELECT A DIVISION</strong>Choose a division to view its published and pending programme results.</div>
+    <div class="result-list" id="resultsBody" aria-live="polite" hidden></div>
+    <p class="result-note">Only committee-confirmed winners should be marked as published. All programmes start as unpublished until their results are entered and verified.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section schedule-section" id="schedule">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">PLAN AHEAD</div>
+   <h2>Programmes & schedule.</h2>
+   <p>Keep this page as the central place for dates, timings, venues and participation instructions. Details will be published here once confirmed by the union committee.</p>
+  </div>
+  <div class="schedule-grid">
+   <article class="schedule-card reveal">
+    <span class="schedule-tag">ANNUAL FESTIVAL · TALEX</span>
+    <h3>Talent Exploring and Showing</h3>
+    <p>Competition categories, reporting times, event order and venue instructions will be listed here when the official festival timetable is ready.</p>
+    <div class="schedule-meta"><span>Festival date</span><b>26 December 2026</b></div>
+    <div class="schedule-meta"><span>Start time</span><b>5:00 PM</b></div>
+    <div class="schedule-meta"><span>Venue</span><b>To be confirmed</b></div>
+   </article>
+   <article class="schedule-card reveal">
+    <span class="schedule-tag">UNION ACTIVITIES</span>
+    <h3>Meetings & special programmes</h3>
+    <p>Notices for student gatherings, union meetings and other institution programmes will be added with the relevant date, time and venue.</p>
+    <div class="schedule-meta"><span>Dates & timings</span><b>To be announced</b></div>
+    <div class="schedule-meta"><span>Venue</span><b>As stated in each notice</b></div>
+    <div class="schedule-meta"><span>Updates</span><b>Union noticeboard</b></div>
+   </article>
+  </div>
+  <p class="schedule-footnote">Please follow the latest union announcement for any changes. Do not rely on an unconfirmed or draft schedule.</p>
+ </div>
+</section>
+
+<section class="section" id="gallery">
+ <div class="container">
+  <div class="section-head reveal"><div class="kicker">MOMENTS & MEMORIES</div><h2>TALEX in pictures.</h2><p>Explore festival performances, competitions, celebrations and memorable moments. Additional official student activity photographs may also appear here.</p></div>
+  <div class="gallery-grid" id="legacyGallery">
+   <div class="gallery-item reveal"><img src="images/gallery-1.jpg" onerror="this.closest('.gallery-item').hidden=true" alt="Festival stage"><span class="gallery-caption">FESTIVAL MOMENTS</span></div>
+   <div class="gallery-item reveal"><img src="images/gallery-2.jpg" onerror="this.closest('.gallery-item').hidden=true" alt="Live event"><span class="gallery-caption">LIVE PERFORMANCES</span></div>
+   <div class="gallery-item reveal"><img src="images/gallery-3.jpg" onerror="this.closest('.gallery-item').hidden=true" alt="Student group"><span class="gallery-caption">TOGETHERNESS</span></div>
+   <div class="gallery-item reveal"><img src="images/gallery-4.jpg" onerror="this.closest('.gallery-item').hidden=true" alt="Friends"><span class="gallery-caption">UNION MEMORIES</span></div>
+   <div class="gallery-item reveal"><img src="images/gallery-5.jpg" onerror="this.closest('.gallery-item').hidden=true" alt="Programme"><span class="gallery-caption">SPECIAL PROGRAMMES</span></div>
+  </div>
+  <div id="cloudGallery" class="cloud-gallery">
+   <div class="section-head"><div class="kicker">OFFICIAL TALEX COLLECTION</div><h2>Festival photographs.</h2></div>
+   <div class="tools"><label>Category <select id="galleryCategory"><option value="">All categories</option></select></label><label>Search <input id="gallerySearch" type="search" placeholder="Search captions"></label><button class="btn btn-ghost" id="galleryReload">Refresh</button></div>
+   <p id="galleryStatus" class="result-note" role="status"></p><div id="photoGrid" class="photo-grid"></div><div class="tools"><button id="galleryMore" class="btn btn-ghost" hidden>Load more photos</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="section video-section" id="videos">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">WATCH & REMEMBER</div>
+   <h2>Video highlights.</h2>
+   <p>A place for festival recaps, programme recordings and selected moments from the union year. Add only videos approved for public sharing.</p>
+  </div>
+  <div class="video-grid">
+   <article class="video-placeholder reveal"><span>01</span><b>TALEX Highlights</b><small>A festival recap can be added here after the event video is ready.</small></article>
+   <article class="video-placeholder reveal"><span>02</span><b>Union Programmes</b><small>Selected recordings from union activities and special programmes can appear here.</small></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="activities" style="background:linear-gradient(180deg,#071009,#09130d)">
+ <div class="container">
+  <div class="section-head reveal"><div class="kicker">STUDENT ACTIVITIES</div><h2>Beyond the festival.</h2><p>The union encourages a balanced student experience through learning, creative expression, teamwork and active participation.</p></div>
+  <div class="activities-grid">
+   <article class="activity-card tilt reveal"><div class="activity-num">01</div><h3>Arts & Culture</h3><p>Creating opportunities to express ideas, appreciate culture and take part in the annual TALEX arts and talents festival.</p></article>
+   <article class="activity-card tilt reveal"><div class="activity-num">02</div><h3>Education</h3><p>Supporting curiosity, knowledge-sharing, reading and thoughtful discussion alongside classroom learning.</p></article>
+   <article class="activity-card tilt reveal"><div class="activity-num">03</div><h3>Leadership</h3><p>Giving students opportunities to take initiative, work with others and practise responsible leadership.</p></article>
+   <article class="activity-card tilt reveal"><div class="activity-num">04</div><h3>Social Service</h3><p>Promoting kindness, mutual support and a sense of responsibility towards the people around us.</p></article>
+   <article class="activity-card tilt reveal"><div class="activity-num">05</div><h3>Literary Activities</h3><p>Encouraging students to strengthen communication through languages, writing, public speaking and discussion.</p></article>
+   <article class="activity-card tilt reveal"><div class="activity-num">06</div><h3>Special Programmes</h3><p>Building connection and shared memories through meaningful gatherings and institution programmes.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="container about-grid">
+  <div class="about-photo reveal tilt">
+   <img src="images/institution.jpg" alt="Markaz Emirates Home" onerror="this.style.display='none'">
+   <div class="photo-stamp"><b>Stronger Together</b><span>MARKAZ EMIRATES HOME</span></div>
+  </div>
+  <div class="about-copy reveal">
+   <div class="kicker">THE FESTIVAL ORGANISER</div>
+   <h2>Behind TALEX: Ifshaussunna.</h2>
+   <div class="gold-line"></div>
+   <p>Ifshaussunna Students Union is the student organisation of Markaz Emirates Home for the 2K26–27 year. It brings students together around a shared purpose: to take part, contribute ideas, discover abilities and make student life more active and meaningful. Through its committee, activities and annual TALEX festival, the union aims to create opportunities for participation, cooperation and personal growth.</p>
+   <div class="values">
+    <div class="value"><b>01 · Our Purpose</b><span>Encourage students to participate, contribute and take responsibility.</span></div>
+    <div class="value"><b>02 · Our Vision</b><span>A united student community where every ability has room to grow.</span></div>
+    <div class="value"><b>03 · Our Values</b><span>Respect, cooperation, creativity and commitment.</span></div>
+    <div class="value"><b>04 · Our Approach</b><span>Learn together, take initiative and celebrate sincere effort.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section faq-section" id="faq">
+ <div class="container">
+  <div class="section-head reveal">
+   <div class="kicker">QUICK INFORMATION</div>
+   <h2>Frequently asked questions.</h2>
+   <p>Useful answers about TALEX, its organiser and festival information.</p>
+  </div>
+  <div class="faq-list reveal">
+   <details class="faq-item"><summary>What does TALEX mean?</summary><p>TALEX stands for Talent Exploring and Showing. It is the annual arts and talents festival organised by Ifshaussunna Students Union.</p></details>
+   <details class="faq-item"><summary>Who organises TALEX?</summary><p>Ifshaussunna Students Union is the student organisation of Markaz Emirates Home for the 2K26–27 year. The union brings students together through leadership, participation, activities and shared responsibilities.</p></details>
+   <details class="faq-item"><summary>How can I find the TALEX programme schedule?</summary><p>Check the Programmes & Schedule section and the festival noticeboard. Event timings and instructions should be treated as final only when officially announced.</p></details>
+   <details class="faq-item"><summary>How do I view competition results?</summary><p>Go to Results, Leaderboard & Notices and choose the relevant on-stage or off-stage division, then check the separate published and pending programme lists.</p></details>
+   <details class="faq-item"><summary>Can I send a message through this website?</summary><p>Yes. Use the contact form to submit a suggestion directly once the submission service is connected. Alternatively, email owaisefarooq855@gmail.com.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="section contact-section" id="contact">
+ <div class="container contact-grid">
+  <div class="contact-copy reveal">
+   <div class="kicker">CONTACT TALEX</div><h2>Get in touch.</h2>
+   <p>Have a question, a suggestion or information to share about TALEX? Use the message form to contact the union team. Your message or suggestion will be addressed to the union email shown in the contact form.</p>
+   <div class="contact-detail">
+    <div><span>FESTIVAL ORGANISER</span><b>Ifshaussunna Students Union 2K26–27</b></div>
+    <div><span>INSTITUTION</span><b>Markaz Emirates Home</b></div>
+    <div><span>ANNUAL FESTIVAL</span><b>TALEX – Talent Exploring and Showing</b></div>
+   </div>
+  </div>
+  <form class="contact-form reveal" id="contactForm">
+   <h3>Send a Message</h3>
+   <input id="senderName" name="name" maxlength="100" type="text" placeholder="Your name" required>
+   <input id="senderEmail" name="email" maxlength="254" type="email" placeholder="Your email address" required>
+   <input id="senderSubject" name="subject" maxlength="160" type="text" placeholder="Subject" required>
+   <textarea id="senderMessage" name="message" maxlength="4000" placeholder="Write your message..." required></textarea>
+   <button class="btn btn-gold" type="submit" style="width:100%">Send Message ↗</button>
+   <small><span id="contactStatus" role="status">The message form opens your email application. Internet is required to send email.</span> <a href="mailto:owaisefarooq855@gmail.com">Email the union directly.</a></small>
+  </form>
+ </div>
+</section>
+
+<footer><div class="container footer-inner"><div class="footer-brand">TALEX <span>2K26–27</span></div><div class="footer-copy">© 2026–27 · Organised by Ifshaussunna Students’ Union · Markaz Emirates Home</div><span class="footer-copy">Local edition · this device only</span><button type="button" id="publishingLogin" class="btn btn-ghost" style="padding:8px 12px;font-size:.65rem">Publishing login</button></div></footer>
+<nav class="mobile-dock" aria-label="Mobile quick navigation">
+<a href="#home" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>Home</a>
+<a href="#updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v5a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v5m-5 4h10m-8-4h6v4"/></svg>Results</a>
+<a href="#gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m4 18 5-5 3 3 4-6 5 7"/></svg>Gallery</a>
+<button type="button" id="mobilePublishing" aria-label="Open publishing login"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Admin</button>
+</nav>
+
+<div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-label="Gallery image preview"><button class="modal-close" id="modalClose" aria-label="Close preview">×</button><div class="lightbox-content"><img id="modalImage" alt="Gallery enlarged preview"><p id="photoCaption"></p><div class="tools" id="photoNav" hidden><button id="photoPrev" class="btn btn-ghost">Previous</button><button id="photoNext" class="btn btn-ghost">Next</button></div></div></div>
+
+
+<script>
+/* ==========================================================
+   WEBSITE SETTINGS
+   1. Set the real TALEX date in YYYY-MM-DDTHH:MM:SS format.
+      Example: "2027-01-15T09:00:00+05:30"
+      Keep null until the official date is confirmed.
+   2. Add your union email address to CONTACT_EMAIL.
+   3. Edit announcements and results when official updates arrive.
+   ========================================================== */
+const WEBSITE_SETTINGS = {
+  talexDate:"2026-12-26T17:00:00+05:30",
+  contactEmail: "owaisefarooq855@gmail.com"
+};
+
+const announcements = [
+  {date:"TALEX NOTICEBOARD", title:"No new announcement has been published", text:"Confirmed festival notices, schedule changes and important updates will appear here when they are released by the committee."}
+];
+
+// PROGRAMME CATALOGUE. Set published:true only after the committee confirms results.
+// Add winner names in the winners object when publishing a programme.
+const resultDivisions = [
+  {
+    name: "Senior On Stage",
+    groups: {
+      "Language & Translation": ["Urdu to English Translation", "English to Urdu Translation", "English to Arabic Translation", "Arabic to English Translation", "Urdu to Arabic Translation", "Arabic to Urdu Translation", "Urdu Poem Writing", "English Poem", "Hindi Poem", "Naat Mushara"],
+      "Essay & Creative Writing": ["Urdu Essay Writing", "English Essay Writing", "Arabic Essay", "Hindi Essay", "Urdu Story Writing", "English Story Writing", "Arabic Story", "Hindi Story", "Flash Fiction", "Caption Writing", "Slogan Writing", "Relay Chain Story"],
+      "Reading & Vocabulary": ["English Reading", "Arabic Reading", "English Vocabulary", "Arabic Vocabulary", "Urdu Vocabulary", "Spelling Bee", "Rote Master"],
+      "Islamic & Religious Programmes": ["Hifz", "Hizb", "Adhan", "Qirath", "Waaz Bayan", "Urdu Naat", "Urdu Manqabat"],
+      "Art & Visual Creativity": ["Colour Painting", "Pencil Drawing", "Poster Making", "Handwriting – Urdu", "Handwriting – English", "Handwriting – Hindi", "Handwriting – Arabic", "Picture Story Development", "Spot the Difference", "Spot Magazine"],
+      "Knowledge & Intelligence": ["Quiz", "IQ Test", "Memory Test", "Word Power"],
+      "Poetry & Literary Performances": ["Urdu Poem"],
+      "Speech & Public Speaking": ["Urdu Speech", "English Speech", "Extempore Urdu", "Extempore English", "Walk Talk"],
+      "Storytelling": ["Urdu Story", "English Story"],
+      "On-stage Translation": ["Translation English to Urdu", "Translation English to Arabic"]
+    }
+  },
+  {
+    name: "Junior On Stage",
+    groups: {
+      "Language & Translation": ["Urdu to English Translation", "English to Urdu Translation", "English to Arabic Translation", "Arabic to English Translation", "Urdu to Arabic Translation", "Arabic to Urdu Translation", "Urdu Poem Writing", "English Poem", "Hindi Poem", "Naat Mushara"],
+      "Essay & Creative Writing": ["Urdu Essay Writing", "English Essay Writing", "Arabic Essay", "Hindi Essay", "Urdu Story Writing", "English Story Writing", "Arabic Story", "Hindi Story", "Flash Fiction", "Caption Writing", "Slogan Writing", "Relay Chain Story"],
+      "Reading & Vocabulary": ["English Reading", "Arabic Reading", "English Vocabulary", "Arabic Vocabulary", "Urdu Vocabulary", "Spelling Bee", "Rote Master"],
+      "Islamic & Religious Programmes": ["Hifz", "Hizb", "Adhan", "Qirath", "Waaz Bayan", "Urdu Naat", "Urdu Manqabat"],
+      "Art & Visual Creativity": ["Colour Painting", "Pencil Drawing", "Poster Making", "Handwriting – Urdu", "Handwriting – English", "Handwriting – Hindi", "Handwriting – Arabic", "Picture Story Development", "Spot the Difference", "Spot Magazine"],
+      "Knowledge & Intelligence": ["Quiz", "IQ Test", "Memory Test", "Word Power"],
+      "Poetry & Literary Performances": ["Urdu Poem"],
+      "Speech & Public Speaking": ["Urdu Speech", "English Speech", "Extempore Urdu", "Extempore English", "Walk Talk"],
+      "Storytelling": ["Urdu Story", "English Story"],
+      "On-stage Translation": ["Translation English to Urdu", "Translation English to Arabic"]
+    }
+  },
+  {
+    name: "General On Stage",
+    groups: {
+      "Group Performances": ["Qawwali", "Group Song"],
+      "Naat & Devotional Programmes": ["Burdha Sharif", "Arabic Naat", "English Naat", "Salam E Raza", "Nasheeda Arabic"]
+    }
+  },
+  {
+    name: "Senior Off Stage",
+    groups: {
+      "Senior Off Stage Programmes": [
+        "Urdu to English Translation",
+        "English to Urdu Translation",
+        "Urdu Poem Writing",
+        "Urdu Essay Writing",
+        "Urdu Story Writing",
+        "English Story Writing",
+        "English Essay Writing",
+        "Handwriting Hindi",
+        "Handwriting English",
+        "Handwriting Arabic",
+        "Colour Painting",
+        "English Reading",
+        "Arabic Vocabulary",
+        "Arabic Story",
+        "English to Arabic Translation",
+        "Hindi Story",
+        "Hindi Poem",
+        "Spot the Difference",
+        "English Poem",
+        "Caption Writing",
+        "Hifz",
+        "Spelling Bee",
+        "Slogan Writing",
+        "English Vocabulary",
+        "IQ Test",
+        "Arabic Reading",
+        "Flash Fiction",
+        "Urdu to Arabic Translation"
+      ]
+    }
+  },
+  {
+    name: "Junior Off Stage",
+    groups: {
+      "Junior Off Stage Programmes": [
+        "Urdu to English Translation",
+        "English to Urdu Translation",
+        "Urdu Poem Writing",
+        "Urdu Essay Writing",
+        "Urdu Story Writing",
+        "English Story Writing",
+        "English Essay Writing",
+        "Handwriting Hindi",
+        "Handwriting English",
+        "Handwriting Arabic",
+        "Colour Painting",
+        "English Reading",
+        "Urdu Vocabulary",
+        "Arabic Essay",
+        "Arabic to English Translation",
+        "Hindi Story",
+        "Hindi Essay",
+        "Spot the Difference",
+        "English Poem",
+        "Writing Speed",
+        "Pencil Drawing",
+        "Spelling Bee",
+        "Slogan Writing",
+        "English Vocabulary",
+        "IQ Test",
+        "Arabic Reading",
+        "Rote Master",
+        "Arabic to Urdu Translation"
+      ]
+    }
+  },
+  {
+    name: "General Off Stage",
+    groups: {
+      "General Off Stage Programmes": [
+        "Participate",
+        "Quiz",
+        "Poster Making",
+        "Hizb",
+        "Adhan",
+        "Picture Story Development",
+        "Spot Magazine",
+        "Word Power",
+        "Naat Mushara",
+        "Memory Test",
+        "Relay Chain Story"
+      ]
+    }
+  }
+];
+
+// Public result records are fetched from Supabase; no demo winners are stored.
+const resultRecords = {};
+// SAFELY ESCAPE TEXT BEFORE ADDING IT TO THE PAGE
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+// RENDER ANNOUNCEMENTS
+function renderAnnouncements() {
+  const host = document.getElementById("announcementList");
+
+  host.innerHTML = announcements.map(item => `
+    <article class="notice">
+      <time>${escapeHTML(item.date)}</time>
+      <h4>${escapeHTML(item.title)}</h4>
+      <p>${escapeHTML(item.text)}</p>
+    </article>
+  `).join("");
+}
+
+// Show each competition division separately. Each division separates published and pending programmes.
+function renderProgrammeButtons() {
+  const list = document.getElementById("programmeList");
+  if (!list) return;
+  list.innerHTML = resultDivisions.map((division, index) => `
+    <div class="result-category result-division" data-division="${escapeHTML(division.name)}" aria-expanded="false">
+      <button class="result-category-toggle" type="button" aria-expanded="false">
+        <span class="result-category-name"><span class="result-category-count">${String(index + 1).padStart(2, "0")}</span>${escapeHTML(division.name)}</span>
+        <span class="result-category-arrow" aria-hidden="true">›</span>
+      </button>
+      <div class="result-programmes" hidden></div>
+    </div>`).join("");
+}
+
+function getProgrammeMarkup(division, groups, published) {
+  const rows = [];
+  Object.entries(groups).forEach(([group, names]) => {
+    const matches = names.filter(name => Boolean(resultRecords[`${division}|${name}`]?.published) === published);
+    if (!matches.length) return;
+    rows.push(`<div class="result-group-title">${escapeHTML(group)}</div>`);
+    matches.forEach(name => {
+      rows.push(`<button class="result-programme" type="button" data-division="${escapeHTML(division)}" data-programme="${escapeHTML(name)}">${escapeHTML(name)}<span aria-hidden="true">${published ? "→" : "·"}</span></button>`);
+    });
+  });
+  return rows.length ? rows.join("") : `<div class="result-empty-list">${published ? "No results have been published in this division yet." : "All programme results in this division have been published."}</div>`;
+}
+
+function renderDivision(divisionName, target) {
+  const division = resultDivisions.find(item => item.name === divisionName);
+  if (!division || !target) return;
+  target.innerHTML = `
+    <div class="result-status-block">
+      <div class="result-status-title published"><span>✓ Published Results</span><small>OFFICIAL RESULTS</small></div>
+      ${getProgrammeMarkup(divisionName, division.groups, true)}
+    </div>
+    <div class="result-status-block">
+      <div class="result-status-title pending"><span>◷ Results Not Published</span><small>AWAITING UPDATE</small></div>
+      ${getProgrammeMarkup(divisionName, division.groups, false)}
+    </div>`;
+}
+
+function renderResults(divisionName, programme, host) {
+  host = host || document.getElementById("resultsBody");
+  const record = resultRecords[`${divisionName}|${programme}`];
+  if (!host) return;
+  host.hidden = false;
+  if (!record?.published || !record.winners) {
+    host.innerHTML = `<div class="result-empty">The results for ${escapeHTML(programme)} have not been published yet.</div>`;
+    return;
+  }
+  const winners = record.winners;
+  host.innerHTML = `<article class="result-event"><div class="result-event-title"><h5>${escapeHTML(programme)}</h5><span>${escapeHTML(divisionName)}</span></div>${record.demo ? `<div class="result-demo-warning">DEMO RESULTS — SAMPLE NAMES ONLY. THESE ARE NOT OFFICIAL WINNERS.</div>` : ""}
+    ${[["🥇 1st Place",winners.first],["🥈 2nd Place",winners.second],["🥉 3rd Place",winners.third]].filter(row=>row[1]).map(row=>`<div class="winner-row"><span class="winner-position">${row[0]}</span><span class="winner-name">${escapeHTML(row[1])}${record.awards?.[["🥇 1st Place","🥈 2nd Place","🥉 3rd Place"].indexOf(row[0])] ? " · " + escapeHTML(groupNames[record.awards[["🥇 1st Place","🥈 2nd Place","🥉 3rd Place"].indexOf(row[0])].group-1]) + " · " + record.awards[["🥇 1st Place","🥈 2nd Place","🥉 3rd Place"].indexOf(row[0])].points + " pts" : ""}</span></div>`).join("")}</article>`;
+}
+
+const programmeList = document.getElementById("programmeList");
+if (programmeList) {
+  programmeList.addEventListener("click", event => {
+    const divisionToggle = event.target.closest(".result-category-toggle");
+    if (divisionToggle) {
+      const divisionCard = divisionToggle.closest(".result-division");
+      const wasOpen = divisionCard.getAttribute("aria-expanded") === "true";
+      programmeList.querySelectorAll(".result-division").forEach(card => {
+        card.setAttribute("aria-expanded", "false");
+        card.querySelector(".result-category-toggle").setAttribute("aria-expanded", "false");
+        card.querySelector(".result-programmes").hidden = true;
+      });
+      if (!wasOpen) {
+        divisionCard.setAttribute("aria-expanded", "true");
+        divisionToggle.setAttribute("aria-expanded", "true");
+        const panel = divisionCard.querySelector(".result-programmes");
+        renderDivision(divisionCard.dataset.division, panel);
+        panel.hidden = false;
+      }
+      return;
+    }
+    const programmeButton = event.target.closest(".result-programme");
+    if (programmeButton && !programmeButton.disabled) {
+      const programmesPanel = programmeButton.closest(".result-programmes");
+      const alreadyOpen = programmeButton.classList.contains("active");
+      // Clicking the same programme again closes its inline results.
+      programmesPanel.querySelectorAll(".inline-programme-results").forEach(node => node.remove());
+      programmesPanel.querySelectorAll(".result-programme").forEach(button => button.classList.remove("active"));
+      if (alreadyOpen) return;
+      programmeButton.classList.add("active");
+      const inlineHost = document.createElement("div");
+      inlineHost.className = "inline-programme-results";
+      programmeButton.insertAdjacentElement("afterend", inlineHost);
+      renderResults(programmeButton.dataset.division, programmeButton.dataset.programme, inlineHost);
+    }
+  });
+}
+
+
+/* Publishing integration is in app.js, loaded below. */
+renderProgrammeButtons();
+renderAnnouncements();
+
+/* Mobile navigation */
+const menuToggle=document.getElementById("menuToggle");
+const navLinks=document.getElementById("navLinks");
+menuToggle.addEventListener("click",()=>{
+  const open=navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded",String(open));
+  menuToggle.textContent=open?"×":"☰";
+});
+navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+  navLinks.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded","false");
+  menuToggle.textContent="☰";
+}));
+
+/* Scroll reveal */
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+
+/* Subtle 3D card tilt on pointer devices */
+if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.querySelectorAll(".tilt").forEach(card=>{
+    card.addEventListener("pointermove",event=>{
+      const rect=card.getBoundingClientRect();
+      const x=(event.clientX-rect.left)/rect.width-.5;
+      const y=(event.clientY-rect.top)/rect.height-.5;
+      card.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*6}deg) translateY(-2px)`;
+    });
+    card.addEventListener("pointerleave",()=>card.style.transform="");
+  });
+}
+
+/* TALEX countdown: remains in announcement mode until a date is supplied */
+function updateCountdown(){
+  const message=document.getElementById("countdownMessage");
+  if(!WEBSITE_SETTINGS.talexDate){
+    message.textContent="The TALEX date will be announced here. Add the confirmed festival date in WEBSITE_SETTINGS to activate the live countdown.";
+    ["days","hours","minutes","seconds"].forEach(id=>document.getElementById(id).textContent="--");
+    return;
+  }
+  const target=new Date(WEBSITE_SETTINGS.talexDate).getTime();
+  if(Number.isNaN(target)){
+    message.textContent="Please enter a valid TALEX date in the website settings.";
+    return;
+  }
+  const distance=target-Date.now();
+  if(distance<=0){
+    message.textContent="TALEX is here! Celebrate talent, creativity and achievement.";
+    ["days","hours","minutes","seconds"].forEach(id=>document.getElementById(id).textContent="00");
+    return;
+  }
+  message.textContent="The excitement is building. Get ready for the annual celebration of student talent.";
+  const values={
+    days:Math.floor(distance/86400000),
+    hours:Math.floor(distance%86400000/3600000),
+    minutes:Math.floor(distance%3600000/60000),
+    seconds:Math.floor(distance%60000/1000)
+  };
+  Object.entries(values).forEach(([id,value])=>document.getElementById(id).textContent=String(value).padStart(2,"0"));
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* Gallery lightbox */
+const imageModal=document.getElementById("imageModal");
+const modalImage=document.getElementById("modalImage");
+document.querySelectorAll(".gallery-item img").forEach(img=>{
+  img.addEventListener("click",()=>{
+    document.getElementById("photoNav").hidden=true;document.getElementById("photoCaption").textContent=img.alt;modalImage.src=img.src;
+    modalImage.alt=img.alt;
+    imageModal.classList.add("open");
+  });
+});
+function closeModal(){imageModal.classList.remove("open");modalImage.removeAttribute("src");}
+document.getElementById("modalClose").addEventListener("click",closeModal);
+imageModal.addEventListener("click",event=>{if(event.target===imageModal)closeModal();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal();});
+
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), E=escapeHTML;
+// Offline storage adapter: IndexedDB stores records and photo blobs on this device.
+const tables=['talex_groups','talex_results','talex_settings','talex_notices','talex_photo_categories','talex_photos','blobs'];
+// Prefer persistent IndexedDB; allow an explicitly labelled backup mode if unavailable.
+let storageMode='opening', fallbackState=null, fallbackQueue=Promise.resolve();
+const backupKey='TALEX-local-backup-v1';
+function initialState(){const state=Object.fromEntries(tables.map(t=>[t,[]]));state.talex_groups=[1,2,3].map(id=>({id,name:'Group '+id}));state.talex_settings=[{id:1,finalized:false}];state.talex_photo_categories=['Inauguration','Competitions','Stage & Events','Winners','Behind the Scenes'].map((name,i)=>({id:i+1,name}));return state;}
+function storageLabel(){return storageMode==='indexeddb'?'Saved on this device (IndexedDB).':storageMode==='localstorage'?'Limited browser storage mode. Large photo collections may exceed the quota. Keep a backup.':'TEMPORARY MODE: Chrome is blocking persistent storage. Changes disappear when you close or reload this page unless you export a backup first.';}
+function showStorageMode(){const el=document.getElementById('localStorageNotice');if(el){el.textContent=storageLabel();el.style.color=storageMode==='indexeddb'?'#b7ff9b':'#f2d49b';}const score=document.getElementById('scoreStatus');if(score&&storageMode!=='indexeddb')score.textContent=storageLabel();}
+function blobToData(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob);});}
+function dataToBlob(data){const [h,b]=data.split(',');const bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0));return new Blob([bytes],{type:h.slice(5).split(';')[0]});}
+async function serializeState(state){const packed={...state,blobs:await Promise.all(state.blobs.map(async x=>({path:x.path,data:await blobToData(x.blob)})))};return JSON.stringify(packed);}
+function parseState(text){const x=JSON.parse(text);if(!x||tables.some(t=>!Array.isArray(x[t])))throw Error('Invalid TALEX backup.');return {...x,blobs:x.blobs.map(r=>({path:r.path,blob:dataToBlob(r.data)}))};}
+function activateFallback(reason){console.warn('IndexedDB unavailable:',reason);fallbackState=initialState();try{const saved=localStorage.getItem(backupKey);localStorage.setItem(backupKey+'-test','1');localStorage.removeItem(backupKey+'-test');if(saved)fallbackState=parseState(saved);storageMode='localstorage';}catch(e){storageMode='temporary';}showStorageMode();return null;}
+const localOpen=new Promise((resolve,reject)=>{let r;try{r=indexedDB.open('TALEX-local-2k26-27',1);}catch(e){reject(e);return;}const timer=setTimeout(()=>reject(Error('IndexedDB open timed out')),4500);r.onupgradeneeded=()=>{const d=r.result;for(const t of tables){const store=d.createObjectStore(t,{keyPath:t==='talex_results'?['division','programme']:t==='blobs'?'path':'id'});if(t==='talex_groups')for(let i=1;i<=3;i++)store.put({id:i,name:'Group '+i});if(t==='talex_settings')store.put({id:1,finalized:false});if(t==='talex_photo_categories')['Inauguration','Competitions','Stage & Events','Winners','Behind the Scenes'].forEach((name,i)=>store.put({id:i+1,name}));}};r.onsuccess=()=>{clearTimeout(timer);resolve(r.result);};r.onerror=()=>{clearTimeout(timer);reject(r.error);};r.onblocked=()=>{clearTimeout(timer);reject(Error('Another TALEX tab is blocking the local database.'));};}).then(d=>{storageMode='indexeddb';showStorageMode();return d;},activateFallback);
+const req=r=>new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+function cloneValue(v){return typeof structuredClone==='function'?structuredClone(v):v;}
+function fakeRequest(fn){const r={};queueMicrotask(()=>{try{r.result=fn();r.onsuccess?.();}catch(e){r.error=e;r.onerror?.();}});return r;}
+function fallbackTx(names,mode,work){const execute=async()=>{const state=Object.fromEntries(tables.map(t=>[t,fallbackState[t].slice()]));const storeKey=(t,r)=>JSON.stringify(t==='talex_results'?[r.division,r.programme]:t==='blobs'?r.path:r.id);const t={objectStore(name){if(!names.includes(name))throw Error('Invalid storage table');const rows=state[name];const find=k=>rows.findIndex(r=>storeKey(name,r)===JSON.stringify(k));function put(row,add){const r=cloneValue(row),k=name==='talex_results'?[r.division,r.programme]:name==='blobs'?r.path:r.id,i=find(k);if(i>=0&&add)throw Error('Duplicate record');if(i>=0)rows[i]=r;else rows.push(r);return k;}return {getAll:()=>fakeRequest(()=>cloneValue(rows)),get:k=>fakeRequest(()=>cloneValue(rows[find(k)])),add:r=>fakeRequest(()=>put(r,true)),put:r=>fakeRequest(()=>put(r,false)),delete:k=>fakeRequest(()=>{const i=find(k);if(i>=0)rows.splice(i,1);}),clear:()=>fakeRequest(()=>{rows.length=0;})};}};const value=await work(t);if(mode==='readwrite'){if(storageMode==='localstorage'){try{localStorage.setItem(backupKey,await serializeState(state));}catch(e){throw Error('Browser storage is full or blocked. No change saved. Use Chrome with IndexedDB enabled for bulk photos.');}}fallbackState=state;}return value;};const task=fallbackQueue.then(execute);fallbackQueue=task.catch(()=>{});return task;}
+async function tx(names,mode,work){const d=await localOpen;if(!d)return fallbackTx(names,mode,work);const t=d.transaction(names,mode);const done=new Promise((resolve,reject)=>{t.oncomplete=resolve;t.onabort=t.onerror=()=>reject(t.error||Error('Storage transaction failed'));});try{const value=await work(t);await done;return value;}catch(e){try{t.abort();}catch{}await done.catch(()=>{});throw e;}}
+const resultKey=(table,row)=>table==='talex_results'?[row.division,row.programme]:row.id;
+const ok=data=>({data,error:null}), fail=e=>({data:null,error:{message:e.message||String(e)}});
+const uid=()=>globalThis.crypto?.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+function client(isPublic){return {from(table){let action='select',payload,filters=[],orders=[],slice=null,singleMode='',columns='*';const q={select(c='*'){columns=c;return q;},eq(k,v){filters.push(r=>r[k]===v);return q;},in(k,v){filters.push(r=>v.includes(r[k]));return q;},ilike(k,v){const s=v.slice(1,-1).replace(/\\([%_\\])/g,'$1').toLowerCase();filters.push(r=>String(r[k]||'').toLowerCase().includes(s));return q;},order(k,o={}){orders.push([k,o.ascending!==false]);return q;},range(a,b){slice=[a,b+1];return q;},single(){singleMode='single';return q;},maybeSingle(){singleMode='maybe';return q;},insert(v){action='insert';payload=v;return q;},upsert(v){action='upsert';payload=v;return q;},update(v){action='update';payload=v;return q;},delete(){action='delete';return q;},then(resolve,reject){return execute().then(resolve,reject);}};async function execute(){try{const write=action!=='select';if(write&&(isPublic||!admin))throw Error('Publishing panel is locked');return ok(await tx(write&&table==='talex_results'?[table,'talex_settings']:[table],write?'readwrite':'readonly',async t=>{const s=t.objectStore(table);let rows=await req(s.getAll());if(isPublic&&['talex_results','talex_notices','talex_photos'].includes(table))rows=rows.filter(r=>r.published);let out=rows.filter(r=>filters.every(f=>f(r)));if(action==='insert'||action==='upsert'){out=[];for(const item of Array.isArray(payload)?payload:[payload]){const r={...item};if(table==='talex_photo_categories'){if(rows.some(x=>x.name.toLowerCase()===r.name.toLowerCase()))throw Error('Category already exists.');r.id=Math.max(0,...rows.map(x=>x.id))+1;}if(table==='talex_notices'||table==='talex_photos'){r.id??=uid();r.created_at??=new Date().toISOString();}await req(action==='insert'?s.add(r):s.put(r));out.push(r);}}else if(action==='update'){for(const r of out)await req(s.put({...r,...payload}));out=out.map(r=>({...r,...payload}));}else if(action==='delete'){for(const r of out)await req(s.delete(resultKey(table,r)));}if(write&&table==='talex_results')await req(t.objectStore('talex_settings').put({id:1,finalized:false}));if(orders.length)out.sort((a,b)=>{for(const [k,asc] of orders){if(a[k]===b[k])continue;return (a[k]<b[k]?-1:1)*(asc?1:-1);}return 0;});if(slice)out=out.slice(...slice);if(columns!=='*')out=out.map(r=>Object.fromEntries(columns.split(',').map(k=>[k.trim(),r[k.trim()]])));if(singleMode){if(out.length>1||(!out.length&&singleMode==='single'))throw Error('Expected one record');return out[0]||null;}return out;}));}catch(e){return fail(e);}}return q;},async rpc(name,args){try{if(isPublic||!admin)throw Error('Publishing panel is locked');if(name==='talex_rename_groups')await tx(['talex_groups'],'readwrite',async t=>{for(let i=0;i<3;i++)await req(t.objectStore('talex_groups').put({id:i+1,name:args.names[i]}));});else if(name==='talex_finalize')await tx(['talex_results','talex_settings'],'readwrite',async t=>{if(args.value&&!(await req(t.objectStore('talex_results').getAll())).some(r=>r.published))throw Error('Publish at least one result first.');await req(t.objectStore('talex_settings').put({id:1,finalized:args.value}));});else throw Error('Unknown local operation');return ok(null);}catch(e){return fail(e);}},storage:{from(){return {async upload(path,blob){try{if(isPublic||!admin)throw Error('Publishing panel is locked');await tx(['blobs'],'readwrite',t=>req(t.objectStore('blobs').add({path,blob})));return ok({path});}catch(e){return fail(e);}},async remove(paths){try{if(isPublic||!admin)throw Error('Publishing panel is locked');await tx(['blobs'],'readwrite',async t=>{for(const p of paths)await req(t.objectStore('blobs').delete(p));});return ok(null);}catch(e){return fail(e);}},async createSignedUrl(path){try{const item=await tx(['blobs'],'readonly',t=>req(t.objectStore('blobs').get(path)));if(!item)throw Error('Photo not found.');return ok({signedUrl:URL.createObjectURL(item.blob)});}catch(e){return fail(e);}},async createSignedUrls(paths){const result=[];for(const path of paths){const r=await this.createSignedUrl(path);if(!r.error)result.push({path,signedUrl:r.data.signedUrl});}return ok(result);}};}}};}
+let db=client(false),pub=client(true);
+
+const check=r=>{if(r.error)throw Error(r.error.message);return r.data;};
+const groupNames=['Group 1','Group 2','Group 3'], positions=['First','Second','Third'];
+const defaults=[10,7,5], bucket='talex-photos', pageSize=24;
+let finalized=false, admin=false, busy=false, currentRecord=null, cats=[], gallery=[], galleryOffset=0, galleryVersion=0, adminPhotos=[], photoOffset=0, selected=new Set(), lightIndex=-1;
+const releaseImages=host=>host.querySelectorAll('img').forEach(img=>{if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);});
+const scoreHost=document.createElement('div');scoreHost.className='score-card';scoreHost.innerHTML='<h3>TALEX Group Leaderboard</h3><div id="groupScores"></div><div id="champion" class="champion" hidden></div><p class="result-note" id="scoreStatus" role="status"></p>';
+document.querySelector('#updates .results-heading').after(scoreHost);
+function totals(records){const out=[0,0,0];for(const r of Object.values(records))if(r.published)for(const a of r.awards||[])if(a.name&&Number.isInteger(a.group)&&a.group>=1&&a.group<=3&&Number.isInteger(a.points)&&a.points>=0)out[a.group-1]+=a.points;return out;}
+function renderScores(){const s=totals(resultRecords), sorted=s.map((points,i)=>({i,points})).sort((a,b)=>b.points-a.points), max=sorted[0].points; $('groupScores').innerHTML=sorted.map(x=>`<div class="score-row"><span class="score-rank">${1+sorted.filter(y=>y.points>x.points).length}</span><div><strong>${E(groupNames[x.i])}</strong><div class="score-bar"><i style="width:${max?x.points/max*100:0}%"></i></div></div><strong class="gold">${x.points} pts</strong></div>`).join('');const champions=sorted.filter(x=>x.points===max);$('champion').hidden=!finalized||!Object.keys(resultRecords).length;$('champion').textContent=champions.length===1?'🏆 TALEX CHAMPION — '+groupNames[champions[0].i]:'🏆 JOINT CHAMPIONS — '+champions.map(x=>groupNames[x.i]).join(' · ');}
+function rerenderOpen(){const open=programmeList.querySelector('.result-division[aria-expanded="true"]');if(!open)return;const active=open.querySelector('.result-programme.active')?.dataset.programme;const panel=open.querySelector('.result-programmes');renderDivision(open.dataset.division,panel);if(active){const b=[...panel.querySelectorAll('.result-programme')].find(x=>x.dataset.programme===active);if(b){b.classList.add('active');const h=document.createElement('div');h.className='inline-programme-results';b.after(h);renderResults(open.dataset.division,active,h);}}}
+async function allRows(client,table,build=x=>x){let out=[];for(let offset=0;;offset+=500){const rows=check(await build(client.from(table).select('*')).range(offset,offset+499));out.push(...rows);if(rows.length<500)return out;}}
+let refreshPromise=null;
+function refresh(){if(refreshPromise)return refreshPromise;refreshPromise=(async()=>{if(!pub){$('scoreStatus').textContent='Local storage not available.';renderScores();return;}const [g,r,f,n]=await Promise.all([pub.from('talex_groups').select('*').order('id').then(check),allRows(pub,'talex_results',q=>q.eq('published',true).order('division').order('programme')),pub.from('talex_settings').select('*').eq('id',1).single().then(check),allRows(pub,'talex_notices',q=>q.eq('published',true).order('created_at',{ascending:false}).order('id'))]);const old=JSON.stringify([groupNames,resultRecords,finalized]);g.forEach(x=>groupNames[x.id-1]=x.name);Object.keys(resultRecords).forEach(k=>delete resultRecords[k]);r.forEach(x=>resultRecords[x.division+'|'+x.programme]=x);finalized=f.finalized;renderScores();if(old!==JSON.stringify([groupNames,resultRecords,finalized]))rerenderOpen();$('scoreStatus').textContent=storageMode==='indexeddb'?'Local published results only · updated '+new Date().toLocaleTimeString():storageLabel();if(n.length){$('announcementList').innerHTML=n.map(x=>`<article class="notice"><time>${E(x.notice_date)}</time><h4>${E(x.title)}</h4><p>${E(x.body)}</p></article>`).join('');}else renderAnnouncements();})().finally(()=>refreshPromise=null);return refreshPromise;}
+function publicError(e){$('scoreStatus').textContent='Unable to refresh live results. '+(Object.keys(resultRecords).length?'Showing last loaded results.':'Please try again later.');console.error(e);}
+renderScores();refresh().catch(publicError);if(pub)setInterval(()=>refresh().catch(publicError),30000);
+// Local administration uses a device-only password gate. Not suitable for shared web hosting.
+const panels={results:`<h4>Result editor</h4><div class="admin-grid"><div class="admin-field"><label for="adminDivision">Division</label><select id="adminDivision">${resultDivisions.map(d=>`<option>${E(d.name)}</option>`).join('')}</select></div><div class="admin-field"><label for="adminProgramme">Programme</label><select id="adminProgramme"></select></div></div><p id="recordState"></p>${positions.map((p,i)=>`<div class="admin-field"><label for="winner${i}">${p} place</label><input id="winner${i}" maxlength="160" placeholder="Winner name (blank if none)"><div class="admin-grid"><div><label for="group${i}">Group</label><select id="group${i}"></select></div><div><label for="points${i}">Points</label><input id="points${i}" type="number" inputmode="numeric" min="0" max="100000" step="1" value="${defaults[i]}"></div></div></div>`).join('')}<div class="admin-actions"><button id="previewResult">Preview</button><button id="draftResult">Save draft</button><button id="publishResult" class="primary">Publish result</button><button id="unpublishResult">Unpublish</button><button id="deleteResult">Delete</button></div><div id="resultPreview"></div><hr><h4>Saved results</h4><div class="tools"><select id="resultFilter" aria-label="Filter saved results"><option value="all">All results</option><option value="draft">Drafts</option><option value="published">Published</option></select><button id="reloadResults">Refresh list</button></div><div class="admin-result-list" id="savedResults"></div>`,groups:`<h4>Group names</h4>${groupNames.map((x,i)=>`<div class="admin-field"><label for="rename${i}">Group ${i+1}</label><input id="rename${i}" maxlength="80" value="${x}"></div>`).join('')}<div class="admin-actions"><button id="saveGroups" class="primary">Save group names</button></div><hr><h4>Final championship</h4><p>Finalize only after all official results are verified. Ties are shown as joint champions. Any subsequent change to results reopens the championship automatically.</p><p id="finalState"></p><div class="admin-actions"><button id="finalize" class="primary">Announce champion</button><button id="reopen">Reopen championship</button></div>`,photos:`<h4>Bulk upload photographs</h4><p>Choose multiple JPEG, PNG or WebP photos. They are resized and saved on this device as drafts, with thumbnails. Keep your original files separately.</p><div class="admin-field"><label for="files">Select photographs</label><input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp"></div><div class="admin-field"><label for="uploadCat">Category</label><select id="uploadCat"></select></div><div class="admin-field"><label for="uploadCaption">Shared caption (optional; otherwise filename)</label><input id="uploadCaption" maxlength="300"></div><div class="admin-actions"><button class="primary" id="uploadPhotos">Upload selected files</button><button id="cancelUpload" disabled>Stop after current photo</button></div><progress id="uploadProgress" value="0" max="1"></progress><p id="uploadInfo" role="status"></p><details><summary>Upload errors</summary><pre id="uploadErrors" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details><hr><h4>Categories</h4><div class="tools"><input id="newCategory" placeholder="New category" maxlength="80"><button id="addCategory">Add category</button></div><hr><h4>Photo manager</h4><div class="tools"><label>Status<select id="photoState"><option value="draft">Not Published</option><option value="published">Published</option></select></label><label>Category<select id="manageCat"></select></label><button id="reloadPhotos">Refresh</button></div><p id="selectionCount"></p><div class="admin-actions"><button id="selectPage">Select page</button><button id="clearSelection">Clear selection</button><button class="primary" id="publishSelected">Publish selected</button><button id="unpublishSelected">Unpublish selected</button><button id="publishAll">Publish all drafts</button><button id="unpublishAll">Unpublish all</button><button id="deleteSelected">Delete selected</button></div><div class="tools"><label>Change selected category<select id="moveCat"></select></label><button id="moveSelected">Apply category</button></div><div id="adminPhotoList" class="admin-photo-list"></div><div class="admin-actions"><button id="adminPhotoPrev">Previous page</button><button id="adminPhotoNext">Next page</button></div>`,notices:`<h4>Union announcements</h4><div class="admin-field"><label for="noticeDate">Display date</label><input id="noticeDate" maxlength="80" placeholder="e.g. 26 December 2026"></div><div class="admin-field"><label for="noticeTitle">Title</label><input id="noticeTitle" maxlength="160"></div><div class="admin-field"><label for="noticeBody">Announcement</label><textarea id="noticeBody" maxlength="4000" rows="5"></textarea></div><div class="admin-actions"><button id="newNotice">New</button><button id="saveNoticeDraft">Save draft</button><button id="publishNotice" class="primary">Publish</button><button id="deleteNotice">Delete selected</button></div><div id="noticeList" class="admin-result-list"></div>`};
+document.body.insertAdjacentHTML('beforeend',`<div id="privateAdminPanel" role="dialog" aria-modal="true" aria-label="TALEX administrator"><section class="admin-card"><button class="admin-close" id="adminClose" aria-label="Close admin">×</button><h3>TALEX Administration</h3><p>Local publishing dashboard · Administrator login</p><form id="localLogin" hidden><p id="loginHelp"></p><div class="admin-field"><label for="localEmail">Administrator email</label><input id="localEmail" type="email" autocapitalize="none" spellcheck="false" value="owaisefarooq855@gmail.com" autocomplete="username" required></div><div class="admin-field"><label for="localPassword">Password</label><input id="localPassword" type="password" autocapitalize="none" spellcheck="false" required maxlength="256" autocomplete="current-password"></div><div class="admin-actions"><button id="localUnlock" class="primary" type="submit">Unlock publishing</button></div></form><div id="adminEditor" hidden><p id="localStorageNotice" role="status"></p><div class="admin-actions"><button id="exportBackup">Export local backup</button><button id="importBackup">Restore backup</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div><div class="admin-actions admin-tabs">${Object.keys(panels).map(x=>`<button data-tab="${x}" aria-selected="${x==='results'}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}<button id="adminLogout">Lock &amp; close</button></div>${Object.entries(panels).map(([k,v])=>`<div id="tab-${k}" ${k!=='results'?'hidden':''}>${v}</div>`).join('')}</div><p id="adminStatus" class="admin-status" role="status"></p></section></div>`);
+const status=t=>$('adminStatus').textContent=t;
+function run(fn){return async(e)=>{e?.preventDefault?.();if(busy)return;busy=true;const buttons=[...$('privateAdminPanel').querySelectorAll('button')].filter(b=>!b.disabled&&b.id!=='adminClose'&&b.id!=='cancelUpload');buttons.forEach(b=>b.disabled=true);const fields=[...$('privateAdminPanel').querySelectorAll('input,select,textarea')].filter(x=>!x.disabled);fields.forEach(x=>x.disabled=true);try{await fn(e);}catch(err){status(err.message||String(err));console.error(err);}finally{fields.forEach(x=>x.disabled=false);buttons.forEach(b=>{if(!['adminPhotoPrev','adminPhotoNext'].includes(b.id))b.disabled=false;});$('adminPhotoPrev').disabled=photoOffset===0;$('adminPhotoNext').disabled=adminPhotos.length<pageSize;busy=false;}};}
+function requireAdmin(){if(!admin||!db)throw Error('Unlock local administration first.');}
+function bind(id,fn){$(id).onclick=run(async(e)=>{requireAdmin();await fn(e);});}
+function options(rows){return rows.map(x=>`<option value="${E(x.id)}">${E(x.name)}</option>`).join('');}
+function groupOptions(){const rows=groupNames.map((name,i)=>({id:i+1,name}));positions.forEach((_,i)=>{const old=$('group'+i).value;$('group'+i).innerHTML=options(rows);$('group'+i).value=old||i+1;$('rename'+i).value=groupNames[i];});$('finalState').textContent=finalized?'Champion announced':'Championship open';}
+function key(){return {division:$('adminDivision').value,programme:$('adminProgramme').value};}
+function fillRecord(r){currentRecord=r;positions.forEach((_,i)=>{const a=r?.awards?.[i];$('winner'+i).value=a?.name||'';$('group'+i).value=a?.group||i+1;$('points'+i).value=a?.points??defaults[i];});$('resultPreview').textContent='';$('recordState').textContent=r?.published?'Published':r?'Unpublished draft':'No saved result';}
+async function loadRecord(){const k=key();if(!k.programme)return;const r=check(await db.from('talex_results').select('*').eq('division',k.division).eq('programme',k.programme).maybeSingle());if(JSON.stringify(k)===JSON.stringify(key()))fillRecord(r);}
+async function programmes(){const d=resultDivisions.find(x=>x.name===$('adminDivision').value);$('adminProgramme').innerHTML=[...new Set(Object.values(d.groups).flat())].map(n=>`<option>${E(n)}</option>`).join('');await loadRecord();}
+function collect(published){const k=key();if(!k.programme)throw Error('Select a programme.');const awards=positions.map((_,i)=>{const name=$('winner'+i).value.trim(), input=$('points'+i);if(name&&(!input.value||!Number.isInteger(Number(input.value))||Number(input.value)<0||Number(input.value)>100000))throw Error('Enter valid whole-number points for '+positions[i]+' place.');return {name,group:Number($('group'+i).value),points:name?Number(input.value):0};});if(published&&!awards[0].name)throw Error('Enter the first place winner before publishing.');return {...k,published,awards,winners:{first:awards[0].name,second:awards[1].name,third:awards[2].name}};}
+async function savedResults(){const filter=$('resultFilter').value;const rows=await allRows(db,'talex_results',q=>q.order('division').order('programme'));$('savedResults').replaceChildren();for(const r of rows.filter(r=>filter==='all'||r.published===(filter==='published'))){const b=document.createElement('button');b.textContent=(r.published?'✓ Published · ':'Draft · ')+r.division+' / '+r.programme;b.onclick=run(async()=>{requireAdmin();$('adminDivision').value=r.division;await programmes();$('adminProgramme').value=r.programme;await loadRecord();});$('savedResults').append(b);}if(!$('savedResults').children.length)$('savedResults').textContent='No saved results in this view.';}
+async function afterResult(message){await loadRecord();await savedResults();if(refreshPromise)await refreshPromise;await refresh();groupOptions();status(message);}
+async function save(published){const r=collect(published);if(published&&!confirm('Publish this result to the local website?'))return;if(!published&&currentRecord?.published&&!confirm('Saving as draft will remove the published result and its points. Continue?'))return;check(await db.from('talex_results').upsert(r,{onConflict:'division,programme'}));await afterResult(published?'Result published.':'Draft saved.');}
+$('adminDivision').onchange=run(programmes);$('adminProgramme').onchange=run(loadRecord);$('resultFilter').onchange=run(savedResults);
+bind('previewResult',()=>{$('resultPreview').textContent=collect(false).awards.map((a,i)=>a.name?`${positions[i]}: ${a.name} · ${groupNames[a.group-1]} · ${a.points} pts`:'').filter(Boolean).join(' | ')||'No winners entered.';});bind('draftResult',()=>save(false));bind('publishResult',()=>save(true));bind('reloadResults',savedResults);
+bind('unpublishResult',async()=>{if(!currentRecord||!confirm('Unpublish this result?'))return;const k=key();check(await db.from('talex_results').update({published:false}).eq('division',k.division).eq('programme',k.programme));await afterResult('Result unpublished.');});bind('deleteResult',async()=>{if(!currentRecord||!confirm('Permanently delete this result?'))return;const k=key();check(await db.from('talex_results').delete().eq('division',k.division).eq('programme',k.programme));await afterResult('Result deleted.');});
+bind('saveGroups',async()=>{const rows=groupNames.map((_,i)=>({id:i+1,name:$('rename'+i).value.trim()}));if(rows.some(x=>!x.name)||new Set(rows.map(x=>x.name.toLowerCase())).size!==3)throw Error('Enter three different, non-empty group names.');check(await db.rpc('talex_rename_groups',{names:rows.map(x=>x.name)}));await refresh();groupOptions();status('Group names saved.');});
+for(const [id,val] of [['finalize',true],['reopen',false]])bind(id,async()=>{if(!confirm(val?'Announce the current highest-scoring group(s) as final champion?':'Remove the final champion announcement?'))return;check(await db.rpc('talex_finalize',{value:val}));await refresh();groupOptions();status(val?'Championship finalized.':'Championship reopened.');});
+async function enterAdmin(){requireAdmin();await refresh();groupOptions();await programmes();await savedResults();$('adminEditor').hidden=false;showStorageMode();status(storageLabel());}
+// Fixed password for local-only use. Anyone with the HTML source can inspect it.
+const localPublishingPassword='GSUNION855', localPublishingEmail='owaisefarooq855@gmail.com';
+let authBusy=false, authGeneration=0;
+function clearPasswords(){$('localPassword').value='';}
+function openAdmin(){
+ if($('privateAdminPanel').classList.contains('open'))return;
+ ++authGeneration;admin=false;clearPasswords();$('adminEditor').hidden=true;
+ $('privateAdminPanel').classList.add('open');document.body.style.overflow='hidden';
+ $('loginHelp').textContent='Use the administrator email and password to unlock results, photos and announcements. No internet login or verification required.';
+ $('localPassword').minLength=1;$('localUnlock').textContent='Unlock publishing';$('localLogin').hidden=false;status('');if(!matchMedia('(pointer:coarse)').matches)$('localPassword').focus({preventScroll:true});
+}
+$('localLogin').addEventListener('submit',async e=>{
+ e.preventDefault();if(authBusy||$('localLogin').hidden)return;
+ if($('localEmail').value.trim().toLowerCase()!==localPublishingEmail||$('localPassword').value.trim()!==localPublishingPassword){clearPasswords();status('Incorrect email or password. Please try again.');$('localPassword').focus();return;}
+ authBusy=true;const generation=authGeneration;$('localUnlock').disabled=true;
+ let timer;
+ try{status('Opening local publishing database…');
+ await Promise.race([localOpen,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Local database did not open. Close other TALEX tabs and open the file directly in Chrome, not in a preview.')),8000);})]);
+ if(generation!==authGeneration)return;admin=true;clearPasswords();$('localLogin').hidden=true;await enterAdmin();
+ }catch(err){if(generation===authGeneration){admin=false;$('adminEditor').hidden=true;$('localLogin').hidden=false;clearPasswords();status('Unable to open publishing: '+(err.message||String(err)));$('localPassword').focus();}}
+ finally{clearTimeout(timer);authBusy=false;$('localUnlock').disabled=false;}
+});
+function closeAdmin(){if(busy||authBusy){status('Finish the current operation before locking.');return;}++authGeneration;admin=false;clearPasswords();$('adminEditor').hidden=true;$('localLogin').hidden=true;status('');$('privateAdminPanel').classList.remove('open');document.body.style.overflow='';}
+$('adminClose').onclick=closeAdmin;$('adminLogout').onclick=closeAdmin;$('publishingLogin').onclick=openAdmin;$('mobilePublishing').onclick=openAdmin;
+window.addEventListener('keydown',e=>{if(e.altKey&&e.shiftKey&&(e.code==='KeyP'||String(e.key).toLowerCase()==='p')){e.preventDefault();if(!e.repeat)openAdmin();}if(e.key==='Escape'&&!imageModal.classList.contains('open')&&$('privateAdminPanel').classList.contains('open'))closeAdmin();},true);
+if(new URLSearchParams(location.search).get('admin')==='true'||location.hash==='#admin'){if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',openAdmin,{once:true});else openAdmin();}
+window.addEventListener('hashchange',()=>{if(location.hash==='#admin')openAdmin();});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=run(async()=>{requireAdmin();const tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));Object.keys(panels).forEach(k=>$('tab-'+k).hidden=k!==tab);if(tab==='photos'){await loadCats();await adminPhotoPage(true);}if(tab==='notices')await loadNotices();if(tab==='groups'){await refresh();groupOptions();}}));
+// Export/restore all records and photo data, useful when moving a local HTML file.
+bind('exportBackup',async()=>{const state=await tx(tables,'readonly',async t=>{const out={};for(const name of tables)out[name]=await req(t.objectStore(name).getAll());return out;});const text=await serializeState(state),url=URL.createObjectURL(new Blob([text],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='TALEX-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status('Backup download requested. Keep the file safely.');});
+$('importBackup').onclick=()=>{if(admin&&!busy)$('backupFile').click();};
+$('backupFile').onchange=run(async()=>{requireAdmin();const f=$('backupFile').files[0];if(!f)return;try{const state=parseState(await f.text());if(!confirm('Replace all local results, groups, photos and notices with this backup?'))return;await tx(tables,'readwrite',async t=>{for(const name of tables){const store=t.objectStore(name);await req(store.clear());for(const row of state[name])await req(store.put(row));}});await refresh();groupOptions();await programmes();await savedResults();await loadCats();await galleryLoad();await adminPhotoPage(true);await loadNotices();status('Backup restored. '+storageLabel());}finally{$('backupFile').value='';}});
+// Announcements
+let noticeId=null;
+function fillNotice(n){noticeId=n?.id||null;$('noticeDate').value=n?.notice_date||'';$('noticeTitle').value=n?.title||'';$('noticeBody').value=n?.body||'';}
+async function loadNotices(){const rows=await allRows(db,'talex_notices',q=>q.order('created_at',{ascending:false}).order('id'));$('noticeList').replaceChildren();for(const n of rows){const b=document.createElement('button');b.textContent=(n.published?'Published · ':'Draft · ')+n.title;b.onclick=()=>fillNotice(n);$('noticeList').append(b);}}
+async function saveNotice(published){const row={notice_date:$('noticeDate').value.trim(),title:$('noticeTitle').value.trim(),body:$('noticeBody').value.trim(),published};if(!row.title||!row.body)throw Error('Enter title and message.');if(noticeId)check(await db.from('talex_notices').update(row).eq('id',noticeId));else{const n=check(await db.from('talex_notices').insert(row).select('id').single());noticeId=n.id;}await loadNotices();await refresh();status(published?'Announcement published.':'Announcement draft saved.');}
+bind('newNotice',()=>fillNotice(null));bind('saveNoticeDraft',()=>saveNotice(false));bind('publishNotice',()=>saveNotice(true));bind('deleteNotice',async()=>{if(!noticeId||!confirm('Delete this announcement?'))return;check(await db.from('talex_notices').delete().eq('id',noticeId));fillNotice(null);await loadNotices();await refresh();status('Announcement deleted.');});
+// Private optimized photo storage. Only metadata marked published is readable by anonymous users.
+async function loadCats(){if(!pub)return;cats=await allRows(pub,'talex_photo_categories',q=>q.order('id'));for(const id of ['galleryCategory','uploadCat','manageCat','moveCat']){const el=$(id),old=el.value;el.innerHTML=(['galleryCategory','manageCat'].includes(id)?'<option value="">All categories</option>':'')+options(cats);if([...el.options].some(o=>o.value===old))el.value=old;}}
+function catName(id){return cats.find(c=>c.id===id)?.name||'TALEX';}
+function photoQuery(client,onlyPublished,category,search,offset){let q=client.from('talex_photos').select('*').eq('published',onlyPublished).order('created_at',{ascending:false}).order('id');if(category)q=q.eq('category_id',Number(category));if(search)q=q.ilike('caption','%'+search.replace(/[%_\\]/g,'\\$&')+'%');return q.range(offset,offset+pageSize-1);}
+async function signedMap(client,paths){if(!paths.length)return new Map();const data=check(await client.storage.from(bucket).createSignedUrls(paths,600));return new Map(data.filter(x=>x.signedUrl).map(x=>[x.path,x.signedUrl]));}
+async function photoURL(client,path){return check(await client.storage.from(bucket).createSignedUrl(path,600)).signedUrl;}
+function photoCard(row,url,index){const b=document.createElement('button');b.className='cloud-photo';const img=document.createElement('img');img.loading='lazy';img.alt=row.caption||catName(row.category_id);if(url)img.src=url;img.onerror=async()=>{img.onerror=null;try{img.src=await photoURL(pub,row.thumb_path);}catch{b.hidden=true;}};const span=document.createElement('span');span.textContent=(row.caption||'TALEX photograph')+' · '+catName(row.category_id);b.append(img,span);b.onclick=()=>showPublicPhoto(index).catch(e=>$('galleryStatus').textContent=e.message);return b;}
+async function galleryLoad(reset=true){const version=++galleryVersion;if(reset){gallery=[];galleryOffset=0;releaseImages($('photoGrid'));$('photoGrid').replaceChildren();}$('galleryMore').hidden=true;if(!pub){$('galleryStatus').textContent='Local gallery is unavailable.';return;}$('galleryStatus').textContent='Loading photographs…';try{const rows=check(await photoQuery(pub,true,$('galleryCategory').value,$('gallerySearch').value.trim(),galleryOffset));const urls=await signedMap(pub,rows.map(x=>x.thumb_path));if(version!==galleryVersion){for(const url of urls.values())URL.revokeObjectURL(url);return;}const start=gallery.length;gallery.push(...rows);rows.forEach((r,i)=>$('photoGrid').append(photoCard(r,urls.get(r.thumb_path),start+i)));galleryOffset+=rows.length;$('galleryMore').hidden=rows.length<pageSize;$('galleryStatus').textContent=gallery.length?`${gallery.length} photographs loaded`:'No published photographs in this selection.';}catch(e){if(version===galleryVersion)$('galleryStatus').textContent='Gallery could not load: '+e.message;}}
+async function showPublicPhoto(index){if(index<0||index>=gallery.length)return;const row=gallery[index];const url=await photoURL(pub,row.full_path);lightIndex=index;$('photoCaption').textContent=row.caption||catName(row.category_id);if(modalImage.src.startsWith('blob:'))URL.revokeObjectURL(modalImage.src);modalImage.src=url;modalImage.alt=row.caption||'TALEX photograph';$('photoNav').hidden=false;$('photoPrev').disabled=index===0;$('photoNext').disabled=index===gallery.length-1;imageModal.classList.add('open');}
+$('photoPrev').onclick=()=>showPublicPhoto(lightIndex-1).catch(e=>$('photoCaption').textContent=e.message);$('photoNext').onclick=()=>showPublicPhoto(lightIndex+1).catch(e=>$('photoCaption').textContent=e.message);
+$('galleryReload').onclick=()=>galleryLoad(true);$('galleryMore').onclick=()=>galleryLoad(false);$('galleryCategory').onchange=()=>galleryLoad(true);let searchTimer;$('gallerySearch').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>galleryLoad(true),300);};
+const galleryObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){galleryObserver.disconnect();loadCats().then(()=>galleryLoad()).catch(e=>$('galleryStatus').textContent=e.message);}});galleryObserver.observe($('cloudGallery'));
+// Upload one file at a time to keep memory stable on mobile and desktop.
+function resizeImage(img,max,quality){const w=img.naturalWidth,h=img.naturalHeight,scale=Math.min(1,max/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*scale));c.height=Math.max(1,Math.round(h*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Image conversion failed')),'image/jpeg',quality));}
+async function optimize(file){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();return [await resizeImage(img,1600,.76),await resizeImage(img,420,.72)];}finally{URL.revokeObjectURL(url);}}
+let stopUpload=false;$('cancelUpload').onclick=()=>{stopUpload=true;$('uploadInfo').textContent='Stopping after current photograph…';};
+async function uploadOne(file,category,caption){if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Unsupported image format');if(file.size>40*1024*1024)throw Error('Image exceeds 40 MB source limit');const [full,thumb]=await optimize(file);const id=uid(),full_path=id+'/full.jpg',thumb_path=id+'/thumb.jpg';const storage=db.storage.from(bucket);try{check(await storage.upload(full_path,full,{contentType:'image/jpeg',cacheControl:'60'}));check(await storage.upload(thumb_path,thumb,{contentType:'image/jpeg',cacheControl:'60'}));check(await db.from('talex_photos').insert({id,full_path,thumb_path,category_id:category,caption,published:false}));}catch(e){try{check(await storage.remove([full_path,thumb_path]));}catch(cleanup){throw Error(e.message+'; cleanup failed, check Storage for '+id);}throw e;}}
+bind('uploadPhotos',async()=>{const files=[...$('files').files], category=Number($('uploadCat').value),caption=$('uploadCaption').value.trim();if(!files.length||!category)throw Error('Select photos and category.');stopUpload=false;$('cancelUpload').disabled=false;$('uploadProgress').max=files.length;$('uploadProgress').value=0;$('uploadErrors').textContent='';let success=0,failed=0,processed=0;try{for(const f of files){if(stopUpload)break;$('uploadInfo').textContent=`Uploading ${processed+1}/${files.length}: ${f.name}`;try{await uploadOne(f,category,caption||f.name.replace(/\.[^.]+$/,'').slice(0,300));success++;}catch(e){failed++;$('uploadErrors').textContent+=f.name+': '+e.message+'\n';}processed++;$('uploadProgress').value=processed;}}finally{$('cancelUpload').disabled=true;}$('uploadInfo').textContent=`${success} uploaded as drafts · ${failed} failed · ${files.length-processed} not attempted`;if(!failed&&processed===files.length)$('files').value='';await adminPhotoPage(true);status('Upload batch finished. Review drafts before publishing.');});
+bind('addCategory',async()=>{const name=$('newCategory').value.trim();if(!name)throw Error('Enter a category name.');check(await db.from('talex_photo_categories').insert({name}));$('newCategory').value='';await loadCats();status('Category added.');});
+function selectionLabel(){$('selectionCount').textContent=`${selected.size} selected · Page ${Math.floor(photoOffset/pageSize)+1}`;}
+async function adminPhotoPage(reset=false){if(reset){photoOffset=0;selected.clear();}const rows=check(await photoQuery(db,$('photoState').value==='published',$('manageCat').value,'',photoOffset));adminPhotos=rows;const urls=await signedMap(db,rows.map(x=>x.thumb_path));const host=$('adminPhotoList');releaseImages(host);host.replaceChildren();for(const row of rows){const card=document.createElement('div');card.className='admin-photo';const label=document.createElement('label'), cb=document.createElement('input');cb.type='checkbox';cb.checked=selected.has(row.id);cb.onchange=()=>{if(cb.checked)selected.add(row.id);else selected.delete(row.id);selectionLabel();};label.append(cb,document.createTextNode(' Select'));const img=document.createElement('img');img.loading='lazy';img.alt=row.caption||'TALEX photograph';const url=urls.get(row.thumb_path);if(url)img.src=url;const cap=document.createElement('p');cap.textContent=row.caption||'No caption';const preview=document.createElement('button');preview.textContent='Preview';preview.onclick=run(async()=>{requireAdmin();const link=await photoURL(db,row.full_path);if(modalImage.src.startsWith('blob:'))URL.revokeObjectURL(modalImage.src);modalImage.src=link;modalImage.alt=row.caption||'Photo preview';$('photoCaption').textContent=row.caption;$('photoNav').hidden=true;imageModal.classList.add('open');});const edit=document.createElement('button');edit.textContent='Edit caption';edit.onclick=run(async()=>{requireAdmin();const value=prompt('Caption',row.caption);if(value===null)return;if(value.length>300)throw Error('Maximum 300 characters.');check(await db.from('talex_photos').update({caption:value.trim()}).eq('id',row.id));await adminPhotoPage();await galleryLoad();status('Caption saved.');});card.append(label,img,cap,preview,edit);host.append(card);}if(!rows.length)host.textContent='No photographs in this view.';$('adminPhotoPrev').disabled=photoOffset===0;$('adminPhotoNext').disabled=rows.length<pageSize;selectionLabel();}
+$('photoState').onchange=run(()=>adminPhotoPage(true));$('manageCat').onchange=run(()=>adminPhotoPage(true));bind('reloadPhotos',()=>adminPhotoPage(true));bind('adminPhotoPrev',async()=>{photoOffset=Math.max(0,photoOffset-pageSize);await adminPhotoPage();});bind('adminPhotoNext',async()=>{photoOffset+=pageSize;await adminPhotoPage();});bind('selectPage',()=>{adminPhotos.forEach(x=>selected.add(x.id));$('adminPhotoList').querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=true);selectionLabel();});bind('clearSelection',()=>{selected.clear();$('adminPhotoList').querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);selectionLabel();});
+async function selectedUpdate(patch){if(!selected.size)throw Error('Select photographs first.');const ids=[...selected];for(let i=0;i<ids.length;i+=100)check(await db.from('talex_photos').update(patch).in('id',ids.slice(i,i+100)));await adminPhotoPage(true);await galleryLoad();status('Photographs updated.');}
+bind('publishSelected',()=>selectedUpdate({published:true}));bind('unpublishSelected',()=>selectedUpdate({published:false}));bind('moveSelected',()=>selectedUpdate({category_id:Number($('moveCat').value)}));
+for(const [id,val] of [['publishAll',true],['unpublishAll',false]])bind(id,async()=>{if(!confirm(val?'Publish ALL unpublished photographs, across all categories?':'Unpublish ALL published photographs, across all categories?'))return;check(await db.from('talex_photos').update({published:val}).eq('published',!val));await adminPhotoPage(true);await galleryLoad();status('All photographs updated.');});
+bind('deleteSelected',async()=>{if(!selected.size)throw Error('Select photographs first.');if(!confirm('Permanently delete '+selected.size+' selected photographs?'))return;let count=0;for(const id of [...selected]){const row=check(await db.from('talex_photos').select('*').eq('id',id).maybeSingle());if(!row)continue;check(await db.from('talex_photos').update({published:false}).eq('id',id));check(await db.storage.from(bucket).remove([row.full_path,row.thumb_path]));check(await db.from('talex_photos').delete().eq('id',id));selected.delete(id);count++;}await adminPhotoPage(true);await galleryLoad();status(count+' photographs deleted.');});
+// Local-only contact: open email client; no server delivery.
+const form=$('contactForm');form.addEventListener('submit',e=>{e.preventDefault();const body=`From: ${$('senderName').value} (${$('senderEmail').value})\n\n${$('senderMessage').value}`;location.href='mailto:owaisefarooq855@gmail.com?subject='+encodeURIComponent($('senderSubject').value)+'&body='+encodeURIComponent(body);$('contactStatus').textContent='Email draft opened if an email app is installed. Send it there.';});
+</script>
+<script id="mobile-navigation-script">
+(()=>{const links=[...document.querySelectorAll('.mobile-dock a')];function update(){let current=links[0];for(const a of links){const section=document.querySelector(a.hash);if(section&&section.getBoundingClientRect().top<=130)current=a;}for(const a of links){if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}}window.addEventListener('scroll',update,{passive:true});update();for(const a of links)a.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';});})();
+</script>
+</body>
+</html>
