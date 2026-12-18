@@ -587,6 +587,36 @@ html{background:#030303;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
 #resultPoster p{font-size:13px;line-height:1.4;color:#ddd;margin-top:9px}
 .festival.actions :is(a,button){max-width:100%;overflow-wrap:anywhere}
 .festival.actions a[href^="https://wa.me"]{background:#ff545f;color:#090909}
+</style><style>
+#battleOpen{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:14px auto 4px;border:0;border-radius:9px;background:linear-gradient(105deg,#ff3945,#ff545f);color:#090909;font:800 15px/1.2 'DM Sans',sans-serif;padding:14px;cursor:pointer}
+#battleOpen svg{width:22px;height:22px}
+#battle{margin:auto;width:min(94vw,660px);max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #ffffff26;border-radius:20px;color:white;background:radial-gradient(ellipse at 90% 0,#ff394525,transparent 50%),#0b0b0b;padding:clamp(14px,4vw,28px);font:500 14px/1.4 'DM Sans',sans-serif;text-align:left;overflow-wrap:anywhere}
+#battle::backdrop{background:#000d;backdrop-filter:blur(6px)}
+body:has(#battle[open]){overflow:hidden}
+#battle header,#battle footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;background:none;border:none;margin:0}
+#battle header strong{font:900 15px 'Sora',sans-serif;letter-spacing:-.04em;color:#ff545f}
+#battle header span{color:white}
+#battle button{min-height:42px;min-width:42px;cursor:pointer;border-radius:12px;background:#ffffff0a;border:1px solid #ffffff25;color:white;font:700 13px 'DM Sans',sans-serif;padding:8px 12px}
+#battle button:hover{border-color:#ff545f}
+#battle #battleClose{font:24px/1 Arial}
+#battle h2{font:800 clamp(26px,6vw,40px)/1.15 'Sora',sans-serif;letter-spacing:-.055em;margin:14px 0 5px}
+#battleLead{color:#ff8894;font-weight:700;font-size:16px}
+#battleChart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin:18px 0;background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),#ffffff10 calc(25% - 1px) 25%) top/100% var(--h) no-repeat;--h:clamp(154px,31vh,297px)}
+#battle .lane{height:var(--h);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-bottom:1px solid #ffffff38}
+#battle .pillar{width:71%;max-width:106px;height:calc(100% - 60px);transform-origin:bottom;background:linear-gradient(180deg,#ffffff80,#ffffff0a),repeating-linear-gradient(135deg,#ffffff0c 0 2px,transparent 2px 8px);border-top:4px solid white}
+#battle .front .pillar{background:linear-gradient(180deg,#ff3945,#ff39451a),repeating-linear-gradient(135deg,#ff545f26 0 2px,transparent 2px 8px);border-color:#ff8894;box-shadow:0 -8px 28px #ff394526}
+#battle .amount{font:800 clamp(19px,5vw,34px)/1.1 'Sora',sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;position:absolute;bottom:100%;left:0;right:0;margin-bottom:7px}
+#battle .amount small{display:block;font:700 10px/1.3 'DM Sans',sans-serif;letter-spacing:.1em;color:#bbb}
+#battle .rise{position:relative;width:100%;display:flex;justify-content:center}
+#battle .rise .pillar{height:100%}
+#battle .rank{margin:12px auto 5px;color:#ccc;font-size:11px;letter-spacing:.08em;font-weight:800}
+#battle .front .rank{color:#ff8894}
+#battle .team{font:700 clamp(13px,3vw,17px)/1.25 'Sora',sans-serif}
+#battle .gap{margin-top:5px;color:#bbb;font-size:12px}
+#battle footer{padding-top:15px;border-top:1px solid #ffffff20;flex-wrap:wrap}
+#battleStatus{font-size:12px;color:#bbb;flex:1 1 115px}
+#battle footer button:last-child{background:#ff545f;color:#090909}
+#battle button:disabled{opacity:.5;cursor:default}
 </style></head>
 <body>
 
@@ -1332,8 +1362,81 @@ let finalized=false, admin=false, busy=false, currentRecord=null, cats=[], galle
 const releaseImages=host=>host.querySelectorAll('img').forEach(img=>{if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);});
 const scoreHost=document.createElement('div');scoreHost.className='score-card';scoreHost.innerHTML='<h3>TALE-X Group Leaderboard</h3><div id="groupScores"></div><div id="champion" class="champion" hidden></div><p class="result-note" id="scoreStatus" role="status"></p><button type="button" id="retryLive" class="btn btn-ghost">Refresh results</button>';
 document.querySelector('#updates .results-heading').after(scoreHost);
+scoreHost.querySelector('#groupScores').insertAdjacentHTML('afterend',
+ '<button type="button" id="battleOpen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M2 10h5v12H2zM9 2h6v20H9zm8 5h5v15h-5z"/></svg>Group Battle Mode</button>');
+document.body.insertAdjacentHTML('beforeend',`
+ <dialog id="battle" aria-labelledby="battleTitle">
+  <header><strong>TALE-X <span>2026</span></strong><button type="button" id="battleClose" aria-label="Close battle">×</button></header>
+  <h2 id="battleTitle">Group Battle</h2>
+  <div id="battleLead" role="status"></div><div id="battleChart"></div>
+  <footer><div id="battleStatus"></div><button type="button" id="battleReplay">Replay</button><button type="button" id="battleRefresh">Refresh</button></footer>
+ </dialog>`);
+let battleState=null,battleFrame=0,battleOffline=false;
+const battle=$('battle');
+function paintBattle(){
+ cancelAnimationFrame(battleFrame);
+ const chart=$('battleChart');
+ chart.replaceChildren();
+ $('battleReplay').disabled=!battleState?.count;
+ if(!battleState){
+  $('battleLead').textContent=battleOffline?'Standings unavailable. Tap Refresh to retry.':'Loading published results…';
+  $('battleStatus').textContent='Waiting for scores';
+  return;
+ }
+ const {teams,count,final}=battleState;
+ const top=teams[0].points,leaders=teams.filter(t=>t.points===top);
+ const lead=top-teams[1].points;
+ $('battleLead').textContent=!count?'Waiting for the first published result.':
+  leaders.length>1?(final?'Joint champions — ':'Tied for first — ')+leaders.map(t=>t.name).join(' · '):
+  final?teams[0].name+' wins by '+lead+(lead===1?' point':' points'):
+  teams[0].name+' leads by '+lead+(lead===1?' point':' points');
+ const bars=teams.map(t=>{
+  const column=document.createElement('div');
+  const first=count>0&&t.points===top;
+  column.className=first?'front':'';
+  const rank=1+teams.filter(x=>x.points>t.points).length;
+  const gap=top-t.points;
+  const detail=!count?'':gap?gap+' behind':leaders.length>1?'Tied':final?'Champion':'Leading';
+  column.innerHTML='<div class="lane"><div class="rise"><div class="amount"><span aria-hidden="true"></span><small>PTS</small></div><div class="pillar"></div></div></div><div class="rank">'+(count?'RANK '+rank:'—')+'</div><div class="team"></div><div class="gap">'+detail+'</div>';
+  column.querySelector('.team').textContent=t.name;
+  const rise=column.querySelector('.rise'),num=column.querySelector('.amount span');
+  column.querySelector('.lane').setAttribute('aria-label',t.points+' points');
+  column.querySelector('.pillar').hidden=!t.points;
+  chart.append(column);
+  return {num,rise,points:t.points};
+ });
+ const start=performance.now(),duration=top&&!matchMedia('(prefers-reduced-motion: reduce)').matches?1050:0;
+ function advance(now){
+  const fraction=duration?Math.max(0,Math.min(1,(now-start)/duration)):1;
+  const ease=1-(1-fraction)**3;
+  for(const b of bars){
+   const ratio=top?b.points*ease/top:0;
+   b.rise.style.height='calc('+ratio*100+'% - '+ratio*62+'px)';
+   b.num.textContent=Math.round(b.points*ease);
+   b.num.parentElement.style.fontSize=b.points>=100000?'15px':b.points>=1000?'19px':'';
+  }
+  if(fraction<1)battleFrame=requestAnimationFrame(advance);
+ }
+ advance(start);
+}
+function syncBattle(sorted){
+ const next={teams:sorted.map(t=>({...t,name:groupNames[t.i]})),count:Object.values(resultRecords).filter(r=>r.published).length,final:finalized};
+ const changed=JSON.stringify(next)!==JSON.stringify(battleState);
+ battleState=next;battleOffline=false;
+ $('battleStatus').textContent=next.count+' published result'+(next.count===1?'':'s')+' · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ if(battle.open&&changed)paintBattle();
+}
+$('battleOpen').onclick=()=>{battle.showModal();paintBattle();updateLive()};
+$('battleClose').onclick=()=>battle.close();
+battle.onclose=()=>cancelAnimationFrame(battleFrame);
+$('battleReplay').onclick=paintBattle;
+$('battleRefresh').onclick=async()=>{
+ const button=$('battleRefresh');button.disabled=true;button.textContent='Checking…';
+ try{await updateLive()}finally{button.disabled=false;button.textContent='Refresh'}
+};
+
 function totals(records){const out=[0,0,0];for(const r of Object.values(records))if(r.published)for(const a of r.awards||[])if(a.name&&Number.isInteger(a.group)&&a.group>=1&&a.group<=3&&Number.isInteger(a.points)&&a.points>=0)out[a.group-1]+=a.points;return out;}
-function renderScores(){const s=totals(resultRecords), sorted=s.map((points,i)=>({i,points})).sort((a,b)=>b.points-a.points), max=sorted[0].points; $('groupScores').innerHTML=sorted.map(x=>`<div class="score-row"><span class="score-rank">${1+sorted.filter(y=>y.points>x.points).length}</span><div><strong>${E(groupNames[x.i])}</strong><div class="score-bar"><i style="width:${max?x.points/max*100:0}%"></i></div></div><strong class="gold">${x.points} pts</strong></div>`).join('');const champions=sorted.filter(x=>x.points===max);$('champion').hidden=!finalized||!Object.keys(resultRecords).length;$('champion').textContent=champions.length===1?'🏆 TALE-X CHAMPION — '+groupNames[champions[0].i]:'🏆 JOINT CHAMPIONS — '+champions.map(x=>groupNames[x.i]).join(' · ');}
+function renderScores(){const s=totals(resultRecords), sorted=s.map((points,i)=>({i,points})).sort((a,b)=>b.points-a.points), max=sorted[0].points; syncBattle(sorted); $('groupScores').innerHTML=sorted.map(x=>`<div class="score-row"><span class="score-rank">${1+sorted.filter(y=>y.points>x.points).length}</span><div><strong>${E(groupNames[x.i])}</strong><div class="score-bar"><i style="width:${max?x.points/max*100:0}%"></i></div></div><strong class="gold">${x.points} pts</strong></div>`).join('');const champions=sorted.filter(x=>x.points===max);$('champion').hidden=!finalized||!Object.keys(resultRecords).length;$('champion').textContent=champions.length===1?'🏆 TALE-X CHAMPION — '+groupNames[champions[0].i]:'🏆 JOINT CHAMPIONS — '+champions.map(x=>groupNames[x.i]).join(' · ');}
 function rerenderOpen(){const open=programmeList.querySelector('.result-division[aria-expanded="true"]');if(!open)return;const active=open.querySelector('.result-programme.active')?.dataset.programme;const panel=open.querySelector('.result-programmes');renderDivision(open.dataset.division,panel);if(active){const b=[...panel.querySelectorAll('.result-programme')].find(x=>x.dataset.programme===active);if(b){b.classList.add('active');const h=document.createElement('div');h.className='inline-programme-results';b.after(h);renderResults(open.dataset.division,active,h);}}}
 async function allRows(client,table,build=x=>x){let out=[];for(let offset=0;;offset+=500){const rows=check(await build(client.from(table).select('*')).range(offset,offset+499));out.push(...rows);if(rows.length<500)return out;}}
 const hub=document.createElement('div');
@@ -1549,6 +1652,9 @@ $('printAll').disabled=true;
 let refreshPromise=null;
 function refresh(){if(refreshPromise)return refreshPromise;refreshPromise=(async()=>{if(!pub){$('scoreStatus').textContent='Online results unavailable.';renderScores();return;}const [g,r,f,n]=await Promise.all([pub.from('talex_groups').select('*').order('id').then(check),allRows(pub,'talex_results',q=>q.eq('published',true).order('division').order('programme')),pub.from('talex_settings').select('*').eq('id',1).single().then(check),allRows(pub,'talex_notices',q=>q.eq('published',true).order('created_at',{ascending:false}).order('id'))]);const old=JSON.stringify([groupNames,resultRecords,finalized]);g.forEach(x=>groupNames[x.id-1]=x.name);syncResults(r);finalized=f.finalized;renderScores();const changed=old!==JSON.stringify([groupNames,resultRecords,finalized]);if(changed)rerenderOpen();festivalUpdate(n,changed);if(publicCache?.directMessages)enableDirect();$('scoreStatus').textContent='Online published results · updated '+new Date().toLocaleTimeString();if(n.length){$('announcementList').innerHTML=n.map(x=>`<article class="notice"><time>${E(x.notice_date)}</time><h4>${E(x.title)}</h4><p>${E(x.body)}</p></article>`).join('');}else renderAnnouncements();})().finally(()=>refreshPromise=null);return refreshPromise;}
 function publicError(e){
+ battleOffline=true;
+ if(battleState)$('battleStatus').textContent='Offline · last loaded scores';
+ else if(battle.open)paintBattle();
  if(!publicCache)$('groupScores').textContent='Could not connect to live standings.';
  $('scoreStatus').textContent=(publicCache?'Showing the last loaded standings. ':'')+'Check your internet connection and tap Retry. No sign-in required.';
  $('retryLive').textContent='Retry';
