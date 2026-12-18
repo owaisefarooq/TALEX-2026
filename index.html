@@ -617,6 +617,25 @@ body:has(#battle[open]){overflow:hidden}
 #battleStatus{font-size:12px;color:#bbb;flex:1 1 115px}
 #battle footer button:last-child{background:#ff545f;color:#090909}
 #battle button:disabled{opacity:.5;cursor:default}
+</style><style>#guestbook h2{font:800 clamp(30px,7vw,42px)/1.2 Sora,sans-serif;margin:6px 0;letter-spacing:-.055em}
+#guestbook h2 span,#guestbook .kicker{color:#ff545f}
+#guestbook p,#guestbook small{color:#bbb;line-height:1.5}
+#guestbook form,#wishes article{margin:16px 0;padding:17px;border-radius:15px;border:1px solid #ffffff20;background:linear-gradient(140deg,#181818,#0c0c0c)}
+#guestbook label{font:600 14px/1.4 'DM Sans',sans-serif;display:block}
+#guestbook input:not([type=checkbox]),#guestbook textarea{display:block;background:#080808;border:1px solid #ffffff30;border-radius:9px;color:#fff;font:400 16px/1.45 'DM Sans',sans-serif;width:100%;padding:10px;margin:6px 0 14px;resize:vertical}
+#guestbook textarea{margin-bottom:0}
+#guestbook small{display:block;font-size:12px;margin-top:6px}
+#wishLength{text-align:right}
+#guestbook .consent{display:flex;align-items:flex-start;gap:10px;margin:10px 0 16px;font-weight:400;color:#ddd}
+#guestbook .consent input{width:18px;height:18px;flex:none;accent-color:#ff545f}
+#guestbook button{cursor:pointer;color:#ff8894;border:1px solid #ffffff24;background:#131313;border-radius:9px;min-height:44px;padding:9px 14px;font:700 14px 'DM Sans',sans-serif}
+#guestbook #sendWish{width:100%;background:#ff545f;color:#080808;font-size:16px}
+#guestbook button:disabled{opacity:.55;cursor:wait}
+.wishHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 9px}
+#wishes article{overflow-wrap:anywhere;border-left:3px solid #ff545f}
+#wishes blockquote{white-space:pre-wrap;font:500 17px/1.5 'DM Sans',sans-serif;margin:0 0 14px}
+#wishes strong{color:#ff8894}
+#navLinks.open{max-height:75dvh;overflow-y:auto}
 </style></head>
 <body>
 
@@ -630,7 +649,7 @@ body:has(#battle[open]){overflow:hidden}
   <div class="nav-links" id="navLinks">
    <a href="#home">HOME</a><a href="#committee">COMMITTEE</a><a href="#talex">FESTIVAL</a><a href="#updates">RESULTS</a>
    <a href="#schedule">SCHEDULE</a><a href="#gallery">GALLERY</a><a href="#videos">PHOTOS &amp; VIDEOS</a>
-   <a href="#activities">ACTIVITIES</a><a href="#about">ORGANISER</a><a href="#faq">FAQ</a>
+   <a href="#activities">ACTIVITIES</a><a href="#about">ORGANISER</a><a href="#guestbook">GUEST BOOK</a><a href="#faq">FAQ</a>
    <a class="nav-cta" href="#contact">CONTACT ↗</a>
   </div>
  </div>
@@ -860,6 +879,25 @@ body:has(#battle[open]){overflow:hidden}
  </div>
 </section>
 
+<section id="guestbook" class="section">
+ <div class="container">
+  <div class="kicker">TALE-X 2026 · GUEST BOOK</div>
+  <h2>Leave a wish<span>.</span></h2>
+  <p>Cheer on a performer, thank a volunteer or share a festival memory.</p>
+  <form id="wishForm" method="post" target="_blank" rel="noopener">
+   <input type="hidden" name="action" value="guestbook"><input hidden name="website" autocomplete="off" tabindex="-1">
+   <label>Display name<input name="name" required maxlength="50" placeholder="First name or nickname"></label>
+   <label>Your wish<textarea name="message" required maxlength="400" rows="3" placeholder="A message for TALE-X…" aria-describedby="wishLength"></textarea></label>
+   <small id="wishLength">0 / 400</small>
+   <label class="consent"><input name="consent" value="yes" type="checkbox" required> I agree to show my name and wish publicly after approval.</label>
+   <button id="sendWish" disabled>Submit for review ↗</button>
+   <small id="wishNote" role="status">Connecting to the guest book…</small>
+  </form>
+  <div class="wishHeading"><h3>Festival wishes</h3><button id="reloadWishes">Refresh</button></div>
+  <p id="wishStatus" role="status"></p><div id="wishes"></div>
+  <div class="wishHeading"><button hidden id="newerWishes">← Newer</button><button hidden id="olderWishes">Older →</button></div>
+ </div>
+</section>
 <section class="section contact-section" id="contact">
  <div class="container contact-grid">
   <div class="contact-copy reveal">
@@ -1310,7 +1348,7 @@ const gasHost=!!(window.google&&google.script&&google.script.run);
 const sharedTables=new Set(['talex_results','talex_groups','talex_settings','talex_notices']);
 let publicCache=null, publicAt=0, publicPending=null;
 function onlineURL(){if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(LIVE_URL))throw Error('Live results not connected. Follow the setup guide and configure LIVE_URL.');return LIVE_URL;}
-function jsonp(){return new Promise((resolve,reject)=>{let url;try{url=onlineURL();}catch(e){reject(e);return;}const name='talexFeed_'+Date.now()+'_'+Math.random().toString(36).slice(2),s=document.createElement('script');let finished=false;const cleanup=()=>{clearTimeout(timer);s.remove();delete window[name];};const end=(fn,v)=>{if(finished)return;finished=true;cleanup();fn(v);};window[name]=v=>v&&v.ok?end(resolve,v.data):end(reject,Error(v?.error||'Invalid live feed'));const timer=setTimeout(()=>end(reject,Error('Live feed timed out')),40000);s.onload=()=>end(reject,Error('No published feed received'));s.onerror=()=>end(reject,Error('Could not load live feed'));s.src=url+'?feed=1&callback='+name+'&_='+Date.now();document.head.append(s);});}
+function jsonp(kind="",page=0){return new Promise((resolve,reject)=>{let url;try{url=onlineURL();}catch(e){reject(e);return;}const name='talexFeed_'+Date.now()+'_'+Math.random().toString(36).slice(2),s=document.createElement('script');let finished=false;const cleanup=()=>{clearTimeout(timer);s.remove();delete window[name];};const end=(fn,v)=>{if(finished)return;finished=true;cleanup();fn(v);};window[name]=v=>v&&v.ok?end(resolve,v.data):end(reject,Error(v?.error||'Invalid live feed'));const timer=setTimeout(()=>end(reject,Error('Live feed timed out')),40000);s.onload=()=>end(reject,Error('No published feed received'));s.onerror=()=>end(reject,Error('Could not load live feed'));s.src=url+'?feed=1&'+(kind==='guestbook'?'guestbook=1&page='+page+'&':'')+'callback='+name+'&_='+Date.now();document.head.append(s);});}
 // Read published data without sending Google account cookies.
 async function loadPublicFeed(){
  const controller=new AbortController();
@@ -1747,10 +1785,10 @@ const form=$('contactForm');form.addEventListener('submit',e=>{if(form.dataset.d
 </script>
 <script id="mobile-navigation-script">
 (()=>{
-const ids=['home','countdown','committee','talex','updates','schedule','gallery','videos','activities','about','faq','contact'];
+const ids=['home','countdown','committee','talex','updates','schedule','gallery','videos','activities','about','faq','guestbook','contact'];
 const screens=ids.map(id=>document.getElementById(id)).filter(Boolean);
 const homeIds=new Set(['home','countdown','committee','talex']);
-const shortcut=document.createElement('div');shortcut.className='container';shortcut.id='appHomeShortcuts';shortcut.innerHTML='<a class="app-home-shortcut" href="#updates">Competition results &amp; group standings →</a><a class="app-home-shortcut" href="#schedule">Festival programmes →</a><a class="app-home-shortcut" href="#gallery">Festival photographs →</a><a class="app-home-shortcut" href="#contact">Send a suggestion →</a>';
+const shortcut=document.createElement('div');shortcut.className='container';shortcut.id='appHomeShortcuts';shortcut.innerHTML='<a class="app-home-shortcut" href="#updates">Competition results &amp; group standings →</a><a class="app-home-shortcut" href="#schedule">Festival programmes →</a><a class="app-home-shortcut" href="#gallery">Festival photographs →</a><a class="app-home-shortcut" href="#guestbook">Sign the guest book →</a><a class="app-home-shortcut" href="#contact">Send a suggestion →</a>';
 document.getElementById('talex').after(shortcut);
 function route(){const hash=location.hash.slice(1);const id=ids.includes(hash)?hash:'home';const home=id==='home';for(const el of screens){el.hidden=home?!homeIds.has(el.id):el.id!==id;el.classList.toggle('app-screen',!home&&el.id===id);}shortcut.hidden=!home;for(const a of document.querySelectorAll('.mobile-dock a')){if(a.hash==='#'+id||(home&&a.hash==='#home'))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));}
 window.addEventListener('hashchange',route);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!ids.includes(a.hash.slice(1)))return;e.preventDefault();if(location.hash===a.hash)route();else location.hash=a.hash;});route();
@@ -1776,5 +1814,51 @@ window.addEventListener('hashchange',route);document.addEventListener('click',e=
  setOpen(false);
 })();
 </script>
-</body>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id),form=el('wishForm'),fields=form.elements;
+ let page=0,busy=false;
+ form.action=LIVE_URL;
+ fields.message.oninput=()=>el('wishLength').textContent=fields.message.value.length+' / 400';
+ form.onsubmit=e=>{
+  const text=fields.name.value.trim(),wish=fields.message.value.trim();
+  if(!text||!wish||/https?:\/\/|www\.|\S+@\S+\.\S+/i.test(text+' '+wish)){
+   e.preventDefault();el('wishNote').textContent='Enter a name and wish without links or email addresses.';return;
+  }
+  el('wishNote').textContent='See the new tab to confirm whether your wish was saved.';
+ };
+ async function load(pageNumber){
+  if(busy)return;
+  busy=true;
+  const buttons=['reloadWishes','newerWishes','olderWishes'].map(el);
+  buttons.forEach(b=>b.disabled=true);
+  el('wishStatus').textContent='Loading wishes…';
+  try{
+   const data=await jsonp('guestbook',pageNumber);
+   if(!Array.isArray(data.entries))throw Error();
+   page=pageNumber;
+   el('wishes').replaceChildren();
+   for(const row of data.entries){
+    const card=document.createElement('article'),quote=document.createElement('blockquote'),who=document.createElement('strong'),date=document.createElement('small');
+    quote.textContent=row.message;who.textContent=row.name;
+    date.textContent=new Date(row.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});
+    card.append(quote,who,date);el('wishes').append(card);
+   }
+   el('wishStatus').textContent=data.count?data.count+' approved '+(data.count===1?'wish':'wishes')+' · Page '+(page+1):'Be the first to leave a wish.';
+   el('newerWishes').hidden=!page;el('olderWishes').hidden=(page+1)*12>=data.count;
+   el('sendWish').disabled=false;
+   el('wishNote').textContent='Keep contact details private. A new tab will confirm receipt.';
+  }catch{
+   el('wishStatus').textContent='Could not update wishes. Tap Refresh to retry.';
+   el('wishNote').textContent='Guest book unavailable. Please try again later.';
+   el('sendWish').disabled=true;
+  }finally{busy=false;buttons.forEach(b=>b.disabled=false)}
+ }
+ el('reloadWishes').onclick=()=>load(0);
+ el('newerWishes').onclick=()=>load(Math.max(0,page-1));
+ el('olderWishes').onclick=()=>load(page+1);
+ function openBook(){if(location.hash==='#guestbook')load(0)}
+ window.addEventListener('hashchange',openBook);openBook();
+})();
+</script></body>
 </html>
