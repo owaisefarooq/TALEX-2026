@@ -650,7 +650,7 @@ body:has(#battle[open]){overflow:hidden}
    <a href="#home">HOME</a><a href="#committee">COMMITTEE</a><a href="#talex">FESTIVAL</a><a href="#updates">RESULTS</a>
    <a href="#schedule">SCHEDULE</a><a href="#gallery">GALLERY</a><a href="#videos">PHOTOS &amp; VIDEOS</a>
    <a href="#activities">ACTIVITIES</a><a href="#about">ORGANISER</a><a href="#guestbook">GUEST BOOK</a><a href="#faq">FAQ</a>
-   <a class="nav-cta" href="#contact">CONTACT ↗</a>
+   
   </div>
  </div>
 </nav>
@@ -874,7 +874,7 @@ body:has(#battle[open]){overflow:hidden}
    <details class="faq-item"><summary>Who organises TALE-X?</summary><p>Ifshaussunna Students Union is the student organisation of Markaz Emirates Home for 2026. The union brings students together through leadership, participation, activities and shared responsibilities.</p></details>
    <details class="faq-item"><summary>How can I find the TALE-X programme schedule?</summary><p>Check the Programmes & Schedule section and the festival noticeboard. Event timings and instructions should be treated as final only when officially announced.</p></details>
    <details class="faq-item"><summary>How do I view competition results?</summary><p>Go to Results, Leaderboard & Notices and choose the relevant on-stage or off-stage division, then check the separate published and pending programme lists.</p></details>
-   <details class="faq-item"><summary>Can I send a message through this website?</summary><p>Yes. Use the contact form and check the confirmation in the new tab. If your email app opens, send the draft there. Alternatively, email owaisefarooq855@gmail.com.</p></details>
+   <details class="faq-item"><summary>How do I leave a festival wish?</summary><p>Open the <a href="#guestbook">Guest Book</a> and submit a wish. The union reviews each message before it appears publicly. For private questions, use the email link below.</p></details>
   </div>
  </div>
 </section>
@@ -898,30 +898,9 @@ body:has(#battle[open]){overflow:hidden}
   <div class="wishHeading"><button hidden id="newerWishes">← Newer</button><button hidden id="olderWishes">Older →</button></div>
  </div>
 </section>
-<section class="section contact-section" id="contact">
- <div class="container contact-grid">
-  <div class="contact-copy reveal">
-   <div class="kicker">CONTACT TALE-X</div><h2>Get in touch.</h2>
-   <p>Have a question, a suggestion or information to share about TALE-X? Use the message form to contact the union team. Your message or suggestion will be addressed to the union email shown in the contact form.</p>
-   <div class="contact-detail">
-    <div><span>FESTIVAL ORGANISER</span><b>Ifshaussunna Students Union 2026</b></div>
-    <div><span>INSTITUTION</span><b>Markaz Emirates Home</b></div>
-    <div><span>ANNUAL FESTIVAL</span><b>TALE-X – Talent Exploring and Showing</b></div>
-   </div>
-  </div>
-  <form class="contact-form reveal" id="contactForm">
-   <h3>Send a suggestion or message</h3>
-   <input id="senderName" name="name" maxlength="100" type="text" placeholder="Your name" required>
-   <input id="senderEmail" name="email" maxlength="254" type="email" placeholder="Your email address" required>
-   <input id="senderSubject" name="subject" maxlength="160" type="text" placeholder="Suggestion or subject" required>
-   <textarea id="senderMessage" name="message" maxlength="4000" placeholder="Write your message..." required></textarea>
-   <button class="btn btn-gold" type="submit" style="width:100%">Open email draft ↗</button>
-   <small><span id="contactStatus" role="status">The message form opens your email application. Internet is required to send email.</span> <a href="mailto:owaisefarooq855@gmail.com">Email the union directly.</a></small>
-  </form>
- </div>
-</section>
 
-<footer><div class="container footer-inner"><div class="footer-brand">TALE-X <span>2026</span></div><div class="footer-copy">© 2026 · Organised by Ifshaussunna Students’ Union · Markaz Emirates Home</div><span class="footer-copy">TALE-X 2026</span></div></footer>
+
+<footer><div class="container footer-inner"><div class="footer-brand">TALE-X <span>2026</span></div><div class="footer-copy">© 2026 · Organised by Ifshaussunna Students’ Union · Markaz Emirates Home</div><a class="footer-copy" href="mailto:owaisefarooq855@gmail.com">Email the union</a></div></footer>
 <nav class="mobile-dock" aria-label="Mobile quick navigation">
 <a href="#home" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>Home</a>
 <a href="#updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v5a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v5m-5 4h10m-8-4h6v4"/></svg>Results</a>
@@ -937,12 +916,10 @@ body:has(#battle[open]){overflow:hidden}
    1. Set the real TALE-X date in YYYY-MM-DDTHH:MM:SS format.
       Example: "2026-12-26T17:00:00+05:30"
       Keep null until the official date is confirmed.
-   2. Add your union email address to CONTACT_EMAIL.
-   3. Edit announcements and results when official updates arrive.
+   2. Edit announcements and results when official updates arrive.
    ========================================================== */
 const WEBSITE_SETTINGS = {
-  talexDate:"2026-12-26T17:00:00+05:30",
-  contactEmail: "owaisefarooq855@gmail.com"
+  talexDate:"2026-12-26T17:00:00+05:30"
 };
 
 const announcements = [
@@ -1344,7 +1321,7 @@ const ok=data=>({data,error:null}), fail=e=>({data:null,error:{message:e.message
 const uid=()=>globalThis.crypto?.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
 // Shared results: public GitHub feed + authenticated Google-hosted administrator.
 const LIVE_URL='https://script.google.com/macros/s/AKfycbyqyzo4TqSXW6eKkkLINEurEMz9uwznXlh9ZznNyeLx8zX0KEEHX1S-PiY_NkNmpV_TdQ/exec';
-const gasHost=!!(window.google&&google.script&&google.script.run);
+
 const sharedTables=new Set(['talex_results','talex_groups','talex_settings','talex_notices']);
 let publicCache=null, publicAt=0, publicPending=null;
 function onlineURL(){if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(LIVE_URL))throw Error('Live results not connected. Follow the setup guide and configure LIVE_URL.');return LIVE_URL;}
@@ -1688,7 +1665,7 @@ function festivalUpdate(notices,changed){
 $('printAll').disabled=true;
 
 let refreshPromise=null;
-function refresh(){if(refreshPromise)return refreshPromise;refreshPromise=(async()=>{if(!pub){$('scoreStatus').textContent='Online results unavailable.';renderScores();return;}const [g,r,f,n]=await Promise.all([pub.from('talex_groups').select('*').order('id').then(check),allRows(pub,'talex_results',q=>q.eq('published',true).order('division').order('programme')),pub.from('talex_settings').select('*').eq('id',1).single().then(check),allRows(pub,'talex_notices',q=>q.eq('published',true).order('created_at',{ascending:false}).order('id'))]);const old=JSON.stringify([groupNames,resultRecords,finalized]);g.forEach(x=>groupNames[x.id-1]=x.name);syncResults(r);finalized=f.finalized;renderScores();const changed=old!==JSON.stringify([groupNames,resultRecords,finalized]);if(changed)rerenderOpen();festivalUpdate(n,changed);if(publicCache?.directMessages)enableDirect();$('scoreStatus').textContent='Online published results · updated '+new Date().toLocaleTimeString();if(n.length){$('announcementList').innerHTML=n.map(x=>`<article class="notice"><time>${E(x.notice_date)}</time><h4>${E(x.title)}</h4><p>${E(x.body)}</p></article>`).join('');}else renderAnnouncements();})().finally(()=>refreshPromise=null);return refreshPromise;}
+function refresh(){if(refreshPromise)return refreshPromise;refreshPromise=(async()=>{if(!pub){$('scoreStatus').textContent='Online results unavailable.';renderScores();return;}const [g,r,f,n]=await Promise.all([pub.from('talex_groups').select('*').order('id').then(check),allRows(pub,'talex_results',q=>q.eq('published',true).order('division').order('programme')),pub.from('talex_settings').select('*').eq('id',1).single().then(check),allRows(pub,'talex_notices',q=>q.eq('published',true).order('created_at',{ascending:false}).order('id'))]);const old=JSON.stringify([groupNames,resultRecords,finalized]);g.forEach(x=>groupNames[x.id-1]=x.name);syncResults(r);finalized=f.finalized;renderScores();const changed=old!==JSON.stringify([groupNames,resultRecords,finalized]);if(changed)rerenderOpen();festivalUpdate(n,changed);$('scoreStatus').textContent='Online published results · updated '+new Date().toLocaleTimeString();if(n.length){$('announcementList').innerHTML=n.map(x=>`<article class="notice"><time>${E(x.notice_date)}</time><h4>${E(x.title)}</h4><p>${E(x.body)}</p></article>`).join('');}else renderAnnouncements();})().finally(()=>refreshPromise=null);return refreshPromise;}
 function publicError(e){
  battleOffline=true;
  if(battleState)$('battleStatus').textContent='Offline · last loaded scores';
@@ -1774,21 +1751,13 @@ document.addEventListener('visibilitychange',syncUnionImages);
 setInterval(syncUnionImages,90000);
 syncUnionImages();
 const galleryObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){galleryObserver.disconnect();loadCats().then(()=>galleryLoad()).catch(e=>$('galleryStatus').textContent=e.message);}});galleryObserver.observe($('cloudGallery'));
-function enableDirect(){
- if(form.dataset.direct||gasHost)return;
- form.dataset.direct='1';form.method='post';form.action=LIVE_URL;form.target='_blank';form.rel='noopener';
- form.insertAdjacentHTML('beforeend','<input type="hidden" name="action" value="suggestion"><input name="website" hidden style="display:none" autocomplete="off" tabindex="-1">');
- form.querySelector('button').textContent='Send suggestion';
- $('contactStatus').textContent='A new tab will confirm whether the union received your message. ';
-}
-const form=$('contactForm');form.addEventListener('submit',e=>{if(form.dataset.direct)return;e.preventDefault();const body=`From: ${$('senderName').value} (${$('senderEmail').value})\n\n${$('senderMessage').value}`;location.href='mailto:owaisefarooq855@gmail.com?subject='+encodeURIComponent($('senderSubject').value)+'&body='+encodeURIComponent(body);$('contactStatus').textContent='Email draft opened if an email app is installed. Send it there.';});
 </script>
 <script id="mobile-navigation-script">
 (()=>{
-const ids=['home','countdown','committee','talex','updates','schedule','gallery','videos','activities','about','faq','guestbook','contact'];
+const ids=['home','countdown','committee','talex','updates','schedule','gallery','videos','activities','about','faq','guestbook'];
 const screens=ids.map(id=>document.getElementById(id)).filter(Boolean);
 const homeIds=new Set(['home','countdown','committee','talex']);
-const shortcut=document.createElement('div');shortcut.className='container';shortcut.id='appHomeShortcuts';shortcut.innerHTML='<a class="app-home-shortcut" href="#updates">Competition results &amp; group standings →</a><a class="app-home-shortcut" href="#schedule">Festival programmes →</a><a class="app-home-shortcut" href="#gallery">Festival photographs →</a><a class="app-home-shortcut" href="#guestbook">Sign the guest book →</a><a class="app-home-shortcut" href="#contact">Send a suggestion →</a>';
+const shortcut=document.createElement('div');shortcut.className='container';shortcut.id='appHomeShortcuts';shortcut.innerHTML='<a class="app-home-shortcut" href="#updates">Competition results &amp; group standings →</a><a class="app-home-shortcut" href="#schedule">Festival programmes →</a><a class="app-home-shortcut" href="#gallery">Festival photographs →</a><a class="app-home-shortcut" href="#guestbook">Sign the guest book →</a>';
 document.getElementById('talex').after(shortcut);
 function route(){const hash=location.hash.slice(1);const id=ids.includes(hash)?hash:'home';const home=id==='home';for(const el of screens){el.hidden=home?!homeIds.has(el.id):el.id!==id;el.classList.toggle('app-screen',!home&&el.id===id);}shortcut.hidden=!home;for(const a of document.querySelectorAll('.mobile-dock a')){if(a.hash==='#'+id||(home&&a.hash==='#home'))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));}
 window.addEventListener('hashchange',route);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!ids.includes(a.hash.slice(1)))return;e.preventDefault();if(location.hash===a.hash)route();else location.hash=a.hash;});route();
