@@ -529,7 +529,16 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
  #printSheet .cert{border:5pt double #236633;text-align:center;padding:6%;overflow-wrap:anywhere}
  #printSheet .cert h1{margin:18pt 0;font-size:26pt}#printSheet p{margin:8pt 0}
 }
-</style><style>.festival-title,.talex-logo{white-space:nowrap}@media(max-width:480px){.festival-title{font-size:17vw!important}.talex-logo{font-size:13vw!important}}</style></head>
+</style><style>.festival-title,.talex-logo{white-space:nowrap}@media(max-width:480px){.festival-title{font-size:17vw!important}.talex-logo{font-size:13vw!important}}</style><style>
+.member-photo img[hidden],.hero-frame img[hidden],.about-photo img[hidden]{display:none!important}
+.hero-frame.has-image:before,.about-photo.has-image:before{display:none}
+.member-photo.has-image .initials{visibility:hidden}
+.member-photo img{object-position:center 28%}
+#imageModal.open{z-index:5000}
+#photoCaption{overflow-wrap:anywhere}
+</style><style>
+.festival-motto{margin:16px 0 20px;font:italic 600 clamp(1.38rem,5.6vw,1.9rem)/1.2 Georgia,serif;color:#bcff9f;text-wrap:balance;letter-spacing:-.02em}
+</style></head>
 <body>
 
 <nav class="nav">
@@ -554,6 +563,7 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
    <div class="kicker">MARKAZ EMIRATES HOME · 2K26–27</div>
    <h1 class="festival-title">TALE-X<span>2K26–27</span></h1>
    <div class="festival-expansion">TALENT EXPLORING AND SHOWING</div>
+    <p class="festival-motto" aria-label="Festival motto">The Algorithm of Life and Expression</p>
    <p class="hero-copy">The annual arts and talents festival of Markaz Emirates Home. Explore the competitions, celebrate creativity, follow the group standings and discover every achievement.</p>
    <div class="hero-actions">
     <a class="btn btn-gold" href="#updates">View Results &amp; Leaderboard ↗</a>
@@ -568,7 +578,7 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
   </div>
   <div class="hero-visual reveal">
    <div class="hero-frame tilt">
-    <img src="images/union-hero.jpg" alt="Festival event photograph" onerror="this.style.display='none'">
+    <img hidden alt="Union team" loading="lazy">
    </div>
    <div class="floating-chip one"><b>EXPLORE · CREATE</b><span>Discover your talent</span></div>
    <div class="floating-chip two"><b>PERFORM · INSPIRE</b><span>Celebrate achievement</span></div>
@@ -602,16 +612,15 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
    <div class="kicker">THE ORGANISING UNION</div><h2>Meet the Union Committee.</h2>
    <p>Meet the students serving in the Ifshaussunna Students Union committee for 2K26–27. Each role supports the planning, coordination and responsible running of union activities.</p>
    <div class="gold-line"></div>
-   <p style="font-size:.72rem">Committee photographs and role details can be updated as the official team information is finalised.</p>
   </div>
   <div class="committee-grid">
-   <article class="member-card tilt reveal"><span class="member-index">01</span><div class="member-photo"><span class="initials">FH</span><img src="images/faizan-hafiz.jpg" alt="Faizan Hafiz" onerror="this.style.display='none'"></div><div class="member-info"><div class="member-role">President</div><h3>Faizan Hafiz</h3><p>Provides overall direction and represents the union.</p></div></article>
-   <article class="member-card tilt reveal"><span class="member-index">02</span><div class="member-photo"><span class="initials">OF</span><img src="images/owaise-farooq.jpg" alt="Owaise Farooq" onerror="this.style.display='none'"></div><div class="member-info"><div class="member-role">General Secretary</div><h3>Owaise Farooq</h3><p>Coordinates communication, records and union planning.</p></div></article>
-   <article class="member-card tilt reveal"><span class="member-index">03</span><div class="member-photo"><span class="initials">IA</span><img src="images/ibrar-ahmad.jpg" alt="Ibrar Ahmad" onerror="this.style.display='none'"></div><div class="member-info"><div class="member-role">Vice President</div><h3>Ibrar Ahmad</h3><p>Supports the president and committee in union responsibilities.</p></div></article>
-   <article class="member-card tilt reveal"><span class="member-index">04</span><div class="member-photo"><span class="initials">MZ</span><img src="images/moqadas-zahoor.jpg" alt="Moqadas Zahoor" onerror="this.style.display='none'"></div><div class="member-info"><div class="member-role">Vice President</div><h3>Moqadas Zahoor</h3><p>Supports the president and committee in union responsibilities.</p></div></article>
-   <article class="member-card tilt reveal"><span class="member-index">05</span><div class="member-photo"><span class="initials">IA</span><img src="images/ibrar-ali.jpg" alt="Ibrar Ali" onerror="this.style.display='none'"></div><div class="member-info"><div class="member-role">Finance Secretary</div><h3>Ibrar Ali</h3><p>Supports responsible financial planning and record-keeping.</p></div></article>
-   <article class="member-card tilt reveal"><span class="member-index">06</span><div class="member-photo"><span class="initials">MA</span><img src="images/mukhtar-ahmad.jpg" alt="Mukhtar Ahmad" onerror="this.style.display='none'"></div><div class="member-info"><div class="member-role">Joint Secretary</div><h3>Mukhtar Ahmad</h3><p>Assists with organising and coordinating union programmes.</p></div></article>
-   <article class="member-card tilt reveal"><span class="member-index">07</span><div class="member-photo"><span class="initials">AA</span><img src="images/aftab-ahmad.jpg" alt="Aftab Ahmad" onerror="this.style.display='none'"></div><div class="member-info"><div class="member-role">Joint Secretary</div><h3>Aftab Ahmad</h3><p>Assists with organising and coordinating union programmes.</p></div></article>
+   <article class="member-card tilt reveal"><span class="member-index">01</span><div class="member-photo"><span class="initials">FH</span><img hidden alt="Faizan Hafiz" loading="lazy"></div><div class="member-info"><div class="member-role">President</div><h3>Faizan Hafiz</h3><p>Provides overall direction and represents the union.</p></div></article>
+   <article class="member-card tilt reveal"><span class="member-index">02</span><div class="member-photo"><span class="initials">OF</span><img hidden alt="Owaise Farooq" loading="lazy"></div><div class="member-info"><div class="member-role">General Secretary</div><h3>Owaise Farooq</h3><p>Coordinates communication, records and union planning.</p></div></article>
+   <article class="member-card tilt reveal"><span class="member-index">03</span><div class="member-photo"><span class="initials">IA</span><img hidden alt="Ibrar Ahmad" loading="lazy"></div><div class="member-info"><div class="member-role">Vice President</div><h3>Ibrar Ahmad</h3><p>Supports the president and committee in union responsibilities.</p></div></article>
+   <article class="member-card tilt reveal"><span class="member-index">04</span><div class="member-photo"><span class="initials">MZ</span><img hidden alt="Moqadas Zahoor" loading="lazy"></div><div class="member-info"><div class="member-role">Vice President</div><h3>Moqadas Zahoor</h3><p>Supports the president and committee in union responsibilities.</p></div></article>
+   <article class="member-card tilt reveal"><span class="member-index">05</span><div class="member-photo"><span class="initials">IA</span><img hidden alt="Ibrar Ali" loading="lazy"></div><div class="member-info"><div class="member-role">Finance Secretary</div><h3>Ibrar Ali</h3><p>Supports responsible financial planning and record-keeping.</p></div></article>
+   <article class="member-card tilt reveal"><span class="member-index">06</span><div class="member-photo"><span class="initials">MA</span><img hidden alt="Mukhtar Ahmad" loading="lazy"></div><div class="member-info"><div class="member-role">Joint Secretary</div><h3>Mukhtar Ahmad</h3><p>Assists with organising and coordinating union programmes.</p></div></article>
+   <article class="member-card tilt reveal"><span class="member-index">07</span><div class="member-photo"><span class="initials">AA</span><img hidden alt="Aftab Ahmad" loading="lazy"></div><div class="member-info"><div class="member-role">Joint Secretary</div><h3>Aftab Ahmad</h3><p>Assists with organising and coordinating union programmes.</p></div></article>
   </div>
  </div>
 </section>
@@ -628,6 +637,7 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
     <div>
      <div class="talex-logo">TALE-X</div>
      <div class="talex-expansion">TALENT EXPLORING AND SHOWING</div>
+    <p class="festival-motto" aria-label="Festival motto">The Algorithm of Life and Expression</p>
      <p class="talex-copy">TALE-X means <strong>Talent Exploring and Showing</strong>. Organised annually by Ifshaussunna Students Union, the festival is designed to help students identify their interests, develop their abilities and share their talents with the wider student community. Its competitions and creative programmes make space for preparation, participation, teamwork and the joy of achievement. TALE-X is not only about winning; it is also about having the courage to take part, learning from one another and giving every talent an opportunity to be seen.</p>
     </div>
     <div class="talex-side"><strong>Explore.<br>Participate.<br>Achieve.</strong><span>A yearly celebration of student ability, imagination, effort and positive competition.</span></div>
@@ -649,7 +659,6 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
     <div id="announcementList"></div>
    </div>
    <div class="update-panel results-panel reveal">
-    <div class="panel-head"><h3>Competition Results</h3><span class="kicker" style="font-size:.58rem">TALE-X</span></div>
     <div class="results-heading">
      <div class="kicker">TALE-X · 2K26–27</div>
      <h4>Competition Results</h4>
@@ -658,7 +667,7 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
     <div class="result-category-list" id="programmeList" aria-label="Senior On Stage, Junior On Stage, General On Stage, Senior Off Stage, Junior Off Stage and General Off Stage results"></div>
     <div class="result-prompt" id="resultsPrompt"><strong>SELECT A DIVISION</strong>Choose a division to view its published and pending programme results.</div>
     <div class="result-list" id="resultsBody" aria-live="polite" hidden></div>
-    <p class="result-note">Only committee-confirmed winners should be marked as published. All programmes start as unpublished until their results are entered and verified.</p>
+    <p class="result-note">Programmes remain pending until their results are entered and verified.</p>
    </div>
   </div>
  </div>
@@ -669,7 +678,7 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
   <div class="section-head reveal">
    <div class="kicker">PLAN AHEAD</div>
    <h2>Programmes & schedule.</h2>
-   <p>Keep this page as the central place for dates, timings, venues and participation instructions. Details will be published here once confirmed by the union committee.</p>
+   <p>Check here for confirmed times, venues and instructions for participants.</p>
   </div>
   <div class="schedule-grid">
    <article class="schedule-card reveal">
@@ -696,15 +705,7 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
 <section class="section" id="gallery">
  <div class="container">
   <div class="section-head reveal"><div class="kicker">MOMENTS & MEMORIES</div><h2>TALE-X in pictures.</h2><p>Explore festival performances, competitions, celebrations and memorable moments. Additional official student activity photographs may also appear here.</p></div>
-  <div class="gallery-grid" id="legacyGallery">
-   <div class="gallery-item reveal"><img src="images/gallery-1.jpg" onerror="this.closest('.gallery-item').hidden=true" alt="Festival stage"><span class="gallery-caption">FESTIVAL MOMENTS</span></div>
-   <div class="gallery-item reveal"><img src="images/gallery-2.jpg" onerror="this.closest('.gallery-item').hidden=true" alt="Live event"><span class="gallery-caption">LIVE PERFORMANCES</span></div>
-   <div class="gallery-item reveal"><img src="images/gallery-3.jpg" onerror="this.closest('.gallery-item').hidden=true" alt="Student group"><span class="gallery-caption">TOGETHERNESS</span></div>
-   <div class="gallery-item reveal"><img src="images/gallery-4.jpg" onerror="this.closest('.gallery-item').hidden=true" alt="Friends"><span class="gallery-caption">UNION MEMORIES</span></div>
-   <div class="gallery-item reveal"><img src="images/gallery-5.jpg" onerror="this.closest('.gallery-item').hidden=true" alt="Programme"><span class="gallery-caption">SPECIAL PROGRAMMES</span></div>
-  </div>
   <div id="cloudGallery" class="cloud-gallery">
-   <div class="section-head"><div class="kicker">OFFICIAL TALE-X COLLECTION</div><h2>Festival photographs.</h2></div>
    <div class="tools"><label>Category <select id="galleryCategory"><option value="">All categories</option></select></label><label>Search <input id="gallerySearch" type="search" placeholder="Search captions"></label><button class="btn btn-ghost" id="galleryReload">Refresh</button></div>
    <p id="galleryStatus" class="result-note" role="status"></p><div id="photoGrid" class="photo-grid"></div><div class="tools"><button id="galleryMore" class="btn btn-ghost" hidden>Load more photos</button></div>
   </div>
@@ -716,11 +717,11 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
   <div class="section-head reveal">
    <div class="kicker">WATCH & REMEMBER</div>
    <h2>Video highlights.</h2>
-   <p>A place for festival recaps, programme recordings and selected moments from the union year. Add only videos approved for public sharing.</p>
+   <p>No videos have been published yet.</p>
   </div>
   <div class="video-grid">
-   <article class="video-placeholder reveal"><span>01</span><b>TALE-X Highlights</b><small>A festival recap can be added here after the event video is ready.</small></article>
-   <article class="video-placeholder reveal"><span>02</span><b>Union Programmes</b><small>Selected recordings from union activities and special programmes can appear here.</small></article>
+   <article class="video-placeholder reveal"><span>01</span><b>TALE-X Highlights</b><small>Festival recap · Coming soon</small></article>
+   <article class="video-placeholder reveal"><span>02</span><b>Union Programmes</b><small>Union recordings · Coming soon</small></article>
   </div>
  </div>
 </section>
@@ -742,7 +743,7 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
 <section class="section" id="about">
  <div class="container about-grid">
   <div class="about-photo reveal tilt">
-   <img src="images/institution.jpg" alt="Markaz Emirates Home" onerror="this.style.display='none'">
+   <img hidden alt="Markaz Emirates Home" loading="lazy">
    <div class="photo-stamp"><b>Stronger Together</b><span>MARKAZ EMIRATES HOME</span></div>
   </div>
   <div class="about-copy reveal">
@@ -772,7 +773,7 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
    <details class="faq-item"><summary>Who organises TALE-X?</summary><p>Ifshaussunna Students Union is the student organisation of Markaz Emirates Home for the 2K26–27 year. The union brings students together through leadership, participation, activities and shared responsibilities.</p></details>
    <details class="faq-item"><summary>How can I find the TALE-X programme schedule?</summary><p>Check the Programmes & Schedule section and the festival noticeboard. Event timings and instructions should be treated as final only when officially announced.</p></details>
    <details class="faq-item"><summary>How do I view competition results?</summary><p>Go to Results, Leaderboard & Notices and choose the relevant on-stage or off-stage division, then check the separate published and pending programme lists.</p></details>
-   <details class="faq-item"><summary>Can I send a message through this website?</summary><p>Yes. Use the contact form to submit a suggestion directly once the submission service is connected. Alternatively, email owaisefarooq855@gmail.com.</p></details>
+   <details class="faq-item"><summary>Can I send a message through this website?</summary><p>Yes. Use the contact form and check the confirmation in the new tab. If your email app opens, send the draft there. Alternatively, email owaisefarooq855@gmail.com.</p></details>
   </div>
  </div>
 </section>
@@ -1166,7 +1167,7 @@ function updateCountdown(){
     ["days","hours","minutes","seconds"].forEach(id=>document.getElementById(id).textContent="00");
     return;
   }
-  message.textContent="The excitement is building. Get ready for the annual celebration of student talent.";
+  message.textContent="26 December 2026 · 5:00 PM IST";
   const values={
     days:Math.floor(distance/86400000),
     hours:Math.floor(distance%86400000/3600000),
@@ -1202,7 +1203,7 @@ async function photoClient(){
  if(publicPhotos)return publicPhotos;
  if(loadingPhotos)return loadingPhotos;
  loadingPhotos=(async()=>{
- const config=(await publicSnapshot()).gallery;
+ const config=publicCache?.gallery||(await publicSnapshot()).gallery;
  if(!config?.url||!config.key)throw Error('The online gallery has not been connected yet.');
  if(!window.supabase)await new Promise((resolve,reject)=>{
  const script=document.createElement('script');
@@ -1399,10 +1400,58 @@ function photoQuery(client,onlyPublished,category,search,offset){let q=client.fr
 async function signedMap(client,paths){if(!paths.length)return new Map();const data=check(await client.storage.from(bucket).createSignedUrls(paths,600));return new Map(data.filter(x=>x.signedUrl).map(x=>[x.path,x.signedUrl]));}
 async function photoURL(client,path){return check(await client.storage.from(bucket).createSignedUrl(path,600)).signedUrl;}
 function photoCard(row,url,index){const b=document.createElement('button');b.className='cloud-photo';const img=document.createElement('img');img.loading='lazy';img.alt=row.caption||catName(row.category_id);if(url)img.src=url;img.onerror=async()=>{img.onerror=null;try{img.src=await photoURL(pub,row.thumb_path);}catch{b.hidden=true;}};const span=document.createElement('span');span.textContent=(row.caption||'TALE-X photograph')+' · '+catName(row.category_id);b.append(img,span);b.onclick=()=>showPublicPhoto(index).catch(e=>$('galleryStatus').textContent=e.message);return b;}
-async function galleryLoad(reset=true){const version=++galleryVersion;if(reset){gallery=[];galleryOffset=0;releaseImages($('photoGrid'));$('photoGrid').replaceChildren();}$('galleryMore').hidden=true;if(!pub){$('galleryStatus').textContent='Gallery is unavailable.';return;}$('galleryStatus').textContent='Loading photographs…';try{await photoClient();const rows=check(await photoQuery(pub,true,$('galleryCategory').value,$('gallerySearch').value.trim(),galleryOffset));const urls=await signedMap(pub,rows.map(x=>x.thumb_path));if(version!==galleryVersion){for(const url of urls.values())URL.revokeObjectURL(url);return;}const start=gallery.length;gallery.push(...rows);rows.forEach((r,i)=>$('photoGrid').append(photoCard(r,urls.get(r.thumb_path),start+i)));galleryOffset+=rows.length;$('galleryMore').hidden=rows.length<pageSize;$('galleryStatus').textContent=gallery.length?`${gallery.length} photographs loaded`:'No published photographs match this selection.';}catch(e){if(version===galleryVersion)$('galleryStatus').textContent='Gallery could not load: '+e.message;}}
+async function galleryLoad(reset=true){const version=++galleryVersion;if(reset){gallery=[];galleryOffset=0;releaseImages($('photoGrid'));$('photoGrid').replaceChildren();}$('galleryMore').hidden=true;if(!pub){$('galleryStatus').textContent='Gallery is unavailable.';return;}$('galleryStatus').textContent='Loading photographs…';try{await photoClient();const rows=check(await photoQuery(pub,true,$('galleryCategory').value,$('gallerySearch').value.trim(),galleryOffset));const urls=await signedMap(pub,rows.map(x=>x.thumb_path));if(version!==galleryVersion){for(const url of urls.values())URL.revokeObjectURL(url);return;}const start=gallery.length;gallery.push(...rows);rows.forEach((r,i)=>$('photoGrid').append(photoCard(r,urls.get(r.thumb_path),start+i)));galleryOffset+=rows.length;$('galleryMore').hidden=rows.length<pageSize;$('galleryStatus').textContent=gallery.length?`${gallery.length} ${gallery.length===1?'photograph':'photographs'} loaded`:'No published photographs match this selection.';}catch(e){if(version===galleryVersion)$('galleryStatus').textContent='Gallery could not load: '+e.message;}}
 async function showPublicPhoto(index){if(index<0||index>=gallery.length)return;const row=gallery[index];const url=await photoURL(pub,row.full_path);lightIndex=index;$('photoCaption').textContent=row.caption||catName(row.category_id);if(modalImage.src.startsWith('blob:'))URL.revokeObjectURL(modalImage.src);modalImage.src=url;modalImage.alt=row.caption||'TALE-X photograph';$('photoNav').hidden=false;$('photoPrev').disabled=index===0;$('photoNext').disabled=index===gallery.length-1;imageModal.classList.add('open');}
 $('photoPrev').onclick=()=>showPublicPhoto(lightIndex-1).catch(e=>$('photoCaption').textContent=e.message);$('photoNext').onclick=()=>showPublicPhoto(lightIndex+1).catch(e=>$('photoCaption').textContent=e.message);
-$('galleryReload').onclick=()=>galleryLoad(true);$('galleryMore').onclick=()=>galleryLoad(false);$('galleryCategory').onchange=()=>galleryLoad(true);let searchTimer;$('gallerySearch').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>galleryLoad(true),300);};
+$('galleryReload').onclick=()=>loadCats().then(()=>galleryLoad(true)).catch(e=>$('galleryStatus').textContent=e.message);$('galleryMore').onclick=()=>galleryLoad(false);$('galleryCategory').onchange=()=>galleryLoad(true);let searchTimer;$('gallerySearch').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>galleryLoad(true),300);};
+// Assign the newest published portrait for each member. Ignore drafts and other categories.
+const photoLabel=value=>String(value).toLowerCase().replace(/[^a-z0-9]/g,'');
+const unionSlots=new Map();
+for(const image of document.querySelectorAll('.member-photo img')){
+ unionSlots.set(photoLabel(image.alt), image);
+}
+unionSlots.set('unionteam', document.querySelector('.hero-frame img'));
+unionSlots.set('institution', document.querySelector('.about-photo img'));
+let unionRequest=null,lastUnionSync=0;
+async function syncUnionImages(){
+ if(unionRequest||Date.now()-lastUnionSync<60000||document.hidden)return;
+ if(!['','#home','#committee','#about'].includes(location.hash))return;
+ unionRequest=(async()=>{
+  await photoClient();
+  const categories=check(await pub.from('talex_photo_categories').select('id,name'));
+  const ids=categories.filter(c=>photoLabel(c.name)==='unioncommittee').map(c=>c.id);
+  const photos=ids.length?await allRows(pub,'talex_photos',q=>q.eq('published',true).in('category_id',ids).order('created_at',{ascending:false}).order('id')):[];
+  const chosen=new Map();
+  for(const row of photos){
+   const key=photoLabel(row.caption);
+   if(row.published===true&&unionSlots.has(key)&&!chosen.has(key))chosen.set(key,row);
+  }
+  const paths=new Map();
+  for(const [key,img] of unionSlots){
+   const row=chosen.get(key);
+   const path=row&&(img.closest('.member-photo')?row.thumb_path:row.full_path);
+   if(!path||img.dataset.path!==path){
+    img.hidden=true;img.removeAttribute('src');img.parentNode.classList.remove('has-image');delete img.dataset.path;
+   }
+   if(path&&!img.dataset.path)paths.set(img,path);
+  }
+  const urls=await signedMap(pub,[...paths.values()]);
+  for(const [img,path] of paths){
+   if(!urls.get(path))continue;
+   img.loading='eager';
+   img.onload=()=>{img.hidden=false;img.parentNode.classList.add('has-image')};
+   img.onerror=()=>{img.hidden=true;delete img.dataset.path;img.parentNode.classList.remove('has-image')};
+   img.dataset.path=path;img.src=urls.get(path);
+  }
+  lastUnionSync=Date.now();
+ })();
+ try{await unionRequest}catch(e){console.warn('Union photos unavailable',e.message)}finally{unionRequest=null}
+}
+window.addEventListener('hashchange',syncUnionImages);
+window.addEventListener('online',syncUnionImages);
+document.addEventListener('visibilitychange',syncUnionImages);
+setInterval(syncUnionImages,90000);
+syncUnionImages();
 const galleryObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){galleryObserver.disconnect();loadCats().then(()=>galleryLoad()).catch(e=>$('galleryStatus').textContent=e.message);}});galleryObserver.observe($('cloudGallery'));
 function enableDirect(){
  if(form.dataset.direct||gasHost)return;
