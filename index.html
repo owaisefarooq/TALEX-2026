@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#050907">
 <meta name="description" content="TALEX 2K26–27 — Talent Exploring and Showing, the annual arts festival organised by Ifshaussunna Students Union at Markaz Emirates Home. Explore programmes, results, group standings and festival photographs.">
-<title>TALEX 2K26–27 | Talent Exploring and Showing</title>
+<title>TALEX 2K26–27 | Mobile App Edition</title>
 <style>
 :root{
  --bg:#050907;--bg2:#09120d;--panel:#0d1911;--panel2:#122218;
@@ -467,7 +467,7 @@ body:before{background:radial-gradient(ellipse at 78% 8%,rgba(57,255,20,.075),tr
 <style>#imageModal.open{z-index:4000}#localStorageNotice{padding:10px;border:1px solid var(--line);border-radius:6px}</style>
 <style id="mobile-first-upgrade">
 .mobile-dock{display:none}
-@media(max-width:900px){
+@media all{
  html{scroll-padding-top:76px;scroll-padding-bottom:84px}
  body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
  .container{width:calc(100% - 32px);max-width:720px}
@@ -494,7 +494,42 @@ body:before{background:radial-gradient(ellipse at 78% 8%,rgba(57,255,20,.075),tr
 }
 @media(max-width:360px){.container{width:calc(100% - 24px)}.brand-sub{font-size:.42rem}.brand-name{font-size:.84rem}.brand-mark{width:29px;height:29px}.admin-card .admin-tabs button{font-size:.67rem}.member-info h3{font-size:.9rem}.update-panel{padding:11px}.hero-caption strong{font-size:.98rem}}
 </style>
-</head>
+<style id="dedicated-mobile-app">
+html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;padding-bottom:calc(82px + env(safe-area-inset-bottom,0px));border-inline:1px solid #ffffff0a} .container{width:calc(100% - 28px);max-width:100%}.nav,.mobile-dock{width:100%;max-width:560px;left:50%;right:auto;transform:translateX(-50%)}.nav-inner{height:64px}.nav-links{top:64px;max-height:calc(100vh - 145px);max-height:calc(100dvh - 145px)}.mobile-dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:7px}.mobile-dock a,.mobile-dock button{font-size:12px;min-height:56px}.mobile-dock svg{width:23px;height:23px}.hero{padding:85px 0 20px;min-height:0}.hero-grid{display:block}.hero-text{padding:20px 16px;background:radial-gradient(ellipse at top right,#233e24,#0b170e 65%);border:1px solid var(--line);border-radius:20px}.hero .kicker{font-size:10px;letter-spacing:.12em}.festival-title{font-size:clamp(3.9rem,19vw,5.6rem)!important;margin:16px 0 12px!important}.festival-title span{margin-top:5px}.festival-expansion{font-size:11px;margin-bottom:14px}.hero-copy{font-size:14px;line-height:1.55}.hero-actions{margin-top:17px;gap:8px}.hero-actions .btn{font-size:12px;letter-spacing:.035em}.festival-organiser{margin-top:12px;font-size:12px}.hero-meta{margin-top:14px;padding-top:12px}.hero-visual{height:165px;margin-top:14px}.hero-frame{inset:0;border-radius:15px}.floating-chip.one,.floating-chip.two{display:none}.hero-caption{bottom:14px;left:16px}.hero-caption strong{font-size:16px}.ticker{display:none}.section{padding:26px 0}.section-head{margin-bottom:16px}.section-head h2,.about-copy h2,.contact-copy h2{font-size:25px;line-height:1.2;margin:8px 0}.section-head p,.about-copy p,.talex-copy{font-size:14px;line-height:1.6}.countdown-wrap{gap:12px}.countdown-copy h2{font-size:22px}.time-box{border-radius:10px}.committee-grid{gap:10px}.member-info p{font-size:12px}.member-info h3{font-size:15px}.member-role{font-size:10px}.member-photo{aspect-ratio:1/1}.talex-shell{border-radius:16px;padding:20px}.talex-logo{font-size:clamp(3rem,15vw,5.5rem)}.results-panel,.update-panel{border-radius:16px}.score-card{padding:14px 10px}.result-category-toggle,.result-programme{font-size:13px;min-height:52px}.result-status-title{font-size:11px}.winner-row{font-size:14px}.photo-grid,.gallery-grid{gap:8px}.app-screen{padding-top:84px!important;min-height:calc(100vh - 150px)}.app-home-shortcut{display:block;width:100%;padding:15px;border:1px solid var(--line);border-radius:12px;background:#15251a;color:var(--gold2);font-weight:700;text-align:center;margin:10px 0}.app-home-shortcut:last-child{margin-bottom:20px}.admin-card .admin-actions.admin-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:sticky;top:0;gap:6px}.admin-card .admin-tabs button{font-size:14px;min-height:46px}.admin-card .admin-field>.admin-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.admin-card .admin-actions button{font-size:14px}.admin-card .admin-field label{font-size:13px}.admin-card #localLogin{margin:36px auto 0}.admin-card #localLogin input{min-height:54px}.admin-card #adminStatus{font-size:14px}.admin-card #adminEditor>p{font-size:12px}.admin-card #adminEditor>.admin-actions:not(.admin-tabs){grid-template-columns:repeat(2,minmax(0,1fr))}.admin-card #tab-results .admin-field{padding:12px}.admin-card #tab-results .admin-grid>.admin-field{padding:0;border:0;background:none}.admin-card #tab-results>.admin-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-card #publishResult{grid-row:1;grid-column:1/-1}.admin-card #tab-results .admin-grid input,.admin-card #tab-results .admin-grid select{font-size:16px!important}.admin-card #tab-results .admin-grid>div{min-width:0}#privateAdminPanel{max-width:560px;margin:auto;left:0;right:0;width:100%}#imageModal{width:100%;max-width:560px;margin:auto}.admin-card #adminStatus:empty{display:none}.reveal{opacity:1!important;transform:none!important}.tilt{transform:none!important}body:after,.hero:before{animation:none}.app-screen[hidden]{display:none!important}footer{padding:15px 0}.app-route-link{font-size:12px}.app-route-link:focus-visible{outline:2px solid var(--gold2)}
+</style>
+<style>.festival{color:#edf8ee;font:500 15px/1.6 'DM Sans',sans-serif;overflow-wrap:anywhere;min-width:0;margin:16px 0}
+.festival .actions,.festival.actions{display:flex;flex-wrap:wrap;gap:8px}
+.festival :is(button,a,input),.festival.actions :is(button,a){border-radius:10px;border:1px solid #34553d;background:#102016;color:#b1ff86;padding:10px 14px;font:600 14px/1.4 'DM Sans',sans-serif;min-height:44px;cursor:pointer;text-decoration:none;transition:.2s}
+.festival button:hover,.festival a:hover,.festival button[aria-pressed=true]{background:#b1ff86;color:#071409;box-shadow:0 0 20px #92ff5422}
+.festival input{width:100%;font-size:16px;margin:12px 0;cursor:text;color:white}
+.festival details,#liveSchedule article{border-bottom:1px solid #304134;padding:12px 0}
+.festival summary{cursor:pointer;color:#b1ff86;padding:5px 0}
+.festival button:disabled{opacity:.45}
+.medals{display:flex;height:8px;background:#243326;margin:5px 0 15px;border-radius:9px;overflow:hidden}
+.medals i{background:#f3cd6c}.medals i:nth-child(2){background:#d2dfe8}.medals i:last-child{background:#ce8859}
+#noticeStrip{overflow:hidden;background:#112616;margin-bottom:12px;border-left:3px solid #acff74;padding:10px;white-space:nowrap}
+#noticeStrip span{display:inline-block;animation:ticker 30s linear infinite}
+#noticeStrip:hover span{animation-play-state:paused}
+@keyframes ticker{from{transform:translateX(15%)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){#noticeStrip span{animation:none;white-space:normal}}
+#stage{margin:auto;background:radial-gradient(ellipse at top,#143b22,#020603);border:0;padding:6vw;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;text-align:center;font-size:clamp(18px,3vw,50px)}
+#stage h2{font-size:1.3em;color:#acff74;margin:4vh 0}
+#stage .score-row{font-size:inherit;grid-template-columns:10% 1fr auto;text-align:left;padding:3vh 0}
+#stage .score-row *{font-size:inherit}
+#stage .score-rank{width:auto;height:auto}
+#updateToast{position:fixed;bottom:100px;left:5%;width:90%;padding:18px;background:#c0ff9d;color:#061207;border-radius:15px;z-index:6000}
+#individual:not(:empty){color:#aaff86;padding:12px 0}
+#adminEditor input,#adminEditor select{font-size:16px}
+#adminEditor [hidden]{display:none!important}
+@media print{
+ body.printing>*:not(#printSheet){display:none!important}
+ body.printing,html:has(body.printing){color:black!important;background:white!important;overflow:visible!important;height:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+ body.printing #printSheet{display:block!important;font:15pt/1.5 Georgia;color:#142c1d}
+ #printSheet article{break-inside:avoid;border-top:1px solid #246330;padding:12pt 0}
+ #printSheet .cert{border:5pt double #236633;text-align:center;padding:6%;overflow-wrap:anywhere}
+ #printSheet .cert h1{margin:18pt 0;font-size:26pt}#printSheet p{margin:8pt 0}
+}
+</style></head>
 <body>
 
 <nav class="nav">
@@ -754,18 +789,18 @@ body:before{background:radial-gradient(ellipse at 78% 8%,rgba(57,255,20,.075),tr
    </div>
   </div>
   <form class="contact-form reveal" id="contactForm">
-   <h3>Send a Message</h3>
+   <h3>Send a suggestion or message</h3>
    <input id="senderName" name="name" maxlength="100" type="text" placeholder="Your name" required>
    <input id="senderEmail" name="email" maxlength="254" type="email" placeholder="Your email address" required>
-   <input id="senderSubject" name="subject" maxlength="160" type="text" placeholder="Subject" required>
+   <input id="senderSubject" name="subject" maxlength="160" type="text" placeholder="Suggestion or subject" required>
    <textarea id="senderMessage" name="message" maxlength="4000" placeholder="Write your message..." required></textarea>
-   <button class="btn btn-gold" type="submit" style="width:100%">Send Message ↗</button>
+   <button class="btn btn-gold" type="submit" style="width:100%">Open email draft ↗</button>
    <small><span id="contactStatus" role="status">The message form opens your email application. Internet is required to send email.</span> <a href="mailto:owaisefarooq855@gmail.com">Email the union directly.</a></small>
   </form>
  </div>
 </section>
 
-<footer><div class="container footer-inner"><div class="footer-brand">TALEX <span>2K26–27</span></div><div class="footer-copy">© 2026–27 · Organised by Ifshaussunna Students’ Union · Markaz Emirates Home</div><span class="footer-copy">Local edition · this device only</span><button type="button" id="publishingLogin" class="btn btn-ghost" style="padding:8px 12px;font-size:.65rem">Publishing login</button></div></footer>
+<footer><div class="container footer-inner"><div class="footer-brand">TALEX <span>2K26–27</span></div><div class="footer-copy">© 2026–27 · Organised by Ifshaussunna Students’ Union · Markaz Emirates Home</div><span class="footer-copy">TALEX 2K26–27</span><button type="button" id="publishingLogin" class="btn btn-ghost" style="padding:8px 12px;font-size:.65rem">Publishing login</button></div></footer>
 <nav class="mobile-dock" aria-label="Mobile quick navigation">
 <a href="#home" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>Home</a>
 <a href="#updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v5a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v5m-5 4h10m-8-4h6v4"/></svg>Results</a>
@@ -924,8 +959,34 @@ const resultDivisions = [
   }
 ];
 
-// Public result records are fetched from Supabase; no demo winners are stored.
-const resultRecords = {};
+// Public result records are fetched from Google Sheets; no demo winners are stored.
+const resultRecords = Object.create(null);
+const catalogue = JSON.stringify(resultDivisions);
+function syncResults(rows) {
+  const divisions = JSON.parse(catalogue);
+  const normalize = v => String(v || '').trim().replace(/\s+/g,' ').toLowerCase();
+  const records = Object.create(null);
+  for (const row of rows) {
+    if (row.published !== true || !normalize(row.division) || !normalize(row.programme)) continue;
+    let d = divisions.find(x => normalize(x.name) === normalize(row.division));
+    if (!d) {
+      d = {name: row.division.trim(), groups: {}};
+      divisions.push(d);
+    }
+    let name = Object.values(d.groups).flat().find(x => normalize(x) === normalize(row.programme));
+    if (!name) {
+      name = row.programme.trim();
+      (d.groups['Other programmes'] ||= []).push(name);
+    }
+    const awards = (row.awards || []).map(a => ({name:String(a.name || ''), group:Number(a.group), points:Number(a.points)}));
+    records[d.name+'|'+name] = {...row, awards, winners:row.winners || {first:awards[0]?.name, second:awards[1]?.name, third:awards[2]?.name}};
+  }
+  const changed = JSON.stringify(divisions.map(d=>d.name)) !== JSON.stringify(resultDivisions.map(d=>d.name));
+  resultDivisions.splice(0,resultDivisions.length,...divisions);
+  Object.keys(resultRecords).forEach(k=>delete resultRecords[k]);
+  Object.assign(resultRecords,records);
+  if(changed) renderProgrammeButtons();
+}
 // SAFELY ESCAPE TEXT BEFORE ADDING IT TO THE PAGE
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -1003,6 +1064,7 @@ function renderResults(divisionName, programme, host) {
   const winners = record.winners;
   host.innerHTML = `<article class="result-event"><div class="result-event-title"><h5>${escapeHTML(programme)}</h5><span>${escapeHTML(divisionName)}</span></div>${record.demo ? `<div class="result-demo-warning">DEMO RESULTS — SAMPLE NAMES ONLY. THESE ARE NOT OFFICIAL WINNERS.</div>` : ""}
     ${[["🥇 1st Place",winners.first],["🥈 2nd Place",winners.second],["🥉 3rd Place",winners.third]].filter(row=>row[1]).map(row=>`<div class="winner-row"><span class="winner-position">${row[0]}</span><span class="winner-name">${escapeHTML(row[1])}${record.awards?.[["🥇 1st Place","🥈 2nd Place","🥉 3rd Place"].indexOf(row[0])] ? " · " + escapeHTML(groupNames[record.awards[["🥇 1st Place","🥈 2nd Place","🥉 3rd Place"].indexOf(row[0])].group-1]) + " · " + record.awards[["🥇 1st Place","🥈 2nd Place","🥉 3rd Place"].indexOf(row[0])].points + " pts" : ""}</span></div>`).join("")}</article>`;
+  resultActions(record,host);
 }
 
 const programmeList = document.getElementById("programmeList");
@@ -1136,30 +1198,46 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal()
 <script>
 'use strict';
 const $=id=>document.getElementById(id), E=escapeHTML;
-// Offline storage adapter: IndexedDB stores records and photo blobs on this device.
-const tables=['talex_groups','talex_results','talex_settings','talex_notices','talex_photo_categories','talex_photos','blobs'];
-// Prefer persistent IndexedDB; allow an explicitly labelled backup mode if unavailable.
-let storageMode='opening', fallbackState=null, fallbackQueue=Promise.resolve();
-const backupKey='TALEX-local-backup-v1';
-function initialState(){const state=Object.fromEntries(tables.map(t=>[t,[]]));state.talex_groups=[1,2,3].map(id=>({id,name:'Group '+id}));state.talex_settings=[{id:1,finalized:false}];state.talex_photo_categories=['Inauguration','Competitions','Stage & Events','Winners','Behind the Scenes'].map((name,i)=>({id:i+1,name}));return state;}
-function storageLabel(){return storageMode==='indexeddb'?'Saved on this device (IndexedDB).':storageMode==='localstorage'?'Limited browser storage mode. Large photo collections may exceed the quota. Keep a backup.':'TEMPORARY MODE: Chrome is blocking persistent storage. Changes disappear when you close or reload this page unless you export a backup first.';}
-function showStorageMode(){const el=document.getElementById('localStorageNotice');if(el){el.textContent=storageLabel();el.style.color=storageMode==='indexeddb'?'#b7ff9b':'#f2d49b';}const score=document.getElementById('scoreStatus');if(score&&storageMode!=='indexeddb')score.textContent=storageLabel();}
-function blobToData(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob);});}
-function dataToBlob(data){const [h,b]=data.split(',');const bytes=Uint8Array.from(atob(b),c=>c.charCodeAt(0));return new Blob([bytes],{type:h.slice(5).split(';')[0]});}
-async function serializeState(state){const packed={...state,blobs:await Promise.all(state.blobs.map(async x=>({path:x.path,data:await blobToData(x.blob)})))};return JSON.stringify(packed);}
-function parseState(text){const x=JSON.parse(text);if(!x||tables.some(t=>!Array.isArray(x[t])))throw Error('Invalid TALEX backup.');return {...x,blobs:x.blobs.map(r=>({path:r.path,blob:dataToBlob(r.data)}))};}
-function activateFallback(reason){console.warn('IndexedDB unavailable:',reason);fallbackState=initialState();try{const saved=localStorage.getItem(backupKey);localStorage.setItem(backupKey+'-test','1');localStorage.removeItem(backupKey+'-test');if(saved)fallbackState=parseState(saved);storageMode='localstorage';}catch(e){storageMode='temporary';}showStorageMode();return null;}
-const localOpen=new Promise((resolve,reject)=>{let r;try{r=indexedDB.open('TALEX-local-2k26-27',1);}catch(e){reject(e);return;}const timer=setTimeout(()=>reject(Error('IndexedDB open timed out')),4500);r.onupgradeneeded=()=>{const d=r.result;for(const t of tables){const store=d.createObjectStore(t,{keyPath:t==='talex_results'?['division','programme']:t==='blobs'?'path':'id'});if(t==='talex_groups')for(let i=1;i<=3;i++)store.put({id:i,name:'Group '+i});if(t==='talex_settings')store.put({id:1,finalized:false});if(t==='talex_photo_categories')['Inauguration','Competitions','Stage & Events','Winners','Behind the Scenes'].forEach((name,i)=>store.put({id:i+1,name}));}};r.onsuccess=()=>{clearTimeout(timer);resolve(r.result);};r.onerror=()=>{clearTimeout(timer);reject(r.error);};r.onblocked=()=>{clearTimeout(timer);reject(Error('Another TALEX tab is blocking the local database.'));};}).then(d=>{storageMode='indexeddb';showStorageMode();return d;},activateFallback);
-const req=r=>new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
-function cloneValue(v){return typeof structuredClone==='function'?structuredClone(v):v;}
-function fakeRequest(fn){const r={};queueMicrotask(()=>{try{r.result=fn();r.onsuccess?.();}catch(e){r.error=e;r.onerror?.();}});return r;}
-function fallbackTx(names,mode,work){const execute=async()=>{const state=Object.fromEntries(tables.map(t=>[t,fallbackState[t].slice()]));const storeKey=(t,r)=>JSON.stringify(t==='talex_results'?[r.division,r.programme]:t==='blobs'?r.path:r.id);const t={objectStore(name){if(!names.includes(name))throw Error('Invalid storage table');const rows=state[name];const find=k=>rows.findIndex(r=>storeKey(name,r)===JSON.stringify(k));function put(row,add){const r=cloneValue(row),k=name==='talex_results'?[r.division,r.programme]:name==='blobs'?r.path:r.id,i=find(k);if(i>=0&&add)throw Error('Duplicate record');if(i>=0)rows[i]=r;else rows.push(r);return k;}return {getAll:()=>fakeRequest(()=>cloneValue(rows)),get:k=>fakeRequest(()=>cloneValue(rows[find(k)])),add:r=>fakeRequest(()=>put(r,true)),put:r=>fakeRequest(()=>put(r,false)),delete:k=>fakeRequest(()=>{const i=find(k);if(i>=0)rows.splice(i,1);}),clear:()=>fakeRequest(()=>{rows.length=0;})};}};const value=await work(t);if(mode==='readwrite'){if(storageMode==='localstorage'){try{localStorage.setItem(backupKey,await serializeState(state));}catch(e){throw Error('Browser storage is full or blocked. No change saved. Use Chrome with IndexedDB enabled for bulk photos.');}}fallbackState=state;}return value;};const task=fallbackQueue.then(execute);fallbackQueue=task.catch(()=>{});return task;}
-async function tx(names,mode,work){const d=await localOpen;if(!d)return fallbackTx(names,mode,work);const t=d.transaction(names,mode);const done=new Promise((resolve,reject)=>{t.oncomplete=resolve;t.onabort=t.onerror=()=>reject(t.error||Error('Storage transaction failed'));});try{const value=await work(t);await done;return value;}catch(e){try{t.abort();}catch{}await done.catch(()=>{});throw e;}}
-const resultKey=(table,row)=>table==='talex_results'?[row.division,row.programme]:row.id;
+let publicPhotos,adminCloud,loadingPhotos;
+async function photoClient(){
+ if(publicPhotos)return publicPhotos;
+ if(loadingPhotos)return loadingPhotos;
+ loadingPhotos=(async()=>{
+ const config=(await publicSnapshot()).gallery;
+ if(!config?.url||!config.key)throw Error('The online gallery has not been connected yet.');
+ if(!window.supabase)await new Promise((resolve,reject)=>{
+ const script=document.createElement('script');
+ script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js';
+ script.integrity='sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT';script.crossOrigin='anonymous';
+ script.onload=resolve;script.onerror=()=>reject(Error('Photo service could not load. Please retry.'));
+ document.head.append(script);
+ });
+ const make=key=>window.supabase.createClient(config.url,config.key,{auth:{persistSession:false,detectSessionInUrl:false,storageKey:key}});
+ publicPhotos=make('talex-reader');adminCloud=make('talex-editor');return publicPhotos;
+ })().finally(()=>loadingPhotos=null);return loadingPhotos;
+}
+function client(isPublic){
+ function get(){const c=isPublic?publicPhotos:adminCloud;if(!c)throw Error('Connect the photo service first.');return c}
+ return {from:t=>get().from(t),storage:{from:t=>get().storage.from(t)}};
+}
+function showStorageMode(){$('localStorageNotice').textContent='Shared results and notices · Cloud photos require a separate photo sign-in.'}
 const ok=data=>({data,error:null}), fail=e=>({data:null,error:{message:e.message||String(e)}});
 const uid=()=>globalThis.crypto?.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
-function client(isPublic){return {from(table){let action='select',payload,filters=[],orders=[],slice=null,singleMode='',columns='*';const q={select(c='*'){columns=c;return q;},eq(k,v){filters.push(r=>r[k]===v);return q;},in(k,v){filters.push(r=>v.includes(r[k]));return q;},ilike(k,v){const s=v.slice(1,-1).replace(/\\([%_\\])/g,'$1').toLowerCase();filters.push(r=>String(r[k]||'').toLowerCase().includes(s));return q;},order(k,o={}){orders.push([k,o.ascending!==false]);return q;},range(a,b){slice=[a,b+1];return q;},single(){singleMode='single';return q;},maybeSingle(){singleMode='maybe';return q;},insert(v){action='insert';payload=v;return q;},upsert(v){action='upsert';payload=v;return q;},update(v){action='update';payload=v;return q;},delete(){action='delete';return q;},then(resolve,reject){return execute().then(resolve,reject);}};async function execute(){try{const write=action!=='select';if(write&&(isPublic||!admin))throw Error('Publishing panel is locked');return ok(await tx(write&&table==='talex_results'?[table,'talex_settings']:[table],write?'readwrite':'readonly',async t=>{const s=t.objectStore(table);let rows=await req(s.getAll());if(isPublic&&['talex_results','talex_notices','talex_photos'].includes(table))rows=rows.filter(r=>r.published);let out=rows.filter(r=>filters.every(f=>f(r)));if(action==='insert'||action==='upsert'){out=[];for(const item of Array.isArray(payload)?payload:[payload]){const r={...item};if(table==='talex_photo_categories'){if(rows.some(x=>x.name.toLowerCase()===r.name.toLowerCase()))throw Error('Category already exists.');r.id=Math.max(0,...rows.map(x=>x.id))+1;}if(table==='talex_notices'||table==='talex_photos'){r.id??=uid();r.created_at??=new Date().toISOString();}await req(action==='insert'?s.add(r):s.put(r));out.push(r);}}else if(action==='update'){for(const r of out)await req(s.put({...r,...payload}));out=out.map(r=>({...r,...payload}));}else if(action==='delete'){for(const r of out)await req(s.delete(resultKey(table,r)));}if(write&&table==='talex_results')await req(t.objectStore('talex_settings').put({id:1,finalized:false}));if(orders.length)out.sort((a,b)=>{for(const [k,asc] of orders){if(a[k]===b[k])continue;return (a[k]<b[k]?-1:1)*(asc?1:-1);}return 0;});if(slice)out=out.slice(...slice);if(columns!=='*')out=out.map(r=>Object.fromEntries(columns.split(',').map(k=>[k.trim(),r[k.trim()]])));if(singleMode){if(out.length>1||(!out.length&&singleMode==='single'))throw Error('Expected one record');return out[0]||null;}return out;}));}catch(e){return fail(e);}}return q;},async rpc(name,args){try{if(isPublic||!admin)throw Error('Publishing panel is locked');if(name==='talex_rename_groups')await tx(['talex_groups'],'readwrite',async t=>{for(let i=0;i<3;i++)await req(t.objectStore('talex_groups').put({id:i+1,name:args.names[i]}));});else if(name==='talex_finalize')await tx(['talex_results','talex_settings'],'readwrite',async t=>{if(args.value&&!(await req(t.objectStore('talex_results').getAll())).some(r=>r.published))throw Error('Publish at least one result first.');await req(t.objectStore('talex_settings').put({id:1,finalized:args.value}));});else throw Error('Unknown local operation');return ok(null);}catch(e){return fail(e);}},storage:{from(){return {async upload(path,blob){try{if(isPublic||!admin)throw Error('Publishing panel is locked');await tx(['blobs'],'readwrite',t=>req(t.objectStore('blobs').add({path,blob})));return ok({path});}catch(e){return fail(e);}},async remove(paths){try{if(isPublic||!admin)throw Error('Publishing panel is locked');await tx(['blobs'],'readwrite',async t=>{for(const p of paths)await req(t.objectStore('blobs').delete(p));});return ok(null);}catch(e){return fail(e);}},async createSignedUrl(path){try{const item=await tx(['blobs'],'readonly',t=>req(t.objectStore('blobs').get(path)));if(!item)throw Error('Photo not found.');return ok({signedUrl:URL.createObjectURL(item.blob)});}catch(e){return fail(e);}},async createSignedUrls(paths){const result=[];for(const path of paths){const r=await this.createSignedUrl(path);if(!r.error)result.push({path,signedUrl:r.data.signedUrl});}return ok(result);}};}}};}
-let db=client(false),pub=client(true);
+// Shared results: public GitHub feed + authenticated Google-hosted administrator.
+const LIVE_URL='https://script.google.com/macros/s/AKfycbyqyzo4TqSXW6eKkkLINEurEMz9uwznXlh9ZznNyeLx8zX0KEEHX1S-PiY_NkNmpV_TdQ/exec';
+const gasHost=!!(window.google&&google.script&&google.script.run);
+const sharedTables=new Set(['talex_results','talex_groups','talex_settings','talex_notices']);
+let livePassword='', liveEmail='', publicCache=null, publicAt=0, publicPending=null;
+function gasCall(name,...args){return new Promise((resolve,reject)=>{let finished=false;const timer=setTimeout(()=>{finished=true;reject(Error('Google server timed out. Check the result before retrying.'));},45000);const done=(fn,v)=>{if(finished)return;finished=true;clearTimeout(timer);fn(v);};google.script.run.withSuccessHandler(v=>done(resolve,v)).withFailureHandler(e=>done(reject,Error(e.message||String(e))))[name](...args);});}
+function liveCall(action,payload){if(!gasHost||!livePassword)throw Error('Sign in to the online publishing dashboard.');return gasCall('adminRequest',liveEmail,livePassword,action,payload||{});}
+function onlineURL(){if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(LIVE_URL))throw Error('Live results not connected. Follow the setup guide and configure LIVE_URL.');return LIVE_URL;}
+function jsonp(){return new Promise((resolve,reject)=>{let url;try{url=onlineURL();}catch(e){reject(e);return;}const name='talexFeed_'+Date.now()+'_'+Math.random().toString(36).slice(2),s=document.createElement('script');let finished=false;const cleanup=()=>{clearTimeout(timer);s.remove();delete window[name];};const end=(fn,v)=>{if(finished)return;finished=true;cleanup();fn(v);};window[name]=v=>v&&v.ok?end(resolve,v.data):end(reject,Error(v?.error||'Invalid live feed'));const timer=setTimeout(()=>end(reject,Error('Live feed timed out')),40000);s.onerror=()=>end(reject,Error('Could not load live feed'));s.src=url+'?feed=1&callback='+name+'&_='+Date.now();document.head.append(s);});}
+function publicSnapshot(){if(publicCache&&Date.now()-publicAt<1500)return Promise.resolve(publicCache);if(publicPending)return publicPending;publicPending=(gasHost?gasCall('publicSnapshot'):jsonp()).then(v=>{publicCache=v;publicAt=Date.now();return v;}).finally(()=>publicPending=null);return publicPending;}
+function invalidateLive(){publicCache=null;publicAt=0;}
+function sharedClient(isPublic){const local=client(isPublic);return {storage:local.storage,from(table){if(!sharedTables.has(table))return local.from(table);let action='select',payload,filters=[],orders=[],slice=null,singleMode='',columns='*';const q={select(c='*'){columns=c;return q;},eq(k,v){filters.push([k,v]);return q;},order(k,o={}){orders.push([k,o.ascending!==false]);return q;},range(a,b){slice=[a,b+1];return q;},single(){singleMode='single';return q;},maybeSingle(){singleMode='maybe';return q;},insert(v){action='insert';payload=v;return q;},upsert(v){action='upsert';payload=v;return q;},update(v){action='update';payload=v;return q;},delete(){action='delete';return q;},then(resolve,reject){return execute().then(resolve,reject);}};async function execute(){try{let rows;if(action==='select'){const state=await (isPublic?publicSnapshot():liveCall('snapshot'));rows=state[table].filter(r=>filters.every(([k,v])=>r[k]===v));}else{if(isPublic||!admin)throw Error('Publishing panel is locked.');const where=Object.fromEntries(filters);let value;if(table==='talex_results'){if(action==='upsert')value=await liveCall('saveResult',payload);else if(action==='update'&&payload.published===false)value=await liveCall('unpublishResult',where);else if(action==='delete')value=await liveCall('deleteResult',where);else throw Error('Invalid result operation');}else if(table==='talex_notices'){if(action==='insert'||action==='update')value=await liveCall('saveNotice',{...payload,...where});else if(action==='delete')value=await liveCall('deleteNotice',where);else throw Error('Invalid announcement operation');}else throw Error('Invalid shared write');invalidateLive();rows=value?[value]:[];}
+if(orders.length)rows.sort((a,b)=>{for(const [k,asc] of orders){if(a[k]===b[k])continue;return (a[k]<b[k]?-1:1)*(asc?1:-1);}return 0;});if(slice)rows=rows.slice(...slice);if(columns!=='*')rows=rows.map(r=>Object.fromEntries(columns.split(',').map(k=>[k.trim(),r[k.trim()]])));if(singleMode){if(rows.length>1||(!rows.length&&singleMode==='single'))throw Error('Expected one record');return ok(rows[0]||null);}return ok(rows);}catch(e){return fail(e);}}return q;},async rpc(name,args){try{if(isPublic||!admin)throw Error('Publishing panel is locked');if(name==='talex_rename_groups')await liveCall('rename',args);else if(name==='talex_finalize')await liveCall('finalize',args);else throw Error('Unknown operation');invalidateLive();return ok(null);}catch(e){return fail(e);}}};}
+let db=sharedClient(false),pub=sharedClient(true);
+
 
 const check=r=>{if(r.error)throw Error(r.error.message);return r.data;};
 const groupNames=['Group 1','Group 2','Group 3'], positions=['First','Second','Third'];
@@ -1172,79 +1250,175 @@ function totals(records){const out=[0,0,0];for(const r of Object.values(records)
 function renderScores(){const s=totals(resultRecords), sorted=s.map((points,i)=>({i,points})).sort((a,b)=>b.points-a.points), max=sorted[0].points; $('groupScores').innerHTML=sorted.map(x=>`<div class="score-row"><span class="score-rank">${1+sorted.filter(y=>y.points>x.points).length}</span><div><strong>${E(groupNames[x.i])}</strong><div class="score-bar"><i style="width:${max?x.points/max*100:0}%"></i></div></div><strong class="gold">${x.points} pts</strong></div>`).join('');const champions=sorted.filter(x=>x.points===max);$('champion').hidden=!finalized||!Object.keys(resultRecords).length;$('champion').textContent=champions.length===1?'🏆 TALEX CHAMPION — '+groupNames[champions[0].i]:'🏆 JOINT CHAMPIONS — '+champions.map(x=>groupNames[x.i]).join(' · ');}
 function rerenderOpen(){const open=programmeList.querySelector('.result-division[aria-expanded="true"]');if(!open)return;const active=open.querySelector('.result-programme.active')?.dataset.programme;const panel=open.querySelector('.result-programmes');renderDivision(open.dataset.division,panel);if(active){const b=[...panel.querySelectorAll('.result-programme')].find(x=>x.dataset.programme===active);if(b){b.classList.add('active');const h=document.createElement('div');h.className='inline-programme-results';b.after(h);renderResults(open.dataset.division,active,h);}}}
 async function allRows(client,table,build=x=>x){let out=[];for(let offset=0;;offset+=500){const rows=check(await build(client.from(table).select('*')).range(offset,offset+499));out.push(...rows);if(rows.length<500)return out;}}
+const hub=document.createElement('div');
+hub.className='festival';
+hub.innerHTML=`<div id="noticeStrip" hidden></div><div class="actions"><button id="bigBoard">Stage display</button><button id="printAll">Results PDF</button><button id="alerts" aria-pressed="false">Enable alerts</button></div>
+<p id="alertInfo" role="status"></p><details><summary>Student rankings & group performance</summary><div id="stats"></div></details>
+<input id="lookup" type="search" placeholder="Search winner or programme" aria-label="Search published winners and programmes">
+<div id="matches"></div><button id="showAll">Show all published results</button>`;
+scoreHost.after(hub);
+document.body.insertAdjacentHTML('beforeend','<dialog class="festival" id="stage"><button id="exitStage">Close ×</button><h2>TALEX 2K26–27</h2><div id="standings"></div></dialog><section id="printSheet" hidden></section><div id="updateToast" role="status" hidden></div>');
+document.querySelector('#schedule .schedule-grid').insertAdjacentHTML('beforebegin','<div id="liveSchedule" class="festival" hidden></div>');
+const pageURL='https://owaisefarooq.github.io/TALEX-2026-27/#updates';
+function printPage(title,body){
+ const sheet=$('printSheet');sheet.innerHTML=body;
+ const was=document.title;document.title=title;document.body.classList.add('printing');
+ window.print();document.body.classList.remove('printing');document.title=was;
+}
+function awardsHTML(r){
+ return '<article><h2>'+E(r.programme)+'</h2><p>'+E(r.division)+'</p>'+r.awards.map((a,i)=>a.name?'<p>'+['1st','2nd','3rd'][i]+' · '+E(a.name)+' — '+E(groupNames[a.group-1])+' · '+a.points+' pts</p>':'').join('')+'</article>';
+}
+function resultActions(r,host){
+ const wrap=document.createElement('div');wrap.className='festival actions';
+ const add=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;wrap.append(b)};
+ add('Result PDF',()=>printPage(r.programme,'<h1>TALEX 2K26–27</h1>'+awardsHTML(r)));
+ const share=['TALEX 2K26–27',r.division+' • '+r.programme,...r.awards.map((a,i)=>a.name?(i+1)+'. '+a.name+' • '+groupNames[a.group-1]+' • '+a.points+' pts':'').filter(Boolean),pageURL];
+ const link=document.createElement('a');link.textContent='WhatsApp';link.href='https://wa.me/?text='+encodeURIComponent(share.join('\n'));link.target='_blank';link.rel='noopener noreferrer';wrap.append(link);
+ r.awards.forEach((a,i)=>{if(a.name)add(['1st','2nd','3rd'][i]+' certificate',()=>printPage(a.name+' — '+r.programme,`<article class="cert"><p>MARKAZ EMIRATES HOME</p><h1>TALEX 2K26–27</h1><h2>Certificate of Achievement</h2><p>Presented to</p><h1>${E(a.name)}</h1><p>of ${E(groupNames[a.group-1])} for achieving</p><h2>${['First','Second','Third'][i]} Place · ${E(r.programme)}</h2><p>${E(r.division)}</p><p>Organised by Ifshaussunna Students’ Union</p></article>`))});
+ host.append(wrap);
+}
+let expanded=false,previous=null,alertsOn=false,toastTimer;
+function searchPublished(){
+ const q=$('lookup').value.toLowerCase().trim(),host=$('matches');host.replaceChildren();
+ $('showAll').textContent=expanded?'Collapse results':'Show all published results';
+ if(!q&&!expanded)return;
+ for(const r of Object.values(resultRecords)){
+  if(![r.programme,r.division,...r.awards.map(a=>a.name)].join(' ').toLowerCase().includes(q))continue;
+  const box=document.createElement('details'),s=document.createElement('summary');
+  s.textContent=r.programme+' · '+r.division;box.append(s);const content=document.createElement('div');box.append(content);
+  box.ontoggle=()=>{if(box.open)renderResults(r.division,r.programme,content)};host.append(box);
+ }
+ if(!host.children.length)host.textContent='No matching published results.';
+}
+$('lookup').oninput=searchPublished;
+$('showAll').onclick=()=>{expanded=!expanded;$('lookup').value='';searchPublished()};
+$('printAll').onclick=()=>printPage('TALEX results','<h1>TALEX 2K26–27 · Published results</h1>'+Object.values(resultRecords).map(awardsHTML).join(''));
+$('bigBoard').onclick=async()=>{const d=$('stage');d.showModal();try{await d.requestFullscreen()}catch{}};
+$('exitStage').onclick=()=>{$('stage').close()};
+$('stage').onclose=()=>{if(document.fullscreenElement=== $('stage'))document.exitFullscreen().catch(()=>{})};
+$('alerts').onclick=async()=>{
+ alertsOn=!alertsOn;
+ if(alertsOn&&'Notification' in window&&Notification.permission==='default')try{await Notification.requestPermission()}catch{}
+ $('alerts').setAttribute('aria-pressed',String(alertsOn));$('alerts').textContent=alertsOn?'Disable alerts':'Enable alerts';
+ $('alertInfo').textContent=alertsOn?'Alerts are on while this page is active.':'';
+};
+function festivalUpdate(notices,changed){
+ const rows=Object.values(resultRecords),people=new Map(),medals=groupNames.map(()=>[0,0,0]),current=new Map();
+ for(const r of rows){
+  current.set(r.division+' • '+r.programme,JSON.stringify(r.awards));
+  r.awards.forEach((a,i)=>{
+   if(!a.name||!medals[a.group-1])return;
+   medals[a.group-1][i]++;const key=a.group+'|'+a.name.trim().toLowerCase().replace(/\s+/g,' ');
+   const p=people.get(key)||{name:a.name,group:a.group,points:0};p.points+=a.points;people.set(key,p);
+  });
+ }
+ const news=previous?[...current.keys()].filter(k=>previous.get(k)!==current.get(k)):[];previous=current;
+ if(news.length&&alertsOn){
+  const msg='Result update • '+news.join(', ');$('updateToast').textContent=msg;$('updateToast').hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('updateToast').hidden=true,9000);
+  try{if(Notification.permission==='granted')new Notification('TALEX',{body:msg})}catch{}
+ }
+ const list=[...people.values()].sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+ const top=list.filter(p=>p.points===list[0]?.points);
+ const title=finalized&&list.length?'Individual champion'+(top.length>1?'s':'')+' · '+top.map(p=>p.name+' ('+groupNames[p.group-1]+')').join(', '):'';
+ let rank=0;
+ $('stats').innerHTML=medals.map((m,i)=>'<p>'+E(groupNames[i])+' · '+m[0]+' gold / '+m[1]+' silver / '+m[2]+' bronze</p><div class="medals">'+m.map((n,j)=>'<i style="width:'+100*n/Math.max(1,...medals.map(x=>x.reduce((a,b)=>a+b,0)))+'%"></i>').join('')+'</div>').join('')+'<h4>Individual points</h4>'+list.map((p,i)=>{if(p.points!==list[i-1]?.points)rank=i+1;return '<p>#'+rank+' · '+E(p.name)+' · '+E(groupNames[p.group-1])+' · '+p.points+' pts</p>'}).join('');
+ $('standings').innerHTML=$('groupScores').innerHTML+'<h3>'+E(finalized?$('champion').textContent:'')+'</h3><p>'+E(title)+'</p>';
+ if(!$('individual'))$('champion').after(Object.assign(document.createElement('p'),{id:'individual'}));$('individual').textContent=title;
+ $('printAll').disabled=!rows.length;
+ if(changed||!rows.length)searchPublished();
+ const strip=$('noticeStrip'),schedule=$('liveSchedule');
+ const summary=notices.map(n=>n.notice_date+' • '+n.title).join('     ◆     ');
+ if(strip.textContent!==summary)strip.innerHTML='<span>'+E(summary)+'</span>';strip.hidden=!summary;
+ const events=notices.filter(n=>n.schedule);schedule.hidden=!events.length;
+ schedule.innerHTML=events.map(n=>'<article><strong>'+E(n.notice_date)+' · '+E(n.title)+'</strong><p>'+E(n.body)+'</p></article>').join('');
+}
+$('printAll').disabled=true;
+
 let refreshPromise=null;
-function refresh(){if(refreshPromise)return refreshPromise;refreshPromise=(async()=>{if(!pub){$('scoreStatus').textContent='Local storage not available.';renderScores();return;}const [g,r,f,n]=await Promise.all([pub.from('talex_groups').select('*').order('id').then(check),allRows(pub,'talex_results',q=>q.eq('published',true).order('division').order('programme')),pub.from('talex_settings').select('*').eq('id',1).single().then(check),allRows(pub,'talex_notices',q=>q.eq('published',true).order('created_at',{ascending:false}).order('id'))]);const old=JSON.stringify([groupNames,resultRecords,finalized]);g.forEach(x=>groupNames[x.id-1]=x.name);Object.keys(resultRecords).forEach(k=>delete resultRecords[k]);r.forEach(x=>resultRecords[x.division+'|'+x.programme]=x);finalized=f.finalized;renderScores();if(old!==JSON.stringify([groupNames,resultRecords,finalized]))rerenderOpen();$('scoreStatus').textContent=storageMode==='indexeddb'?'Local published results only · updated '+new Date().toLocaleTimeString():storageLabel();if(n.length){$('announcementList').innerHTML=n.map(x=>`<article class="notice"><time>${E(x.notice_date)}</time><h4>${E(x.title)}</h4><p>${E(x.body)}</p></article>`).join('');}else renderAnnouncements();})().finally(()=>refreshPromise=null);return refreshPromise;}
-function publicError(e){$('scoreStatus').textContent='Unable to refresh live results. '+(Object.keys(resultRecords).length?'Showing last loaded results.':'Please try again later.');console.error(e);}
-renderScores();refresh().catch(publicError);if(pub)setInterval(()=>refresh().catch(publicError),30000);
-// Local administration uses a device-only password gate. Not suitable for shared web hosting.
-const panels={results:`<h4>Result editor</h4><div class="admin-grid"><div class="admin-field"><label for="adminDivision">Division</label><select id="adminDivision">${resultDivisions.map(d=>`<option>${E(d.name)}</option>`).join('')}</select></div><div class="admin-field"><label for="adminProgramme">Programme</label><select id="adminProgramme"></select></div></div><p id="recordState"></p>${positions.map((p,i)=>`<div class="admin-field"><label for="winner${i}">${p} place</label><input id="winner${i}" maxlength="160" placeholder="Winner name (blank if none)"><div class="admin-grid"><div><label for="group${i}">Group</label><select id="group${i}"></select></div><div><label for="points${i}">Points</label><input id="points${i}" type="number" inputmode="numeric" min="0" max="100000" step="1" value="${defaults[i]}"></div></div></div>`).join('')}<div class="admin-actions"><button id="previewResult">Preview</button><button id="draftResult">Save draft</button><button id="publishResult" class="primary">Publish result</button><button id="unpublishResult">Unpublish</button><button id="deleteResult">Delete</button></div><div id="resultPreview"></div><hr><h4>Saved results</h4><div class="tools"><select id="resultFilter" aria-label="Filter saved results"><option value="all">All results</option><option value="draft">Drafts</option><option value="published">Published</option></select><button id="reloadResults">Refresh list</button></div><div class="admin-result-list" id="savedResults"></div>`,groups:`<h4>Group names</h4>${groupNames.map((x,i)=>`<div class="admin-field"><label for="rename${i}">Group ${i+1}</label><input id="rename${i}" maxlength="80" value="${x}"></div>`).join('')}<div class="admin-actions"><button id="saveGroups" class="primary">Save group names</button></div><hr><h4>Final championship</h4><p>Finalize only after all official results are verified. Ties are shown as joint champions. Any subsequent change to results reopens the championship automatically.</p><p id="finalState"></p><div class="admin-actions"><button id="finalize" class="primary">Announce champion</button><button id="reopen">Reopen championship</button></div>`,photos:`<h4>Bulk upload photographs</h4><p>Choose multiple JPEG, PNG or WebP photos. They are resized and saved on this device as drafts, with thumbnails. Keep your original files separately.</p><div class="admin-field"><label for="files">Select photographs</label><input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp"></div><div class="admin-field"><label for="uploadCat">Category</label><select id="uploadCat"></select></div><div class="admin-field"><label for="uploadCaption">Shared caption (optional; otherwise filename)</label><input id="uploadCaption" maxlength="300"></div><div class="admin-actions"><button class="primary" id="uploadPhotos">Upload selected files</button><button id="cancelUpload" disabled>Stop after current photo</button></div><progress id="uploadProgress" value="0" max="1"></progress><p id="uploadInfo" role="status"></p><details><summary>Upload errors</summary><pre id="uploadErrors" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details><hr><h4>Categories</h4><div class="tools"><input id="newCategory" placeholder="New category" maxlength="80"><button id="addCategory">Add category</button></div><hr><h4>Photo manager</h4><div class="tools"><label>Status<select id="photoState"><option value="draft">Not Published</option><option value="published">Published</option></select></label><label>Category<select id="manageCat"></select></label><button id="reloadPhotos">Refresh</button></div><p id="selectionCount"></p><div class="admin-actions"><button id="selectPage">Select page</button><button id="clearSelection">Clear selection</button><button class="primary" id="publishSelected">Publish selected</button><button id="unpublishSelected">Unpublish selected</button><button id="publishAll">Publish all drafts</button><button id="unpublishAll">Unpublish all</button><button id="deleteSelected">Delete selected</button></div><div class="tools"><label>Change selected category<select id="moveCat"></select></label><button id="moveSelected">Apply category</button></div><div id="adminPhotoList" class="admin-photo-list"></div><div class="admin-actions"><button id="adminPhotoPrev">Previous page</button><button id="adminPhotoNext">Next page</button></div>`,notices:`<h4>Union announcements</h4><div class="admin-field"><label for="noticeDate">Display date</label><input id="noticeDate" maxlength="80" placeholder="e.g. 26 December 2026"></div><div class="admin-field"><label for="noticeTitle">Title</label><input id="noticeTitle" maxlength="160"></div><div class="admin-field"><label for="noticeBody">Announcement</label><textarea id="noticeBody" maxlength="4000" rows="5"></textarea></div><div class="admin-actions"><button id="newNotice">New</button><button id="saveNoticeDraft">Save draft</button><button id="publishNotice" class="primary">Publish</button><button id="deleteNotice">Delete selected</button></div><div id="noticeList" class="admin-result-list"></div>`};
-document.body.insertAdjacentHTML('beforeend',`<div id="privateAdminPanel" role="dialog" aria-modal="true" aria-label="TALEX administrator"><section class="admin-card"><button class="admin-close" id="adminClose" aria-label="Close admin">×</button><h3>TALEX Administration</h3><p>Local publishing dashboard · Administrator login</p><form id="localLogin" hidden><p id="loginHelp"></p><div class="admin-field"><label for="localEmail">Administrator email</label><input id="localEmail" type="email" autocapitalize="none" spellcheck="false" value="owaisefarooq855@gmail.com" autocomplete="username" required></div><div class="admin-field"><label for="localPassword">Password</label><input id="localPassword" type="password" autocapitalize="none" spellcheck="false" required maxlength="256" autocomplete="current-password"></div><div class="admin-actions"><button id="localUnlock" class="primary" type="submit">Unlock publishing</button></div></form><div id="adminEditor" hidden><p id="localStorageNotice" role="status"></p><div class="admin-actions"><button id="exportBackup">Export local backup</button><button id="importBackup">Restore backup</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div><div class="admin-actions admin-tabs">${Object.keys(panels).map(x=>`<button data-tab="${x}" aria-selected="${x==='results'}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}<button id="adminLogout">Lock &amp; close</button></div>${Object.entries(panels).map(([k,v])=>`<div id="tab-${k}" ${k!=='results'?'hidden':''}>${v}</div>`).join('')}</div><p id="adminStatus" class="admin-status" role="status"></p></section></div>`);
+function refresh(){if(refreshPromise)return refreshPromise;refreshPromise=(async()=>{if(!pub){$('scoreStatus').textContent='Online results unavailable.';renderScores();return;}const [g,r,f,n]=await Promise.all([pub.from('talex_groups').select('*').order('id').then(check),allRows(pub,'talex_results',q=>q.eq('published',true).order('division').order('programme')),pub.from('talex_settings').select('*').eq('id',1).single().then(check),allRows(pub,'talex_notices',q=>q.eq('published',true).order('created_at',{ascending:false}).order('id'))]);const old=JSON.stringify([groupNames,resultRecords,finalized]);g.forEach(x=>groupNames[x.id-1]=x.name);syncResults(r);finalized=f.finalized;renderScores();const changed=old!==JSON.stringify([groupNames,resultRecords,finalized]);if(changed)rerenderOpen();festivalUpdate(n,changed);if(publicCache?.directMessages)enableDirect();$('scoreStatus').textContent='Online published results · updated '+new Date().toLocaleTimeString();if(n.length){$('announcementList').innerHTML=n.map(x=>`<article class="notice"><time>${E(x.notice_date)}</time><h4>${E(x.title)}</h4><p>${E(x.body)}</p></article>`).join('');}else renderAnnouncements();})().finally(()=>refreshPromise=null);return refreshPromise;}
+function publicError(e){if(!publicCache)$('groupScores').textContent='Standings unavailable until the live feed connects.';$('scoreStatus').textContent='Unable to refresh online results. '+(Object.keys(resultRecords).length?'Showing last loaded results.':e.message||'Please try again later.');console.error(e);}
+$('groupScores').textContent='Loading live standings…';
+const updateLive = () => { if(!document.hidden) refresh().catch(publicError); };
+updateLive();
+setInterval(updateLive,30000);
+document.addEventListener('visibilitychange',updateLive);
+window.addEventListener('online',updateLive);
+// Online administration uses server-validated credentials.
+const panels={results:`<h4>Result editor</h4><div class="admin-grid"><div class="admin-field"><label for="adminDivision">Division</label><select id="adminDivision">${resultDivisions.map(d=>`<option>${E(d.name)}</option>`).join('')}</select></div><div class="admin-field"><label for="adminProgramme">Programme</label><select id="adminProgramme"></select><button id="customEvent" type="button">Add programme</button></div></div><p id="recordState"></p>${positions.map((p,i)=>`<div class="admin-field"><label for="winner${i}">${p} place</label><input id="winner${i}" maxlength="160" placeholder="Winner name (blank if none)"><div class="admin-grid"><div><label for="group${i}">Group</label><select id="group${i}"></select></div><div><label for="points${i}">Points</label><input id="points${i}" type="number" inputmode="numeric" min="0" max="100000" step="1" value="${defaults[i]}"></div></div></div>`).join('')}<div class="admin-actions"><button id="previewResult">Preview</button><button id="draftResult">Save draft</button><button id="publishResult" class="primary">Publish result</button><button id="unpublishResult">Unpublish</button><button id="deleteResult">Delete</button></div><div id="resultPreview"></div><hr><h4>Saved results</h4><div class="tools"><select id="resultFilter" aria-label="Filter saved results"><option value="all">All results</option><option value="draft">Drafts</option><option value="published">Published</option></select><button id="reloadResults">Refresh list</button></div><div class="admin-result-list" id="savedResults"></div>`,groups:`<h4>Group names</h4>${groupNames.map((x,i)=>`<div class="admin-field"><label for="rename${i}">Group ${i+1}</label><input id="rename${i}" maxlength="80" value="${x}"></div>`).join('')}<div class="admin-actions"><button id="saveGroups" class="primary">Save group names</button></div><hr><h4>Final championship</h4><p>Finalize only after all official results are verified. Ties are shown as joint champions. Any subsequent change to results reopens the championship automatically.</p><p id="finalState"></p><div class="admin-actions"><button id="finalize" class="primary">Announce champion</button><button id="reopen">Reopen championship</button></div>`,photos:`<div id="photoGate"><h4>Cloud gallery</h4><label>Photo account password<input type="password" id="photoPass" autocomplete="off"></label><button id="photoLogin">Unlock gallery</button></div><div id="photoTools" hidden><h4>Bulk upload photographs</h4><p>Every upload starts in Not Published. Keep your originals.</p><div class="admin-field"><label for="files">Select photographs</label><input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp"></div><div class="admin-field"><label for="uploadCat">Category</label><select id="uploadCat"></select></div><div class="admin-field"><label for="uploadCaption">Shared caption (optional; otherwise filename)</label><input id="uploadCaption" maxlength="300"></div><div class="admin-actions"><button class="primary" id="uploadPhotos">Upload selected files</button><button id="cancelUpload" disabled>Stop after current photo</button></div><progress id="uploadProgress" value="0" max="1"></progress><p id="uploadInfo" role="status"></p><details><summary>Upload errors</summary><pre id="uploadErrors" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details><hr><h4>Categories</h4><div class="tools"><input id="newCategory" placeholder="New category" maxlength="80"><button id="addCategory">Add category</button></div><hr><h4>Photo manager</h4><div class="tools"><label>Status<select id="photoState"><option value="draft">Not Published</option><option value="published">Published</option></select></label><label>Category<select id="manageCat"></select></label><button id="reloadPhotos">Refresh</button></div><p id="selectionCount"></p><div class="admin-actions"><button id="selectPage">Select page</button><button id="clearSelection">Clear selection</button><button class="primary" id="publishSelected">Publish selected</button><button id="unpublishSelected">Unpublish selected</button><button id="publishAll">Publish all drafts</button><button id="unpublishAll">Unpublish all</button><button id="deleteSelected">Delete selected</button></div><div class="tools"><label>Change selected category<select id="moveCat"></select></label><button id="moveSelected">Apply category</button></div><div id="adminPhotoList" class="admin-photo-list"></div><div class="admin-actions"><button id="adminPhotoPrev">Previous page</button><button id="adminPhotoNext">Next page</button></div></div>`,notices:`<h4>Union announcements</h4><div class="admin-field"><label><input type="checkbox" id="isSchedule"> Also show in live schedule</label><label for="noticeDate">Date and time</label><input id="noticeDate" maxlength="80" placeholder="e.g. 26 December 2026"></div><div class="admin-field"><label for="noticeTitle">Title</label><input id="noticeTitle" maxlength="160"></div><div class="admin-field"><label for="noticeBody">Announcement</label><textarea id="noticeBody" maxlength="4000" rows="5"></textarea></div><div class="admin-actions"><button id="newNotice">New</button><button id="saveNoticeDraft">Save draft</button><button id="publishNotice" class="primary">Publish</button><button id="deleteNotice">Delete selected</button></div><div id="noticeList" class="admin-result-list"></div>`};
+document.body.insertAdjacentHTML('beforeend',`<div id="privateAdminPanel" role="dialog" aria-modal="true" aria-label="TALEX administrator"><section class="admin-card"><button class="admin-close" id="adminClose" aria-label="Close admin">×</button><h3>TALEX Administration</h3><p>Online publishing dashboard · Administrator login</p><form id="localLogin" hidden><p id="loginHelp"></p><div class="admin-field"><label for="localEmail">Administrator email</label><input id="localEmail" type="email" autocapitalize="none" spellcheck="false" value="owaisefarooq855@gmail.com" autocomplete="username" required></div><div class="admin-field"><label for="localPassword">Password</label><input id="localPassword" type="password" autocapitalize="none" spellcheck="false" required maxlength="256" autocomplete="current-password"></div><div class="admin-actions"><button id="localUnlock" class="primary" type="submit">Unlock publishing</button></div></form><div id="adminEditor" hidden><p id="localStorageNotice" role="status"></p><div class="admin-actions"><button id="exportBackup">Export online results backup</button><button id="importBackup">Import results backup</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div><div class="admin-actions admin-tabs">${Object.keys(panels).map(x=>`<button data-tab="${x}" aria-selected="${x==='results'}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('')}<button id="adminLogout">Lock &amp; close</button></div>${Object.entries(panels).map(([k,v])=>`<div id="tab-${k}" ${k!=='results'?'hidden':''}>${v}</div>`).join('')}</div><p id="adminStatus" class="admin-status" role="status"></p></section></div>`);
 const status=t=>$('adminStatus').textContent=t;
 function run(fn){return async(e)=>{e?.preventDefault?.();if(busy)return;busy=true;const buttons=[...$('privateAdminPanel').querySelectorAll('button')].filter(b=>!b.disabled&&b.id!=='adminClose'&&b.id!=='cancelUpload');buttons.forEach(b=>b.disabled=true);const fields=[...$('privateAdminPanel').querySelectorAll('input,select,textarea')].filter(x=>!x.disabled);fields.forEach(x=>x.disabled=true);try{await fn(e);}catch(err){status(err.message||String(err));console.error(err);}finally{fields.forEach(x=>x.disabled=false);buttons.forEach(b=>{if(!['adminPhotoPrev','adminPhotoNext'].includes(b.id))b.disabled=false;});$('adminPhotoPrev').disabled=photoOffset===0;$('adminPhotoNext').disabled=adminPhotos.length<pageSize;busy=false;}};}
-function requireAdmin(){if(!admin||!db)throw Error('Unlock local administration first.');}
+function requireAdmin(){if(!admin||!db)throw Error('Unlock online administration first.');}
 function bind(id,fn){$(id).onclick=run(async(e)=>{requireAdmin();await fn(e);});}
 function options(rows){return rows.map(x=>`<option value="${E(x.id)}">${E(x.name)}</option>`).join('');}
 function groupOptions(){const rows=groupNames.map((name,i)=>({id:i+1,name}));positions.forEach((_,i)=>{const old=$('group'+i).value;$('group'+i).innerHTML=options(rows);$('group'+i).value=old||i+1;$('rename'+i).value=groupNames[i];});$('finalState').textContent=finalized?'Champion announced':'Championship open';}
+bind('customEvent',async()=>{const name=prompt('Enter programme name')?.trim();if(!name||name.length>160)return;const el=$('adminProgramme');const existing=[...el.options].find(o=>o.value.toLowerCase()===name.toLowerCase());if(!existing)el.add(new Option(name,name));el.value=existing?.value||name;await loadRecord();});
 function key(){return {division:$('adminDivision').value,programme:$('adminProgramme').value};}
 function fillRecord(r){currentRecord=r;positions.forEach((_,i)=>{const a=r?.awards?.[i];$('winner'+i).value=a?.name||'';$('group'+i).value=a?.group||i+1;$('points'+i).value=a?.points??defaults[i];});$('resultPreview').textContent='';$('recordState').textContent=r?.published?'Published':r?'Unpublished draft':'No saved result';}
 async function loadRecord(){const k=key();if(!k.programme)return;const r=check(await db.from('talex_results').select('*').eq('division',k.division).eq('programme',k.programme).maybeSingle());if(JSON.stringify(k)===JSON.stringify(key()))fillRecord(r);}
 async function programmes(){const d=resultDivisions.find(x=>x.name===$('adminDivision').value);$('adminProgramme').innerHTML=[...new Set(Object.values(d.groups).flat())].map(n=>`<option>${E(n)}</option>`).join('');await loadRecord();}
 function collect(published){const k=key();if(!k.programme)throw Error('Select a programme.');const awards=positions.map((_,i)=>{const name=$('winner'+i).value.trim(), input=$('points'+i);if(name&&(!input.value||!Number.isInteger(Number(input.value))||Number(input.value)<0||Number(input.value)>100000))throw Error('Enter valid whole-number points for '+positions[i]+' place.');return {name,group:Number($('group'+i).value),points:name?Number(input.value):0};});if(published&&!awards[0].name)throw Error('Enter the first place winner before publishing.');return {...k,published,awards,winners:{first:awards[0].name,second:awards[1].name,third:awards[2].name}};}
-async function savedResults(){const filter=$('resultFilter').value;const rows=await allRows(db,'talex_results',q=>q.order('division').order('programme'));$('savedResults').replaceChildren();for(const r of rows.filter(r=>filter==='all'||r.published===(filter==='published'))){const b=document.createElement('button');b.textContent=(r.published?'✓ Published · ':'Draft · ')+r.division+' / '+r.programme;b.onclick=run(async()=>{requireAdmin();$('adminDivision').value=r.division;await programmes();$('adminProgramme').value=r.programme;await loadRecord();});$('savedResults').append(b);}if(!$('savedResults').children.length)$('savedResults').textContent='No saved results in this view.';}
+async function savedResults(){const filter=$('resultFilter').value;const rows=await allRows(db,'talex_results',q=>q.order('division').order('programme'));$('savedResults').replaceChildren();for(const r of rows.filter(r=>filter==='all'||r.published===(filter==='published'))){const b=document.createElement('button');b.textContent=(r.published?'✓ Published · ':'Draft · ')+r.division+' / '+r.programme;b.onclick=run(async()=>{requireAdmin();$('adminDivision').value=r.division;await programmes();if(![...$('adminProgramme').options].some(o=>o.value===r.programme))$('adminProgramme').add(new Option(r.programme,r.programme));$('adminProgramme').value=r.programme;await loadRecord();});$('savedResults').append(b);}if(!$('savedResults').children.length)$('savedResults').textContent='No saved results in this view.';}
 async function afterResult(message){await loadRecord();await savedResults();if(refreshPromise)await refreshPromise;await refresh();groupOptions();status(message);}
-async function save(published){const r=collect(published);if(published&&!confirm('Publish this result to the local website?'))return;if(!published&&currentRecord?.published&&!confirm('Saving as draft will remove the published result and its points. Continue?'))return;check(await db.from('talex_results').upsert(r,{onConflict:'division,programme'}));await afterResult(published?'Result published.':'Draft saved.');}
+async function save(published){const r=collect(published);if(published&&!confirm('Publish this result online for everyone?'))return;if(!published&&currentRecord?.published&&!confirm('Saving as draft will remove the published result and its points. Continue?'))return;check(await db.from('talex_results').upsert(r,{onConflict:'division,programme'}));await afterResult(published?'Result published online.':'Private online draft saved.');}
 $('adminDivision').onchange=run(programmes);$('adminProgramme').onchange=run(loadRecord);$('resultFilter').onchange=run(savedResults);
 bind('previewResult',()=>{$('resultPreview').textContent=collect(false).awards.map((a,i)=>a.name?`${positions[i]}: ${a.name} · ${groupNames[a.group-1]} · ${a.points} pts`:'').filter(Boolean).join(' | ')||'No winners entered.';});bind('draftResult',()=>save(false));bind('publishResult',()=>save(true));bind('reloadResults',savedResults);
 bind('unpublishResult',async()=>{if(!currentRecord||!confirm('Unpublish this result?'))return;const k=key();check(await db.from('talex_results').update({published:false}).eq('division',k.division).eq('programme',k.programme));await afterResult('Result unpublished.');});bind('deleteResult',async()=>{if(!currentRecord||!confirm('Permanently delete this result?'))return;const k=key();check(await db.from('talex_results').delete().eq('division',k.division).eq('programme',k.programme));await afterResult('Result deleted.');});
 bind('saveGroups',async()=>{const rows=groupNames.map((_,i)=>({id:i+1,name:$('rename'+i).value.trim()}));if(rows.some(x=>!x.name)||new Set(rows.map(x=>x.name.toLowerCase())).size!==3)throw Error('Enter three different, non-empty group names.');check(await db.rpc('talex_rename_groups',{names:rows.map(x=>x.name)}));await refresh();groupOptions();status('Group names saved.');});
 for(const [id,val] of [['finalize',true],['reopen',false]])bind(id,async()=>{if(!confirm(val?'Announce the current highest-scoring group(s) as final champion?':'Remove the final champion announcement?'))return;check(await db.rpc('talex_finalize',{value:val}));await refresh();groupOptions();status(val?'Championship finalized.':'Championship reopened.');});
-async function enterAdmin(){requireAdmin();await refresh();groupOptions();await programmes();await savedResults();$('adminEditor').hidden=false;showStorageMode();status(storageLabel());}
-// Fixed password for local-only use. Anyone with the HTML source can inspect it.
-const localPublishingPassword='GSUNION855', localPublishingEmail='owaisefarooq855@gmail.com';
+async function enterAdmin(){requireAdmin();await refresh();groupOptions();await programmes();await savedResults();$('adminEditor').hidden=false;showStorageMode();status('Online results connected.');}
+// Credentials are validated by Google Apps Script, not embedded in this file.
+
 let authBusy=false, authGeneration=0;
 function clearPasswords(){$('localPassword').value='';}
 function openAdmin(){
+ if(!gasHost){try{location.href=onlineURL();}catch(e){alert(e.message);}return;}
  if($('privateAdminPanel').classList.contains('open'))return;
  ++authGeneration;admin=false;clearPasswords();$('adminEditor').hidden=true;
  $('privateAdminPanel').classList.add('open');document.body.style.overflow='hidden';
- $('loginHelp').textContent='Use the administrator email and password to unlock results, photos and announcements. No internet login or verification required.';
+ $('loginHelp').textContent='Sign in with the administrator email and the new private password configured in Google Apps Script.';
  $('localPassword').minLength=1;$('localUnlock').textContent='Unlock publishing';$('localLogin').hidden=false;status('');if(!matchMedia('(pointer:coarse)').matches)$('localPassword').focus({preventScroll:true});
 }
 $('localLogin').addEventListener('submit',async e=>{
  e.preventDefault();if(authBusy||$('localLogin').hidden)return;
- if($('localEmail').value.trim().toLowerCase()!==localPublishingEmail||$('localPassword').value.trim()!==localPublishingPassword){clearPasswords();status('Incorrect email or password. Please try again.');$('localPassword').focus();return;}
  authBusy=true;const generation=authGeneration;$('localUnlock').disabled=true;
  let timer;
- try{status('Opening local publishing database…');
- await Promise.race([localOpen,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Local database did not open. Close other TALEX tabs and open the file directly in Chrome, not in a preview.')),8000);})]);
+ try{status('Connecting to online publishing…');liveEmail=$('localEmail').value.trim().toLowerCase();livePassword=$('localPassword').value;await liveCall('snapshot');
  if(generation!==authGeneration)return;admin=true;clearPasswords();$('localLogin').hidden=true;await enterAdmin();
- }catch(err){if(generation===authGeneration){admin=false;$('adminEditor').hidden=true;$('localLogin').hidden=false;clearPasswords();status('Unable to open publishing: '+(err.message||String(err)));$('localPassword').focus();}}
+ }catch(err){if(generation===authGeneration){admin=false;livePassword='';$('adminEditor').hidden=true;$('localLogin').hidden=false;clearPasswords();status('Unable to open publishing: '+(err.message||String(err)));$('localPassword').focus();}}
  finally{clearTimeout(timer);authBusy=false;$('localUnlock').disabled=false;}
 });
-function closeAdmin(){if(busy||authBusy){status('Finish the current operation before locking.');return;}++authGeneration;admin=false;clearPasswords();$('adminEditor').hidden=true;$('localLogin').hidden=true;status('');$('privateAdminPanel').classList.remove('open');document.body.style.overflow='';}
+function closeAdmin(){if(busy||authBusy){status('Finish the current operation before locking.');return;}$('photoPass').value='';$('photoGate').hidden=false;$('photoTools').hidden=true;adminCloud?.auth.signOut({scope:'local'});selected.clear();$('adminPhotoList').replaceChildren();++authGeneration;admin=false;livePassword='';clearPasswords();$('adminEditor').hidden=true;$('localLogin').hidden=true;status('');$('privateAdminPanel').classList.remove('open');document.body.style.overflow='';}
 $('adminClose').onclick=closeAdmin;$('adminLogout').onclick=closeAdmin;$('publishingLogin').onclick=openAdmin;$('mobilePublishing').onclick=openAdmin;
 window.addEventListener('keydown',e=>{if(e.altKey&&e.shiftKey&&(e.code==='KeyP'||String(e.key).toLowerCase()==='p')){e.preventDefault();if(!e.repeat)openAdmin();}if(e.key==='Escape'&&!imageModal.classList.contains('open')&&$('privateAdminPanel').classList.contains('open'))closeAdmin();},true);
-if(new URLSearchParams(location.search).get('admin')==='true'||location.hash==='#admin'){if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',openAdmin,{once:true});else openAdmin();}
+if(gasHost||new URLSearchParams(location.search).get('admin')==='true'||location.hash==='#admin'){if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',openAdmin,{once:true});else openAdmin();}
 window.addEventListener('hashchange',()=>{if(location.hash==='#admin')openAdmin();});
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=run(async()=>{requireAdmin();const tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));Object.keys(panels).forEach(k=>$('tab-'+k).hidden=k!==tab);if(tab==='photos'){await loadCats();await adminPhotoPage(true);}if(tab==='notices')await loadNotices();if(tab==='groups'){await refresh();groupOptions();}}));
-// Export/restore all records and photo data, useful when moving a local HTML file.
-bind('exportBackup',async()=>{const state=await tx(tables,'readonly',async t=>{const out={};for(const name of tables)out[name]=await req(t.objectStore(name).getAll());return out;});const text=await serializeState(state),url=URL.createObjectURL(new Blob([text],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='TALEX-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status('Backup download requested. Keep the file safely.');});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=run(async()=>{requireAdmin();const tab=b.dataset.tab;status('');document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));Object.keys(panels).forEach(k=>$('tab-'+k).hidden=k!==tab);if(tab==='photos'){await photoClient();if(!$('photoTools').hidden){await loadCats();await adminPhotoPage(true);}}if(tab==='notices')await loadNotices();if(tab==='groups'){await refresh();groupOptions();}}));
+// Export shared data and import result records from earlier backups.
+bind('exportBackup',async()=>{const state=await liveCall('snapshot'),url=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='TALEX-online-results-backup.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status('Online results backup downloaded.');});
 $('importBackup').onclick=()=>{if(admin&&!busy)$('backupFile').click();};
-$('backupFile').onchange=run(async()=>{requireAdmin();const f=$('backupFile').files[0];if(!f)return;try{const state=parseState(await f.text());if(!confirm('Replace all local results, groups, photos and notices with this backup?'))return;await tx(tables,'readwrite',async t=>{for(const name of tables){const store=t.objectStore(name);await req(store.clear());for(const row of state[name])await req(store.put(row));}});await refresh();groupOptions();await programmes();await savedResults();await loadCats();await galleryLoad();await adminPhotoPage(true);await loadNotices();status('Backup restored. '+storageLabel());}finally{$('backupFile').value='';}});
+$('backupFile').onchange=run(async()=>{const f=$('backupFile').files[0];if(!f)return;try{const state=JSON.parse(await f.text());if(!Array.isArray(state.talex_results))throw Error('Backup has no TALEX results.');if(!confirm('Import '+state.talex_results.length+' results into the shared database? Matching programmes will be replaced; others retained. Publication status is preserved. Backup group names will also replace current names if present.'))return;const v=await liveCall('importResults',{results:state.talex_results,...(Array.isArray(state.talex_groups)?{groups:state.talex_groups}:{})});invalidateLive();await refresh();groupOptions();await programmes();await savedResults();status(v.count+' results imported online.');}finally{$('backupFile').value='';}});
 // Announcements
 let noticeId=null;
-function fillNotice(n){noticeId=n?.id||null;$('noticeDate').value=n?.notice_date||'';$('noticeTitle').value=n?.title||'';$('noticeBody').value=n?.body||'';}
+function fillNotice(n){$('isSchedule').checked=!!n?.schedule;noticeId=n?.id||null;$('noticeDate').value=n?.notice_date||'';$('noticeTitle').value=n?.title||'';$('noticeBody').value=n?.body||'';}
 async function loadNotices(){const rows=await allRows(db,'talex_notices',q=>q.order('created_at',{ascending:false}).order('id'));$('noticeList').replaceChildren();for(const n of rows){const b=document.createElement('button');b.textContent=(n.published?'Published · ':'Draft · ')+n.title;b.onclick=()=>fillNotice(n);$('noticeList').append(b);}}
-async function saveNotice(published){const row={notice_date:$('noticeDate').value.trim(),title:$('noticeTitle').value.trim(),body:$('noticeBody').value.trim(),published};if(!row.title||!row.body)throw Error('Enter title and message.');if(noticeId)check(await db.from('talex_notices').update(row).eq('id',noticeId));else{const n=check(await db.from('talex_notices').insert(row).select('id').single());noticeId=n.id;}await loadNotices();await refresh();status(published?'Announcement published.':'Announcement draft saved.');}
+async function saveNotice(published){const row={schedule:$('isSchedule').checked,notice_date:$('noticeDate').value.trim(),title:$('noticeTitle').value.trim(),body:$('noticeBody').value.trim(),published};if(!row.title||!row.body)throw Error('Enter title and message.');if(noticeId)check(await db.from('talex_notices').update(row).eq('id',noticeId));else{const n=check(await db.from('talex_notices').insert(row).select('id').single());noticeId=n.id;}await loadNotices();await refresh();status(published?'Announcement published.':'Announcement draft saved.');}
 bind('newNotice',()=>fillNotice(null));bind('saveNoticeDraft',()=>saveNotice(false));bind('publishNotice',()=>saveNotice(true));bind('deleteNotice',async()=>{if(!noticeId||!confirm('Delete this announcement?'))return;check(await db.from('talex_notices').delete().eq('id',noticeId));fillNotice(null);await loadNotices();await refresh();status('Announcement deleted.');});
+bind('photoLogin',async()=>{
+ await photoClient();const password=$('photoPass').value;$('photoPass').value='';
+ check(await adminCloud.auth.signInWithPassword({email:liveEmail,password}));
+ if(!check(await adminCloud.rpc('talex_editor')))throw Error('Photo editor permission required.');
+ await loadCats();await adminPhotoPage(true);$('photoGate').hidden=true;$('photoTools').hidden=false;status('Cloud gallery connected.');
+});
 // Private optimized photo storage. Only metadata marked published is readable by anonymous users.
-async function loadCats(){if(!pub)return;cats=await allRows(pub,'talex_photo_categories',q=>q.order('id'));for(const id of ['galleryCategory','uploadCat','manageCat','moveCat']){const el=$(id),old=el.value;el.innerHTML=(['galleryCategory','manageCat'].includes(id)?'<option value="">All categories</option>':'')+options(cats);if([...el.options].some(o=>o.value===old))el.value=old;}}
+async function loadCats(){if(!pub)return;await photoClient();cats=await allRows(pub,'talex_photo_categories',q=>q.order('id'));for(const id of ['galleryCategory','uploadCat','manageCat','moveCat']){const el=$(id),old=el.value;el.innerHTML=(['galleryCategory','manageCat'].includes(id)?'<option value="">All categories</option>':'')+options(cats);if([...el.options].some(o=>o.value===old))el.value=old;}}
 function catName(id){return cats.find(c=>c.id===id)?.name||'TALEX';}
 function photoQuery(client,onlyPublished,category,search,offset){let q=client.from('talex_photos').select('*').eq('published',onlyPublished).order('created_at',{ascending:false}).order('id');if(category)q=q.eq('category_id',Number(category));if(search)q=q.ilike('caption','%'+search.replace(/[%_\\]/g,'\\$&')+'%');return q.range(offset,offset+pageSize-1);}
 async function signedMap(client,paths){if(!paths.length)return new Map();const data=check(await client.storage.from(bucket).createSignedUrls(paths,600));return new Map(data.filter(x=>x.signedUrl).map(x=>[x.path,x.signedUrl]));}
 async function photoURL(client,path){return check(await client.storage.from(bucket).createSignedUrl(path,600)).signedUrl;}
 function photoCard(row,url,index){const b=document.createElement('button');b.className='cloud-photo';const img=document.createElement('img');img.loading='lazy';img.alt=row.caption||catName(row.category_id);if(url)img.src=url;img.onerror=async()=>{img.onerror=null;try{img.src=await photoURL(pub,row.thumb_path);}catch{b.hidden=true;}};const span=document.createElement('span');span.textContent=(row.caption||'TALEX photograph')+' · '+catName(row.category_id);b.append(img,span);b.onclick=()=>showPublicPhoto(index).catch(e=>$('galleryStatus').textContent=e.message);return b;}
-async function galleryLoad(reset=true){const version=++galleryVersion;if(reset){gallery=[];galleryOffset=0;releaseImages($('photoGrid'));$('photoGrid').replaceChildren();}$('galleryMore').hidden=true;if(!pub){$('galleryStatus').textContent='Local gallery is unavailable.';return;}$('galleryStatus').textContent='Loading photographs…';try{const rows=check(await photoQuery(pub,true,$('galleryCategory').value,$('gallerySearch').value.trim(),galleryOffset));const urls=await signedMap(pub,rows.map(x=>x.thumb_path));if(version!==galleryVersion){for(const url of urls.values())URL.revokeObjectURL(url);return;}const start=gallery.length;gallery.push(...rows);rows.forEach((r,i)=>$('photoGrid').append(photoCard(r,urls.get(r.thumb_path),start+i)));galleryOffset+=rows.length;$('galleryMore').hidden=rows.length<pageSize;$('galleryStatus').textContent=gallery.length?`${gallery.length} photographs loaded`:'No published photographs in this selection.';}catch(e){if(version===galleryVersion)$('galleryStatus').textContent='Gallery could not load: '+e.message;}}
+async function galleryLoad(reset=true){const version=++galleryVersion;if(reset){gallery=[];galleryOffset=0;releaseImages($('photoGrid'));$('photoGrid').replaceChildren();}$('galleryMore').hidden=true;if(!pub){$('galleryStatus').textContent='Gallery is unavailable.';return;}$('galleryStatus').textContent='Loading photographs…';try{await photoClient();const rows=check(await photoQuery(pub,true,$('galleryCategory').value,$('gallerySearch').value.trim(),galleryOffset));const urls=await signedMap(pub,rows.map(x=>x.thumb_path));if(version!==galleryVersion){for(const url of urls.values())URL.revokeObjectURL(url);return;}const start=gallery.length;gallery.push(...rows);rows.forEach((r,i)=>$('photoGrid').append(photoCard(r,urls.get(r.thumb_path),start+i)));galleryOffset+=rows.length;$('galleryMore').hidden=rows.length<pageSize;$('galleryStatus').textContent=gallery.length?`${gallery.length} photographs loaded`:'No published photographs match this selection.';}catch(e){if(version===galleryVersion)$('galleryStatus').textContent='Gallery could not load: '+e.message;}}
 async function showPublicPhoto(index){if(index<0||index>=gallery.length)return;const row=gallery[index];const url=await photoURL(pub,row.full_path);lightIndex=index;$('photoCaption').textContent=row.caption||catName(row.category_id);if(modalImage.src.startsWith('blob:'))URL.revokeObjectURL(modalImage.src);modalImage.src=url;modalImage.alt=row.caption||'TALEX photograph';$('photoNav').hidden=false;$('photoPrev').disabled=index===0;$('photoNext').disabled=index===gallery.length-1;imageModal.classList.add('open');}
 $('photoPrev').onclick=()=>showPublicPhoto(lightIndex-1).catch(e=>$('photoCaption').textContent=e.message);$('photoNext').onclick=()=>showPublicPhoto(lightIndex+1).catch(e=>$('photoCaption').textContent=e.message);
 $('galleryReload').onclick=()=>galleryLoad(true);$('galleryMore').onclick=()=>galleryLoad(false);$('galleryCategory').onchange=()=>galleryLoad(true);let searchTimer;$('gallerySearch').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>galleryLoad(true),300);};
@@ -1263,11 +1437,27 @@ async function selectedUpdate(patch){if(!selected.size)throw Error('Select photo
 bind('publishSelected',()=>selectedUpdate({published:true}));bind('unpublishSelected',()=>selectedUpdate({published:false}));bind('moveSelected',()=>selectedUpdate({category_id:Number($('moveCat').value)}));
 for(const [id,val] of [['publishAll',true],['unpublishAll',false]])bind(id,async()=>{if(!confirm(val?'Publish ALL unpublished photographs, across all categories?':'Unpublish ALL published photographs, across all categories?'))return;check(await db.from('talex_photos').update({published:val}).eq('published',!val));await adminPhotoPage(true);await galleryLoad();status('All photographs updated.');});
 bind('deleteSelected',async()=>{if(!selected.size)throw Error('Select photographs first.');if(!confirm('Permanently delete '+selected.size+' selected photographs?'))return;let count=0;for(const id of [...selected]){const row=check(await db.from('talex_photos').select('*').eq('id',id).maybeSingle());if(!row)continue;check(await db.from('talex_photos').update({published:false}).eq('id',id));check(await db.storage.from(bucket).remove([row.full_path,row.thumb_path]));check(await db.from('talex_photos').delete().eq('id',id));selected.delete(id);count++;}await adminPhotoPage(true);await galleryLoad();status(count+' photographs deleted.');});
-// Local-only contact: open email client; no server delivery.
-const form=$('contactForm');form.addEventListener('submit',e=>{e.preventDefault();const body=`From: ${$('senderName').value} (${$('senderEmail').value})\n\n${$('senderMessage').value}`;location.href='mailto:owaisefarooq855@gmail.com?subject='+encodeURIComponent($('senderSubject').value)+'&body='+encodeURIComponent(body);$('contactStatus').textContent='Email draft opened if an email app is installed. Send it there.';});
+function enableDirect(){
+ if(form.dataset.direct||gasHost)return;
+ form.dataset.direct='1';form.method='post';form.action=LIVE_URL;form.target='_blank';form.rel='noopener';
+ form.insertAdjacentHTML('beforeend','<input type="hidden" name="action" value="suggestion"><input name="website" hidden style="display:none" autocomplete="off" tabindex="-1">');
+ form.querySelector('button').textContent='Send suggestion';
+ $('contactStatus').textContent='A new tab will confirm whether the union received your message. ';
+}
+const form=$('contactForm');form.addEventListener('submit',e=>{if(form.dataset.direct)return;e.preventDefault();const body=`From: ${$('senderName').value} (${$('senderEmail').value})\n\n${$('senderMessage').value}`;location.href='mailto:owaisefarooq855@gmail.com?subject='+encodeURIComponent($('senderSubject').value)+'&body='+encodeURIComponent(body);$('contactStatus').textContent='Email draft opened if an email app is installed. Send it there.';});
 </script>
 <script id="mobile-navigation-script">
-(()=>{const links=[...document.querySelectorAll('.mobile-dock a')];function update(){let current=links[0];for(const a of links){const section=document.querySelector(a.hash);if(section&&section.getBoundingClientRect().top<=130)current=a;}for(const a of links){if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}}window.addEventListener('scroll',update,{passive:true});update();for(const a of links)a.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';});})();
+(()=>{
+const ids=['home','countdown','committee','talex','updates','schedule','gallery','videos','activities','about','faq','contact'];
+const screens=ids.map(id=>document.getElementById(id)).filter(Boolean);
+const homeIds=new Set(['home','countdown','committee','talex']);
+const shortcut=document.createElement('div');shortcut.className='container';shortcut.id='appHomeShortcuts';shortcut.innerHTML='<a class="app-home-shortcut" href="#updates">Competition results &amp; group standings →</a><a class="app-home-shortcut" href="#schedule">Festival programmes →</a><a class="app-home-shortcut" href="#gallery">Festival photographs →</a><a class="app-home-shortcut" href="#contact">Send a suggestion →</a>';
+document.getElementById('talex').after(shortcut);
+function route(){const hash=location.hash.slice(1);if(hash==='admin')return;const id=ids.includes(hash)?hash:'home';const home=id==='home';for(const el of screens){el.hidden=home?!homeIds.has(el.id):el.id!==id;el.classList.toggle('app-screen',!home&&el.id===id);}shortcut.hidden=!home;for(const a of document.querySelectorAll('.mobile-dock a')){if(a.hash==='#'+id||(home&&a.hash==='#home'))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}navLinks.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));}
+window.addEventListener('hashchange',route);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!ids.includes(a.hash.slice(1)))return;e.preventDefault();if(location.hash===a.hash)route();else location.hash=a.hash;});route();
+// Scroll to the start of the chosen editor rather than keeping the previous tab's scroll position.
+document.querySelectorAll('.admin-tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{const card=document.querySelector('#privateAdminPanel .admin-card');if(card)card.scrollTo({top:0,behavior:'auto'});}));
+})();
 </script>
 </body>
 </html>
