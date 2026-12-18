@@ -575,6 +575,18 @@ html{background:#030303;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
 #committee .role-toggle{margin:6px auto 0;display:block;min-height:40px;font-weight:600;font-family:inherit;font-size:13px;color:var(--gold2);background:transparent;border:none;cursor:pointer}
 #committee .role-toggle[aria-expanded=false] ~ .committee-grid p{display:none}
 #committee .section-head p{font-size:13px;line-height:1.4}
+</style><style>
+#resultPoster{width:min(94vw,480px);max-height:96dvh;margin:auto;padding:14px;background:#101010;border:1px solid #ff394566;border-radius:16px;color:white;overflow:auto}
+#resultPoster::backdrop{background:#000d}
+#resultPoster header,#resultPoster div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#resultPoster :is(a,button,select){cursor:pointer;min-height:44px;background:#252525;color:white;font:600 14px system-ui;border:1px solid #ffffff33;border-radius:9px;padding:8px 12px;text-decoration:none}
+#resultPoster select{width:100%;margin-top:6px}
+#resultPoster img{display:block;max-height:55vh;max-width:100%;margin:12px auto}
+#resultPoster a{display:grid;place-items:center;background:#ff545f;color:black}
+#resultPoster div>*{flex:auto;text-align:center}
+#resultPoster p{font-size:13px;line-height:1.4;color:#ddd;margin-top:9px}
+.festival.actions :is(a,button){max-width:100%;overflow-wrap:anywhere}
+.festival.actions a[href^="https://wa.me"]{background:#ff545f;color:#090909}
 </style></head>
 <body>
 
@@ -1019,7 +1031,7 @@ function syncResults(rows) {
       (d.groups['Other programmes'] ||= []).push(name);
     }
     const awards = (row.awards || []).map(a => ({name:String(a.name || ''), group:Number(a.group), points:Number(a.points)}));
-    records[d.name+'|'+name] = {...row, awards, winners:row.winners || {first:awards[0]?.name, second:awards[1]?.name, third:awards[2]?.name}};
+    records[d.name+'|'+name] = {...row, division:d.name, programme:name, awards, winners:row.winners || {first:awards[0]?.name, second:awards[1]?.name, third:awards[2]?.name}};
   }
   const changed = JSON.stringify(divisions.map(d=>d.name)) !== JSON.stringify(resultDivisions.map(d=>d.name));
   resultDivisions.splice(0,resultDivisions.length,...divisions);
@@ -1342,12 +1354,135 @@ function printPage(title,body){
 function awardsHTML(r){
  return '<article><h2>'+E(r.programme)+'</h2><p>'+E(r.division)+'</p>'+r.awards.map((a,i)=>a.name?'<p>'+['1st','2nd','3rd'][i]+' · '+E(a.name)+' — '+E(groupNames[a.group-1])+' · '+a.points+' pts</p>':'').join('')+'</article>';
 }
+function placings(r){
+ return ['first','second','third'].map((key,i)=>{
+   const a=r.awards?.[i];
+   return {rank:i+1,name:String(r.winners?.[key]||a?.name||'').trim(),
+    team:[groupNames[a?.group-1],Number.isFinite(a?.points)?a.points+' pts':''].filter(Boolean).join('  ·  ')};
+ }).filter(p=>p.name);
+}
+function programmeURL(r){
+ const link=new URL(pageURL);
+ link.searchParams.set('division',r.division);
+ link.searchParams.set('programme',r.programme);
+ return link.href;
+}
+function resultMessage(r,places){
+ return ['*TALE-X 2026*  •  Markaz Emirates Home','*'+r.programme+'*',r.division,'',
+ ...places.map(p=>['🥇','🥈','🥉'][p.rank-1]+' '+p.name+(p.team?' — '+p.team:'')),
+ '','View result and standings',programmeURL(r)].join('\n');
+}
+function posterCanvas(r,places){
+ const canvas=document.createElement('canvas');
+ canvas.width=1080;canvas.height=1350;
+ const c=canvas.getContext('2d'),red='#ff3945',light='#ff8894';
+ const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+ const font=(size,weight)=>{c.font=weight+' '+size+'px Arial, sans-serif'};
+ function label(value,x,y,max,size,color,weight=700,lines=1){
+  const text=String(value).trim();
+  let rows;
+  for(;size>=18;size-=2){
+   font(size,weight);rows=[''];
+   for(const word of text.split(/\s+/)){
+    let last=rows.length-1;
+    if(rows[last]&&c.measureText(rows[last]+' '+word).width>max)rows.push(word);
+    else rows[last]+=(rows[last]?' ':'')+word;
+   }
+   if(rows.length<=lines&&rows.every(line=>c.measureText(line).width<=max))break;
+  }
+  if(rows.length>lines)rows=[text];
+  c.fillStyle=color;c.textBaseline='middle';
+  rows.forEach((v,i)=>c.fillText(v,x,y+(i-(rows.length-1)/2)*size*1.08,max));
+ }
+ rect(0,0,1080,1350,'#090909');
+ const glow=c.createRadialGradient(980,60,0,980,60,740);
+ glow.addColorStop(0,'#ff39455c');glow.addColorStop(1,'#ff394500');rect(0,0,1080,900,glow);
+ c.save();c.translate(912,115);c.rotate(Math.PI/4);
+ for(let i=-1;i<=1;i+=2){rect(-225,i*48,450,20,red);rect(i*48,-225,20,450,red)}
+ c.restore();
+ rect(0,0,18,1350,red);
+ label('TALE-X',70,92,420,90,red,900);label('2026',410,92,230,90,'white',900);
+ label('MARKAZ EMIRATES HOME',75,171,660,31,'white');
+ rect(76,230,928,2,'#ffffff38');
+ label(r.division.toUpperCase(),76,293,915,36,light);
+ label(r.programme,72,420,930,83,'white',800,2);
+ const h=places.length===1?360:190,start=835-(h*places.length+16*(places.length-1))/2;
+ places.forEach((p,i)=>{
+  const y=start+i*(h+16);
+  rect(76,y,928,h,p.rank===1?red:'#202020');
+  const ink=p.rank===1?'#090909':'white';
+  if(places.length===1){
+   label(['FIRST PLACE','SECOND PLACE','THIRD PLACE'][p.rank-1],112,y+57,850,35,ink);
+   label(p.name,110,y+173,852,86,ink,800,2);label(p.team,112,y+303,849,38,ink);
+  }else{
+   label('0'+p.rank,104,y+96,130,87,p.rank===1?ink:light,900);
+   rect(257,y+35,2,120,p.rank===1?'#00000055':'#ffffff44');
+   label(p.name,291,y+71,682,54,ink,800,2);
+   label(p.team,292,y+147,680,32,p.rank===1?ink:'#dddddd',500);
+  }
+ });
+ rect(76,1190,928,2,'#ffffff38');
+ label('The Algorithm of Life and Expression',76,1242,928,38,'white');
+ label('IFSHAUSSUNNA STUDENTS’ UNION    /    OFFICIAL RESULTS',76,1300,930,24,light);
+ return canvas;
+}
+const posterDialog=document.createElement('dialog');
+posterDialog.id='resultPoster';
+posterDialog.setAttribute('aria-label','Result poster');
+posterDialog.innerHTML='<header><strong>Result poster</strong><button type="button" aria-label="Close poster">×</button></header><select aria-label="Winners on poster"></select><img alt=""><div><a download>Download PNG</a><button type="button" id="sendPoster">Share image</button></div><p role="status"></p>';
+document.body.append(posterDialog);
+let posterVersion='';
+function posterKey(r){return JSON.stringify([r.division,r.programme,placings(r)])}
+function showPoster(r){
+ const places=placings(r),sel=posterDialog.querySelector('select'),img=posterDialog.querySelector('img'),
+ link=posterDialog.querySelector('a'),send=$('sendPoster'),note=posterDialog.querySelector('p');
+ posterVersion=posterKey(r);
+ posterDialog.querySelector('header button').onclick=()=>posterDialog.close();
+ sel.replaceChildren(new Option('All winners','all'),...places.map(p=>new Option(p.rank+'. '+p.name,p.rank)));
+ sel.hidden=places.length<2;
+ let url='',version=0;
+ function clear(){if(url)URL.revokeObjectURL(url);url='';img.removeAttribute('src');link.removeAttribute('href');send.hidden=true}
+ function draw(){
+  clear();const id=++version,chosen=places.filter(p=>sel.value==='all'||String(p.rank)===sel.value);
+  note.textContent='Preparing poster…';
+  posterCanvas(r,chosen).toBlob(blob=>{
+   if(id!==version)return;
+   if(!blob){note.textContent='Poster unavailable. Try again in Chrome.';return}
+   url=URL.createObjectURL(blob);img.src=url;img.alt=r.programme+' — '+chosen.map(p=>p.rank+'. '+p.name).join(', ');
+   link.href=url;link.download='TALE-X-2026-'+r.division+'-'+r.programme+'-'+sel.value+'.png';
+   const file=new File([blob],link.download,{type:'image/png'});
+   send.hidden=!(navigator.share&&navigator.canShare?.({files:[file]}));
+   note.textContent=send.hidden?'To send the image on WhatsApp, download it and attach it in a chat.':'Choose WhatsApp in the share menu to send the image.';
+   send.onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')note.textContent='Download the PNG and attach it in WhatsApp.'}};
+  },'image/png');
+ }
+ sel.onchange=draw;posterDialog.onclose=()=>{version++;clear();posterVersion=''};
+ posterDialog.showModal();draw();
+}
+const sharedParams=new URLSearchParams(location.search);
+let pendingResult=location.hash==='#updates'&&sharedParams.has('programme')&&sharedParams.has('division');
+function openSharedResult(){
+ if(!pendingResult||location.hash!=='#updates')return;
+ pendingResult=false;
+ const key=sharedParams.get('division')+'|'+sharedParams.get('programme');
+ const r=resultRecords[key];
+ if(!r?.published){$('matches').textContent='This result is no longer published.';return}
+ $('lookup').value=r.programme;searchPublished();
+ const box=Array.from($('matches').children).find(el=>el.firstChild.textContent===r.programme+' · '+r.division);
+ if(box){box.open=true;box.style.scrollMarginTop='90px';requestAnimationFrame(()=>box.scrollIntoView({block:'start'}))}
+}
+
 function resultActions(r,host){
  const wrap=document.createElement('div');wrap.className='festival actions';
  const add=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;wrap.append(b)};
  add('Result PDF',()=>printPage(r.programme,'<h1>TALE-X 2026</h1>'+awardsHTML(r)));
- const share=['TALE-X 2026',r.division+' • '+r.programme,...r.awards.map((a,i)=>a.name?(i+1)+'. '+a.name+' • '+groupNames[a.group-1]+' • '+a.points+' pts':'').filter(Boolean),pageURL];
- const link=document.createElement('a');link.textContent='WhatsApp';link.href='https://wa.me/?text='+encodeURIComponent(share.join('\n'));link.target='_blank';link.rel='noopener noreferrer';wrap.append(link);
+ const places=placings(r);
+ if(r.published&&!r.demo&&places.length){
+  add('Result poster',()=>showPoster(r));
+  const link=document.createElement('a');
+  link.textContent='Share on WhatsApp';link.href='https://wa.me/?text='+encodeURIComponent(resultMessage(r,places));
+  link.target='_blank';link.rel='noopener noreferrer';wrap.append(link);
+ }
  r.awards.forEach((a,i)=>{if(a.name)add(['1st','2nd','3rd'][i]+' certificate',()=>printPage(a.name+' — '+r.programme,`<article class="cert"><p>MARKAZ EMIRATES HOME</p><h1>TALE-X 2026</h1><h2>Certificate of Achievement</h2><p>Presented to</p><h1>${E(a.name)}</h1><p>of ${E(groupNames[a.group-1])} for achieving</p><h2>${['First','Second','Third'][i]} Place · ${E(r.programme)}</h2><p>${E(r.division)}</p><p>Organised by Ifshaussunna Students’ Union</p></article>`))});
  host.append(wrap);
 }
@@ -1401,6 +1536,8 @@ function festivalUpdate(notices,changed){
  if(!$('individual'))$('champion').after(Object.assign(document.createElement('p'),{id:'individual'}));$('individual').textContent=title;
  $('printAll').disabled=!rows.length;
  if(changed||!rows.length)searchPublished();
+ if(changed&&posterDialog.open&&!Object.values(resultRecords).some(r=>posterKey(r)===posterVersion))posterDialog.close();
+ openSharedResult();
  const strip=$('noticeStrip'),schedule=$('liveSchedule');
  const summary=notices.map(n=>n.notice_date+' • '+n.title).join('     ◆     ');
  if(strip.textContent!==summary)strip.innerHTML='<span>'+E(summary)+'</span>';strip.hidden=!summary;
