@@ -538,6 +538,12 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
 #photoCaption{overflow-wrap:anywhere}
 </style><style>
 .festival-motto{margin:16px 0 20px;font:italic 600 clamp(1.38rem,5.6vw,1.9rem)/1.2 Georgia,serif;color:#bcff9f;text-wrap:balance;letter-spacing:-.02em}
+</style><style>
+.album-panel{padding:clamp(16px,5vw,28px);border:1px solid #a1ff7440;border-radius:16px;background:radial-gradient(ellipse at top right,#61ff1821,transparent 70%),#0b170f;margin-bottom:22px}
+.album-panel p{color:#bbcabd;font-size:.93rem;line-height:1.6;margin:12px 0 18px}
+.album-panel .album-link{display:flex;width:100%;text-align:center;white-space:normal;min-height:50px;line-height:1.5;padding:13px 8px;letter-spacing:.055em}
+.album-panel .album-link:focus-visible{outline:3px solid white;outline-offset:4px}
+.album-panel svg{width:48px;height:48px;color:#aaff86;margin-bottom:18px}
 </style></head>
 <body>
 
@@ -550,7 +556,7 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
   <div class="nav-links" id="navLinks">
    <a href="#home">HOME</a><a href="#committee">COMMITTEE</a><a href="#talex">FESTIVAL</a><a href="#updates">RESULTS</a>
-   <a href="#schedule">SCHEDULE</a><a href="#gallery">GALLERY</a><a href="#videos">VIDEOS</a>
+   <a href="#schedule">SCHEDULE</a><a href="#gallery">GALLERY</a><a href="#videos">PHOTOS &amp; VIDEOS</a>
    <a href="#activities">ACTIVITIES</a><a href="#about">ORGANISER</a><a href="#faq">FAQ</a>
    <a class="nav-cta" href="#contact">CONTACT ↗</a>
   </div>
@@ -705,6 +711,7 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
 <section class="section" id="gallery">
  <div class="container">
   <div class="section-head reveal"><div class="kicker">MOMENTS & MEMORIES</div><h2>TALE-X in pictures.</h2><p>Explore festival performances, competitions, celebrations and memorable moments. Additional official student activity photographs may also appear here.</p></div>
+  <div class="album-panel"><div class="kicker">TALE-X 2026 · Google Photos</div><p>Open the shared festival album or browse individual photographs below.</p><a class="btn btn-gold album-link" href="https://photos.app.goo.gl/Qg2dVAycZACVji2r8" target="_blank" rel="noopener noreferrer" aria-label="View all photos and videos in Google Photos (opens in a new tab)">View All Photos &amp; Videos <span aria-hidden="true">↗</span></a></div>
   <div id="cloudGallery" class="cloud-gallery">
    <div class="tools"><label>Category <select id="galleryCategory"><option value="">All categories</option></select></label><label>Search <input id="gallerySearch" type="search" placeholder="Search captions"></label><button class="btn btn-ghost" id="galleryReload">Refresh</button></div>
    <p id="galleryStatus" class="result-note" role="status"></p><div id="photoGrid" class="photo-grid"></div><div class="tools"><button id="galleryMore" class="btn btn-ghost" hidden>Load more photos</button></div>
@@ -715,14 +722,16 @@ html{background:#030704;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
 <section class="section video-section" id="videos">
  <div class="container">
   <div class="section-head reveal">
-   <div class="kicker">WATCH & REMEMBER</div>
-   <h2>Video highlights.</h2>
-   <p>No videos have been published yet.</p>
+   <div class="kicker">TALE-X 2026 · FESTIVAL ALBUM</div>
+   <h2>Photos &amp; videos.</h2>
   </div>
-  <div class="video-grid">
-   <article class="video-placeholder reveal"><span>01</span><b>TALE-X Highlights</b><small>Festival recap · Coming soon</small></article>
-   <article class="video-placeholder reveal"><span>02</span><b>Union Programmes</b><small>Union recordings · Coming soon</small></article>
+  <div class="album-panel">
+   <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="12" width="38" height="30" rx="6"/><path d="M10 6h26m-17 14 12 7-12 7z" stroke-linejoin="round" stroke-linecap="round"/></svg>
+   <div class="kicker">Google Photos</div>
+   <p>Open the shared album to watch festival videos and view photos. New additions appear at the same link.</p>
+   <a class="btn btn-gold album-link" href="https://photos.app.goo.gl/Qg2dVAycZACVji2r8" target="_blank" rel="noopener noreferrer" aria-label="View all photos and videos in Google Photos (opens in a new tab)">View All Photos &amp; Videos <span aria-hidden="true">↗</span></a>
   </div>
+  <a class="btn btn-ghost" href="#gallery">Browse the website gallery</a>
  </div>
 </section>
 
