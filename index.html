@@ -1227,8 +1227,27 @@ const gasHost=!!(window.google&&google.script&&google.script.run);
 const sharedTables=new Set(['talex_results','talex_groups','talex_settings','talex_notices']);
 let publicCache=null, publicAt=0, publicPending=null;
 function onlineURL(){if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(LIVE_URL))throw Error('Live results not connected. Follow the setup guide and configure LIVE_URL.');return LIVE_URL;}
-function jsonp(){return new Promise((resolve,reject)=>{let url;try{url=onlineURL();}catch(e){reject(e);return;}const name='talexFeed_'+Date.now()+'_'+Math.random().toString(36).slice(2),s=document.createElement('script');let finished=false;const cleanup=()=>{clearTimeout(timer);s.remove();delete window[name];};const end=(fn,v)=>{if(finished)return;finished=true;cleanup();fn(v);};window[name]=v=>v&&v.ok?end(resolve,v.data):end(reject,Error(v?.error||'Invalid live feed'));const timer=setTimeout(()=>end(reject,Error('Live feed timed out')),40000);s.onerror=()=>end(reject,Error('Could not load live feed'));s.src=url+'?feed=1&callback='+name+'&_='+Date.now();document.head.append(s);});}
-function publicSnapshot(){if(publicCache&&Date.now()-publicAt<1500)return Promise.resolve(publicCache);if(publicPending)return publicPending;publicPending=jsonp().then(v=>{publicCache=v;publicAt=Date.now();return v;}).finally(()=>publicPending=null);return publicPending;}
+function jsonp(){return new Promise((resolve,reject)=>{let url;try{url=onlineURL();}catch(e){reject(e);return;}const name='talexFeed_'+Date.now()+'_'+Math.random().toString(36).slice(2),s=document.createElement('script');let finished=false;const cleanup=()=>{clearTimeout(timer);s.remove();delete window[name];};const end=(fn,v)=>{if(finished)return;finished=true;cleanup();fn(v);};window[name]=v=>v&&v.ok?end(resolve,v.data):end(reject,Error(v?.error||'Invalid live feed'));const timer=setTimeout(()=>end(reject,Error('Live feed timed out')),40000);s.onload=()=>end(reject,Error('No published feed received'));s.onerror=()=>end(reject,Error('Could not load live feed'));s.src=url+'?feed=1&callback='+name+'&_='+Date.now();document.head.append(s);});}
+// Read published data without sending Google account cookies.
+async function loadPublicFeed(){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  const cb='talexFeed_public';
+  const res=await fetch(onlineURL()+'?feed=1&callback='+cb+'&_='+Date.now(),
+   {credentials:'omit',cache:'no-store',signal:controller.signal});
+  if(!res.ok)throw Error('Results service unavailable');
+  const body=(await res.text()).trim();
+  if(!body.startsWith(cb+'(')||!body.endsWith(');'))throw Error('Unexpected response');
+  const result=JSON.parse(body.slice(cb.length+1,-2));
+  if(!result.ok||!result.data)throw Error('Invalid feed');
+  return result.data;
+ }catch(error){
+  // Retain the original script transport when cross-origin reads fail.
+  return jsonp();
+ }finally{clearTimeout(timer)}
+}
+function publicSnapshot(){if(publicCache&&Date.now()-publicAt<1500)return Promise.resolve(publicCache);if(publicPending)return publicPending;publicPending=loadPublicFeed().then(v=>{publicCache=v;publicAt=Date.now();return v;}).finally(()=>publicPending=null);return publicPending;}
 // Public tables only. The server filters out drafts before transmission.
 const pub={
  storage:client(true).storage,
@@ -1258,7 +1277,7 @@ const groupNames=['Group 1','Group 2','Group 3'], positions=['First','Second','T
 const defaults=[10,7,5], bucket='talex-photos', pageSize=24;
 let finalized=false, admin=false, busy=false, currentRecord=null, cats=[], gallery=[], galleryOffset=0, galleryVersion=0, adminPhotos=[], photoOffset=0, selected=new Set(), lightIndex=-1;
 const releaseImages=host=>host.querySelectorAll('img').forEach(img=>{if(img.src.startsWith('blob:'))URL.revokeObjectURL(img.src);});
-const scoreHost=document.createElement('div');scoreHost.className='score-card';scoreHost.innerHTML='<h3>TALE-X Group Leaderboard</h3><div id="groupScores"></div><div id="champion" class="champion" hidden></div><p class="result-note" id="scoreStatus" role="status"></p>';
+const scoreHost=document.createElement('div');scoreHost.className='score-card';scoreHost.innerHTML='<h3>TALE-X Group Leaderboard</h3><div id="groupScores"></div><div id="champion" class="champion" hidden></div><p class="result-note" id="scoreStatus" role="status"></p><button type="button" id="retryLive" class="btn btn-ghost">Refresh results</button>';
 document.querySelector('#updates .results-heading').after(scoreHost);
 function totals(records){const out=[0,0,0];for(const r of Object.values(records))if(r.published)for(const a of r.awards||[])if(a.name&&Number.isInteger(a.group)&&a.group>=1&&a.group<=3&&Number.isInteger(a.points)&&a.points>=0)out[a.group-1]+=a.points;return out;}
 function renderScores(){const s=totals(resultRecords), sorted=s.map((points,i)=>({i,points})).sort((a,b)=>b.points-a.points), max=sorted[0].points; $('groupScores').innerHTML=sorted.map(x=>`<div class="score-row"><span class="score-rank">${1+sorted.filter(y=>y.points>x.points).length}</span><div><strong>${E(groupNames[x.i])}</strong><div class="score-bar"><i style="width:${max?x.points/max*100:0}%"></i></div></div><strong class="gold">${x.points} pts</strong></div>`).join('');const champions=sorted.filter(x=>x.points===max);$('champion').hidden=!finalized||!Object.keys(resultRecords).length;$('champion').textContent=champions.length===1?'🏆 TALE-X CHAMPION — '+groupNames[champions[0].i]:'🏆 JOINT CHAMPIONS — '+champions.map(x=>groupNames[x.i]).join(' · ');}
@@ -1351,9 +1370,23 @@ $('printAll').disabled=true;
 
 let refreshPromise=null;
 function refresh(){if(refreshPromise)return refreshPromise;refreshPromise=(async()=>{if(!pub){$('scoreStatus').textContent='Online results unavailable.';renderScores();return;}const [g,r,f,n]=await Promise.all([pub.from('talex_groups').select('*').order('id').then(check),allRows(pub,'talex_results',q=>q.eq('published',true).order('division').order('programme')),pub.from('talex_settings').select('*').eq('id',1).single().then(check),allRows(pub,'talex_notices',q=>q.eq('published',true).order('created_at',{ascending:false}).order('id'))]);const old=JSON.stringify([groupNames,resultRecords,finalized]);g.forEach(x=>groupNames[x.id-1]=x.name);syncResults(r);finalized=f.finalized;renderScores();const changed=old!==JSON.stringify([groupNames,resultRecords,finalized]);if(changed)rerenderOpen();festivalUpdate(n,changed);if(publicCache?.directMessages)enableDirect();$('scoreStatus').textContent='Online published results · updated '+new Date().toLocaleTimeString();if(n.length){$('announcementList').innerHTML=n.map(x=>`<article class="notice"><time>${E(x.notice_date)}</time><h4>${E(x.title)}</h4><p>${E(x.body)}</p></article>`).join('');}else renderAnnouncements();})().finally(()=>refreshPromise=null);return refreshPromise;}
-function publicError(e){if(!publicCache)$('groupScores').textContent='Standings unavailable until the live feed connects.';$('scoreStatus').textContent='Unable to refresh online results. '+(Object.keys(resultRecords).length?'Showing last loaded results.':e.message||'Please try again later.');console.error(e);}
+function publicError(e){
+ if(!publicCache)$('groupScores').textContent='Could not connect to live standings.';
+ $('scoreStatus').textContent=(publicCache?'Showing the last loaded standings. ':'')+'Check your internet connection and tap Retry. No sign-in required.';
+ $('retryLive').textContent='Retry';
+ console.warn(e);
+}
 $('groupScores').textContent='Loading live standings…';
-const updateLive = () => { if(!document.hidden) refresh().catch(publicError); };
+async function updateLive(){
+ const button=$('retryLive');
+ if(document.hidden||button.disabled)return;
+ button.disabled=true;
+ try{await refresh();button.textContent='Refresh results'}
+ catch(e){publicError(e)}
+ finally{button.disabled=false}
+}
+$('retryLive').onclick=()=>{publicAt=0;$('scoreStatus').textContent='Connecting…';updateLive()};
+window.addEventListener('hashchange',()=>{if(location.hash==='#updates')updateLive()});
 updateLive();
 setInterval(updateLive,30000);
 document.addEventListener('visibilitychange',updateLive);
