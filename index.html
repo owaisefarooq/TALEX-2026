@@ -637,6 +637,16 @@ body:has(#battle[open]){overflow:hidden}
 #wishes strong{color:#ff8894}
 #navLinks.open{max-height:75dvh;overflow-y:auto}
 </style><style>
+body .festival-name {
+ display:inline!important;font:inherit!important;letter-spacing:inherit!important;
+ color:#ff3945!important;-webkit-text-fill-color:#ff3945!important;background:none!important;
+ white-space:nowrap; text-transform:uppercase;
+}
+.wish-field{position:relative;display:block;padding-top:6px}
+#guestbook .wish-field textarea{margin:0}
+.wish-field textarea::placeholder{color:transparent}
+.wish-hint{position:absolute;top:17px;left:11px;pointer-events:none;font:400 16px/1.45 'DM Sans',sans-serif;color:#aaa}
+.wish-field textarea:not(:placeholder-shown)+.wish-hint{display:none}
 body .festival-white {
  display:inline!important;font:inherit!important;letter-spacing:inherit!important;
  color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;
@@ -895,7 +905,7 @@ body .festival-white {
   <form id="wishForm" method="post" target="_blank" rel="noopener">
    <input type="hidden" name="action" value="guestbook"><input hidden name="website" autocomplete="off" tabindex="-1">
    <label>Display name<input name="name" required maxlength="50" placeholder="First name or nickname"></label>
-   <label>Your wish<textarea name="message" required maxlength="400" rows="3" placeholder="A message for TALE-X…" aria-describedby="wishLength"></textarea></label>
+   <label>Your wish<span class="wish-field"><textarea name="message" required maxlength="400" rows="3" placeholder="A message for TALE-X…" aria-describedby="wishLength"></textarea><span class="wish-hint" aria-hidden="true">A message for TALE-X…</span></span></label>
    <small id="wishLength">0 / 400</small>
    <label class="consent"><input name="consent" value="yes" type="checkbox" required> I agree to show my name and wish publicly after approval.</label>
    <button id="sendWish" disabled>Submit for review ↗</button>
@@ -1473,7 +1483,7 @@ document.body.insertAdjacentHTML('beforeend','<dialog class="festival" id="stage
 document.querySelector('#schedule .schedule-grid').insertAdjacentHTML('beforebegin','<div id="liveSchedule" class="festival" hidden></div>');
 const pageURL='https://owaisefarooq.github.io/TALEX-2026-27/#updates';
 function printPage(title,body){
- const sheet=$('printSheet');sheet.innerHTML=body;applyFestivalWhite(sheet);
+ const sheet=$('printSheet');sheet.innerHTML=body;applyFestivalColours(sheet);
  const was=document.title;document.title=title;document.body.classList.add('printing');
  window.print();document.body.classList.remove('printing');document.title=was;
 }
@@ -1873,10 +1883,10 @@ window.addEventListener('hashchange',route);document.addEventListener('click',e=
 })();
 </script><script>
 // Style visible text only. Leave form values, URLs, share text and source data intact.
-function applyFestivalWhite(root) {
+function applyFestivalColours(root) {
  const pattern = /TALE[-‑–]X\b|\b2026\b/gi;
  function styleText(node) {
-  if (!node.parentElement || node.parentElement.closest('.festival-white,script,style,textarea,select,[contenteditable]')) return;
+  if (!node.parentElement || node.parentElement.closest('.festival-name,.festival-white,script,style,textarea,select,[contenteditable]')) return;
   const value = node.data;
   let offset = 0;
   const parts = [];
@@ -1886,7 +1896,14 @@ function applyFestivalWhite(root) {
    const mark = document.createElement('b');
    mark.className = 'festival-white';
    mark.textContent = value.slice(start,end);
-   parts.push(value.slice(offset,start),mark);
+   parts.push(value.slice(offset,match.index));
+   if (match[0] === '2026') parts.push(mark);
+   else {
+    const name = document.createElement('b');
+    name.className = 'festival-name';
+    name.append(value.slice(match.index,start),mark);
+    parts.push(name);
+   }
    offset = end;
   }
   if (offset) node.replaceWith(...parts,value.slice(offset));
@@ -1898,11 +1915,11 @@ function applyFestivalWhite(root) {
  while(walker.nextNode()) nodes.push(walker.currentNode);
  nodes.forEach(styleText);
 }
-applyFestivalWhite(document.body);
+applyFestivalColours(document.body);
 new MutationObserver(changes => {
  for (const change of changes) {
-  if (change.type === 'characterData') applyFestivalWhite(change.target);
-  else change.addedNodes.forEach(applyFestivalWhite);
+  if (change.type === 'characterData') applyFestivalColours(change.target);
+  else change.addedNodes.forEach(applyFestivalColours);
  }
 }).observe(document.body,{childList:true,subtree:true,characterData:true});
 </script>
