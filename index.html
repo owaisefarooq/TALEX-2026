@@ -304,7 +304,7 @@ body:before{background:radial-gradient(ellipse at 78% 8%,rgba(255,84,95,.075),tr
 .meta-item span{font-size:.56rem;letter-spacing:.16em}
 .hero-visual{height:570px;perspective:none}
 .hero-frame{inset:0 20px 35px 35px;border:1px solid rgba(255,136,148,.34);border-radius:2px;transform:none;background:linear-gradient(155deg,rgba(255,84,95,.13),transparent 42%),linear-gradient(180deg,#161616,#080808 72%);box-shadow:22px 28px 70px rgba(0,0,0,.48)}
-.hero-frame:before{content:'TALE-X';position:absolute;z-index:1;left:8%;top:14%;font:800 clamp(2.5rem,5vw,5rem)/.9 'Sora',sans-serif;letter-spacing:-.08em;color:rgba(255,255,255,.13);writing-mode:vertical-rl;transform:rotate(180deg)}
+.hero-frame .frame-mark{position:absolute;z-index:1;left:8%;top:14%;font:800 clamp(2.5rem,5vw,5rem)/.9 'Sora',sans-serif;letter-spacing:-.08em;color:rgba(255,255,255,.13);writing-mode:vertical-rl;transform:rotate(180deg)}
 .hero-frame:after{background:linear-gradient(180deg,transparent 35%,rgba(3,3,3,.88)),linear-gradient(120deg,rgba(255,84,95,.09),transparent 58%)}
 .hero-caption{left:67px;bottom:75px}
 .hero-caption strong{display:block;font-size:clamp(1.25rem,2vw,1.8rem);letter-spacing:-.05em}
@@ -531,7 +531,7 @@ html{background:#030303;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
 }
 </style><style>.festival-title,.talex-logo{white-space:nowrap}@media(max-width:480px){.festival-title{font-size:17vw!important}.talex-logo{font-size:13vw!important}}</style><style>
 .member-photo img[hidden],.hero-frame img[hidden],.about-photo img[hidden]{display:none!important}
-.hero-frame.has-image:before,.about-photo.has-image:before{display:none}
+.hero-frame.has-image .frame-mark,.about-photo.has-image:before{display:none}
 .member-photo.has-image .initials{visibility:hidden}
 .member-photo img{object-position:center 28%}
 #imageModal.open{z-index:5000}
@@ -546,7 +546,7 @@ html{background:#030303;scroll-behavior:auto;scroll-padding-top:74px}body{max-wi
 .album-panel svg{width:48px;height:48px;color:#ff8894;margin-bottom:18px}
 </style><style>.brand-name,.festival-title,.footer-brand,.talex-logo{color:#ff3945!important}
  .talex-logo{-webkit-text-fill-color:#ff3945!important;background:none!important}
- .hero-frame:before{color:#ff39453d!important}.btn.btn-gold,.nav-cta{background:linear-gradient(115deg,#ff3945,#ff545f)!important;color:#080808!important}
+ .hero-frame .frame-mark{color:#ff3945;pointer-events:none}.btn.btn-gold,.nav-cta{background:linear-gradient(115deg,#ff3945,#ff545f)!important;color:#080808!important}
  .festival-title span,.brand-name .gold,.footer-brand span{color:#ffffff!important}
  .festival-motto{color:#ff8894!important}
  .brand-mark span,.menu-toggle{color:#ff545f!important}input,select,progress{accent-color:#ff3945} :focus-visible{outline-color:#ff8894}</style><style>
@@ -636,6 +636,14 @@ body:has(#battle[open]){overflow:hidden}
 #wishes blockquote{white-space:pre-wrap;font:500 17px/1.5 'DM Sans',sans-serif;margin:0 0 14px}
 #wishes strong{color:#ff8894}
 #navLinks.open{max-height:75dvh;overflow-y:auto}
+</style><style>
+body .festival-white {
+ display:inline!important;font:inherit!important;letter-spacing:inherit!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;
+}
+@media print {
+ #printSheet h1 {color:#ff3945;background:#101010;padding:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
 </style></head>
 <body>
 
@@ -675,7 +683,7 @@ body:has(#battle[open]){overflow:hidden}
    </div>
   </div>
   <div class="hero-visual reveal">
-   <div class="hero-frame tilt">
+   <div class="hero-frame tilt"><div class="frame-mark" aria-hidden="true">TALE-X</div>
     <img hidden alt="Union team" loading="lazy">
    </div>
    <div class="floating-chip one"><b>EXPLORE · CREATE</b><span>Discover your talent</span></div>
@@ -1465,7 +1473,7 @@ document.body.insertAdjacentHTML('beforeend','<dialog class="festival" id="stage
 document.querySelector('#schedule .schedule-grid').insertAdjacentHTML('beforebegin','<div id="liveSchedule" class="festival" hidden></div>');
 const pageURL='https://owaisefarooq.github.io/TALEX-2026-27/#updates';
 function printPage(title,body){
- const sheet=$('printSheet');sheet.innerHTML=body;
+ const sheet=$('printSheet');sheet.innerHTML=body;applyFestivalWhite(sheet);
  const was=document.title;document.title=title;document.body.classList.add('printing');
  window.print();document.body.classList.remove('printing');document.title=was;
 }
@@ -1551,7 +1559,14 @@ function posterCanvas(r,places){
  });
  rect(76,1190,928,2,'#ffffff38');
  label('The Algorithm of Life and Expression',76,1242,928,38,'white');
- label(places.length===1?'TALE-X 2026    /    MARKAZ EMIRATES HOME':'IFSHAUSSUNNA STUDENTS’ UNION    /    OFFICIAL RESULTS',76,1300,930,24,light);
+ if(places.length===1){
+  font(24,700);
+  const xStart=76+c.measureText('TALE-').width;
+  const restStart=xStart+c.measureText('X 2026').width;
+  label('TALE-',76,1300,180,24,red);
+  label('X 2026',xStart,1300,180,24,'white');
+  label('/    MARKAZ EMIRATES HOME',restStart+24,1300,650,24,light);
+ }else label('IFSHAUSSUNNA STUDENTS’ UNION    /    OFFICIAL RESULTS',76,1300,930,24,light);
  return canvas;
 }
 const posterDialog=document.createElement('dialog');
@@ -1845,5 +1860,40 @@ window.addEventListener('hashchange',route);document.addEventListener('click',e=
  function openBook(){if(location.hash==='#guestbook')load(0)}
  window.addEventListener('hashchange',openBook);openBook();
 })();
-</script></body>
+</script><script>
+// Style visible text only. Leave form values, URLs, share text and source data intact.
+function applyFestivalWhite(root) {
+ const pattern = /TALE[-‑–]X\b|\b2026\b/gi;
+ function styleText(node) {
+  if (!node.parentElement || node.parentElement.closest('.festival-white,script,style,textarea,select,[contenteditable]')) return;
+  const value = node.data;
+  let offset = 0;
+  const parts = [];
+  for (const match of value.matchAll(pattern)) {
+   const end = match.index + match[0].length;
+   const start = match[0] === '2026' ? match.index : end - 1;
+   const mark = document.createElement('b');
+   mark.className = 'festival-white';
+   mark.textContent = value.slice(start,end);
+   parts.push(value.slice(offset,start),mark);
+   offset = end;
+  }
+  if (offset) node.replaceWith(...parts,value.slice(offset));
+ }
+ if (root.nodeType === Node.TEXT_NODE) return styleText(root);
+ if (root.nodeType !== Node.ELEMENT_NODE) return;
+ const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes = [];
+ while(walker.nextNode()) nodes.push(walker.currentNode);
+ nodes.forEach(styleText);
+}
+applyFestivalWhite(document.body);
+new MutationObserver(changes => {
+ for (const change of changes) {
+  if (change.type === 'characterData') applyFestivalWhite(change.target);
+  else change.addedNodes.forEach(applyFestivalWhite);
+ }
+}).observe(document.body,{childList:true,subtree:true,characterData:true});
+</script>
+</body>
 </html>
