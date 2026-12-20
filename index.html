@@ -948,45 +948,64 @@ const announcements = [
 // Add winner names in the winners object when publishing a programme.
 const resultDivisions = [
   {
-    name: "Senior On Stage",
-    groups: {
-      "Language & Translation": ["Urdu to English Translation", "English to Urdu Translation", "English to Arabic Translation", "Arabic to English Translation", "Urdu to Arabic Translation", "Arabic to Urdu Translation", "Urdu Poem Writing", "English Poem", "Hindi Poem", "Naat Mushara"],
-      "Essay & Creative Writing": ["Urdu Essay Writing", "English Essay Writing", "Arabic Essay", "Hindi Essay", "Urdu Story Writing", "English Story Writing", "Arabic Story", "Hindi Story", "Flash Fiction", "Caption Writing", "Slogan Writing", "Relay Chain Story"],
-      "Reading & Vocabulary": ["English Reading", "Arabic Reading", "English Vocabulary", "Arabic Vocabulary", "Urdu Vocabulary", "Spelling Bee", "Rote Master"],
-      "Islamic & Religious Programmes": ["Hifz", "Hizb", "Adhan", "Qirath", "Waaz Bayan", "Urdu Naat", "Urdu Manqabat"],
-      "Art & Visual Creativity": ["Colour Painting", "Pencil Drawing", "Poster Making", "Handwriting – Urdu", "Handwriting – English", "Handwriting – Hindi", "Handwriting – Arabic", "Picture Story Development", "Spot the Difference", "Spot Magazine"],
-      "Knowledge & Intelligence": ["Quiz", "IQ Test", "Memory Test", "Word Power"],
-      "Poetry & Literary Performances": ["Urdu Poem"],
-      "Speech & Public Speaking": ["Urdu Speech", "English Speech", "Extempore Urdu", "Extempore English", "Walk Talk"],
-      "Storytelling": ["Urdu Story", "English Story"],
-      "On-stage Translation": ["Translation English to Urdu", "Translation English to Arabic"]
+    "name": "Senior On Stage",
+    "groups": {
+      "Senior On Stage Programmes": [
+        "Qirath",
+        "Urdu Naat",
+        "Urdu Poem",
+        "Urdu Manqabat",
+        "Urdu Speech",
+        "Waaz Bayan",
+        "Extempore Urdu",
+        "Urdu Story",
+        "English Speech",
+        "Extempore English",
+        "English Story",
+        "Translation English to Urdu",
+        "Translation English to Arabic",
+        "Walk Talk"
+      ]
     }
   },
   {
-    name: "Junior On Stage",
-    groups: {
-      "Language & Translation": ["Urdu to English Translation", "English to Urdu Translation", "English to Arabic Translation", "Arabic to English Translation", "Urdu to Arabic Translation", "Arabic to Urdu Translation", "Urdu Poem Writing", "English Poem", "Hindi Poem", "Naat Mushara"],
-      "Essay & Creative Writing": ["Urdu Essay Writing", "English Essay Writing", "Arabic Essay", "Hindi Essay", "Urdu Story Writing", "English Story Writing", "Arabic Story", "Hindi Story", "Flash Fiction", "Caption Writing", "Slogan Writing", "Relay Chain Story"],
-      "Reading & Vocabulary": ["English Reading", "Arabic Reading", "English Vocabulary", "Arabic Vocabulary", "Urdu Vocabulary", "Spelling Bee", "Rote Master"],
-      "Islamic & Religious Programmes": ["Hifz", "Hizb", "Adhan", "Qirath", "Waaz Bayan", "Urdu Naat", "Urdu Manqabat"],
-      "Art & Visual Creativity": ["Colour Painting", "Pencil Drawing", "Poster Making", "Handwriting – Urdu", "Handwriting – English", "Handwriting – Hindi", "Handwriting – Arabic", "Picture Story Development", "Spot the Difference", "Spot Magazine"],
-      "Knowledge & Intelligence": ["Quiz", "IQ Test", "Memory Test", "Word Power"],
-      "Poetry & Literary Performances": ["Urdu Poem"],
-      "Speech & Public Speaking": ["Urdu Speech", "English Speech", "Extempore Urdu", "Extempore English", "Walk Talk"],
-      "Storytelling": ["Urdu Story", "English Story"],
-      "On-stage Translation": ["Translation English to Urdu", "Translation English to Arabic"]
+    "name": "Junior On Stage",
+    "groups": {
+      "Junior On Stage Programmes": [
+        "Qirath",
+        "Urdu Naat",
+        "Urdu Poem",
+        "Urdu Manqabat",
+        "Urdu Speech",
+        "Waaz Bayan",
+        "Extempore Urdu",
+        "Urdu Story",
+        "English Speech",
+        "Extempore English",
+        "English Story",
+        "Translation English to Urdu",
+        "Translation English to Arabic",
+        "Walk Talk"
+      ]
     }
   },
   {
-    name: "General On Stage",
-    groups: {
-      "Group Performances": ["Qawwali", "Group Song"],
-      "Naat & Devotional Programmes": ["Burdha Sharif", "Arabic Naat", "English Naat", "Salam E Raza", "Nasheeda Arabic"]
+    "name": "General On Stage",
+    "groups": {
+      "General On Stage Programmes": [
+        "Qawwali",
+        "Group Song",
+        "Burdha Sharif",
+        "Arabic Naat",
+        "English Naat",
+        "Salam E Raza",
+        "Nasheeda Arabic"
+      ]
     }
   },
   {
-    name: "Senior Off Stage",
-    groups: {
+    "name": "Senior Off Stage",
+    "groups": {
       "Senior Off Stage Programmes": [
         "Urdu to English Translation",
         "English to Urdu Translation",
@@ -1020,8 +1039,8 @@ const resultDivisions = [
     }
   },
   {
-    name: "Junior Off Stage",
-    groups: {
+    "name": "Junior Off Stage",
+    "groups": {
       "Junior Off Stage Programmes": [
         "Urdu to English Translation",
         "English to Urdu Translation",
@@ -1055,10 +1074,9 @@ const resultDivisions = [
     }
   },
   {
-    name: "General Off Stage",
-    groups: {
+    "name": "General Off Stage",
+    "groups": {
       "General Off Stage Programmes": [
-        "Participate",
         "Quiz",
         "Poster Making",
         "Hizb",
