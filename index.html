@@ -680,6 +680,7 @@ body .festival-white {
    <h1 class="festival-title">TALE-X<span>2026</span></h1>
    <div class="festival-expansion">TALENT EXPLORING AND SHOWING</div>
     <p class="festival-motto" aria-label="Festival motto">The Algorithm of Life and Expression</p>
+   <div id="festivalDetails" style="border-left:3px solid #ff3945;padding:3px 12px;margin:16px 0;font-size:1rem;line-height:1.55;color:white"><strong>26 December 2026 · 2:00 PM IST</strong><br>Kamil Ijtima Auditorium</div>
    <p class="hero-copy">The annual arts and talents festival of Markaz Emirates Home. Explore the competitions, celebrate creativity, follow the group standings and discover every achievement.</p>
    <div class="hero-actions">
     <a class="btn btn-gold" href="#updates">View Results &amp; Leaderboard ↗</a>
@@ -712,7 +713,7 @@ body .festival-white {
 
 <section class="section countdown-section" id="countdown">
  <div class="container countdown-wrap">
-  <div class="countdown-copy reveal"><div class="kicker">THE NEXT BIG MOMENT</div><h2>Countdown to TALE-X.</h2><p id="countdownMessage">The countdown to our annual celebration is underway. TALE-X is scheduled for 26 December 2026 at 5:00 PM.</p></div>
+  <div class="countdown-copy reveal"><div class="kicker">THE NEXT BIG MOMENT</div><h2>Countdown to TALE-X.</h2><p id="countdownMessage">26 December 2026 · 2:00 PM IST · Kamil Ijtima Auditorium</p></div>
   <div class="countdown reveal" aria-live="polite">
    <div class="time-box"><strong id="days">--</strong><span>Days</span></div>
    <div class="time-box"><strong id="hours">--</strong><span>Hours</span></div>
@@ -800,10 +801,10 @@ body .festival-white {
    <article class="schedule-card reveal">
     <span class="schedule-tag">ANNUAL FESTIVAL · TALE-X</span>
     <h3>Talent Exploring and Showing</h3>
-    <p>Competition categories, reporting times, event order and venue instructions will be listed here when the official festival timetable is ready.</p>
+    <p>Check the festival notices for individual programme timings and reporting instructions.</p>
     <div class="schedule-meta"><span>Festival date</span><b>26 December 2026</b></div>
-    <div class="schedule-meta"><span>Start time</span><b>5:00 PM</b></div>
-    <div class="schedule-meta"><span>Venue</span><b>To be confirmed</b></div>
+    <div class="schedule-meta"><span>Start time</span><b>2:00 PM IST</b></div>
+    <div class="schedule-meta"><span>Venue</span><b>Kamil Ijtima Auditorium</b></div>
    </article>
    <article class="schedule-card reveal">
     <span class="schedule-tag">UNION ACTIVITIES</span>
@@ -932,12 +933,12 @@ body .festival-white {
 /* ==========================================================
    WEBSITE SETTINGS
    1. Set the real TALE-X date in YYYY-MM-DDTHH:MM:SS format.
-      Example: "2026-12-26T17:00:00+05:30"
+      Example: "2026-12-26T14:00:00+05:30"
       Keep null until the official date is confirmed.
    2. Edit announcements and results when official updates arrive.
    ========================================================== */
 const WEBSITE_SETTINGS = {
-  talexDate:"2026-12-26T17:00:00+05:30"
+  talexDate:"2026-12-26T14:00:00+05:30"
 };
 
 const announcements = [
@@ -1296,11 +1297,15 @@ function updateCountdown(){
   }
   const distance=target-Date.now();
   if(distance<=0){
-    message.textContent="TALE-X is here! Celebrate talent, creativity and achievement.";
+    message.textContent="26 December 2026 · 2:00 PM IST · Kamil Ijtima Auditorium";
+    const title=document.querySelector("#countdown h2");
+    if(title.textContent!=="Festival details")title.textContent="Festival details";
+    document.querySelector("#countdown .kicker").textContent="ANNUAL ARTS FESTIVAL";
+    document.querySelector("#countdown .countdown").style.display="none";
     ["days","hours","minutes","seconds"].forEach(id=>document.getElementById(id).textContent="00");
     return;
   }
-  message.textContent="26 December 2026 · 5:00 PM IST";
+  message.textContent="26 December 2026 · 2:00 PM IST · Kamil Ijtima Auditorium";
   const values={
     days:Math.floor(distance/86400000),
     hours:Math.floor(distance%86400000/3600000),
