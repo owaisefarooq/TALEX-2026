@@ -2261,7 +2261,7 @@ hub.innerHTML=`<div id="noticeStrip" hidden></div><div class="actions"><button i
 scoreHost.after(hub);
 document.body.insertAdjacentHTML('beforeend','<dialog class="festival" id="stage"><button id="exitStage">Close ×</button><h2>TALE-X 2026</h2><div id="standings"></div></dialog><section id="printSheet" hidden></section><div id="updateToast" role="status" hidden></div>');
 document.querySelector('#schedule .schedule-grid').insertAdjacentHTML('beforebegin','<div id="liveSchedule" class="festival" hidden></div>');
-const pageURL='https://owaisefarooq.github.io/TALEX-2026-27/#updates';
+const pageURL='https://owaisefarooq.github.io/TALEX-2026/#updates';
 function printPage(title,body){
  const sheet=$('printSheet');sheet.innerHTML=body;applyFestivalColours(sheet);
  const was=document.title;document.title=title;document.body.classList.add('printing');
