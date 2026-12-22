@@ -1807,6 +1807,7 @@ $('galleryReload').onclick=()=>loadCats().then(()=>galleryLoad(true)).catch(e=>$
 const photoLabel=value=>String(value).toLowerCase().replace(/[^a-z0-9]/g,'');
 const unionSlots=new Map();
 const portraitDefaults=new WeakMap();
+document.querySelectorAll('#committee .member-photo img').forEach(function(im,i){ function paint(){ if(!im.src.startsWith('data:image/webp')||im.naturalWidth!==320)return; const c=document.createElement('canvas'),h=c.height=im.naturalHeight; c.width=320; const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0); const a=g.getImageData(0,0,320,h),p=a.data; for(let j=320*[216,219,238,202,203,201,241][i];Math.sign(j-320*h)===-1;j++){ const k=j*4,r=p[k],b=p[k+2],y=j/320,x=Math.abs(j%320-160); if(Math.sign(y-[221,222,248,224,209,212,250][i])===-1&&Math.sign(x-40)===-1)continue; if(Math.sign(r-105)===1||Math.sign(r-b-28)===1)continue; const v=Math.min(252,186+3*p[k+1]); p[k]=v-3;p[k+1]=v-2;p[k+2]=v; } g.putImageData(a,0,0); im.src=c.toDataURL(); portraitDefaults.set(im,im.src); } if(!im.complete)im.addEventListener("load",paint,{once:true}); if(im.complete)setTimeout(paint,0); });
 function restorePortrait(img){
  const src=portraitDefaults.get(img);
  img.onerror=img.onload=null;
